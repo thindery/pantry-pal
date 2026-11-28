@@ -75,6 +75,8 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    // PP-254: allow large image previews (rich results thumbnails) for every crawler.
+    "max-image-preview": "large",
     googleBot: {
       index: true,
       follow: true,

@@ -220,6 +220,26 @@ export const DIET_LABELS: Record<DietTag, string> = {
   vegan: "Vegan",
 };
 
+/**
+ * Number-led title for the /recipes/ hub, built from the real recipe count at
+ * build time (PP-254). Never hardcode the number.
+ */
+export function recipeHubTitle(count: number = RECIPES.length): string {
+  return `${count}+ Easy Pantry Recipes From What You Have | Pantry Hub`;
+}
+
+export function recipeHubDescription(count: number = RECIPES.length): string {
+  return `${count}+ easy pantry recipes with real prep times, substitutions and a serving scaler. Dinners, desserts and holiday dishes from staples you have.`;
+}
+
+/** Earliest datePublished and latest updated across the library (real recipe data). */
+export function recipeLibraryDates(): { published: string; updated: string } {
+  return {
+    published: RECIPES.map((r) => r.datePublished).sort()[0],
+    updated: RECIPES.map((r) => r.updated).sort().at(-1) as string,
+  };
+}
+
 export function getRecipe(slug: string): Recipe | undefined {
   return RECIPES.find((r) => r.slug === slug);
 }

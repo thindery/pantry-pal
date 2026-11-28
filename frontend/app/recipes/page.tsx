@@ -2,7 +2,9 @@ import Link from "next/link";
 import { RecipeBrowser } from "@/components/recipes-public/RecipeBrowser";
 import { JsonLd } from "@/components/recipes-public/JsonLd";
 import { RecipePageShell } from "@/components/recipes-public/RecipePageShell";
-import { buildBreadcrumbJsonLd } from "@/components/recipes-public/recipe-jsonld";
+import { RecipeDates } from "@/components/recipes-public/RecipeDates";
+import { buildBreadcrumbJsonLd, buildRecipeItemListJsonLd } from "@/components/recipes-public/recipe-jsonld";
+import { RECIPES, recipeHubDescription, recipeHubTitle, recipeLibraryDates } from "@/content/recipes";
 import { PUBLIC_RECIPES_INDEXABLE } from "@/content/recipes/config";
 import { allRecipesWithImageState } from "@/content/recipes/images";
 import { BRAND_NAME, SITE_URL } from "@/lib/site-content";
@@ -10,15 +12,16 @@ import { createPageMetadata } from "@/lib/site-metadata";
 
 // PP-184: noindex until Tylor OKs the first batch (PUBLIC_RECIPES_INDEXABLE).
 export const metadata = createPageMetadata({
-  title: "Easy Pantry Recipes from What You Have",
-  description:
-    "Cook from pantry staples and leftovers. Easy recipes with times, substitutions, and a serving scaler. Track the ingredients in Pantry Hub, free.",
+  // PP-254: number-led title from the real recipe count at build time.
+  title: recipeHubTitle(),
+  description: recipeHubDescription(),
   path: "/recipes/",
   noindex: !PUBLIC_RECIPES_INDEXABLE,
 });
 
 export default function RecipesPage() {
   const recipes = allRecipesWithImageState();
+  const dates = recipeLibraryDates();
   return (
     <RecipePageShell>
       <JsonLd
@@ -27,9 +30,11 @@ export default function RecipesPage() {
           { name: "Recipes", url: `${SITE_URL}/recipes/` },
         ])}
       />
+      <JsonLd data={buildRecipeItemListJsonLd(RECIPES)} />
       <section className="border-b border-[var(--marketing-border)] px-4 pb-8 pt-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
-          <h1 className="font-serif-heading text-3xl font-bold text-slate-900 sm:text-4xl">Easy pantry recipes from what you have</h1>
+          <h1 className="font-serif-heading text-3xl font-bold text-slate-900 sm:text-4xl">{RECIPES.length}+ easy pantry recipes from what you have</h1>
+          <RecipeDates published={dates.published} updated={dates.updated} className="mt-2" />
           <p className="mt-3 max-w-2xl text-base text-slate-700 sm:text-lg">
             Cook from pantry staples and leftovers. Every recipe lists times and substitutions, and scales to the number of servings you need.
           </p>
