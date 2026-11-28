@@ -21,6 +21,24 @@ describe("site metadata (PP-103)", () => {
     expect(pricing.openGraph?.title).toBe("Simple Pricing - Start Free | Pantry Hub");
   });
 
+  it("supports a sized article OG image with dates (PP-254)", () => {
+    const meta = createPageMetadata({
+      title: "Black Bean Tacos",
+      path: "/recipes/black-bean-tacos/",
+      image: "/recipes/social/black-bean-tacos-16x9.webp",
+      imageWidth: 1200,
+      imageHeight: 675,
+      imageAlt: "Tacos",
+      ogType: "article",
+      publishedTime: "2026-11-26",
+      modifiedTime: "2026-11-27",
+    });
+    expect(meta.openGraph).toMatchObject({ type: "article", publishedTime: "2026-11-26", modifiedTime: "2026-11-27" });
+    expect(meta.openGraph?.images).toEqual([{ url: "/recipes/social/black-bean-tacos-16x9.webp", width: 1200, height: 675, alt: "Tacos" }]);
+    expect(meta.twitter?.images).toEqual(["/recipes/social/black-bean-tacos-16x9.webp"]);
+    expect(createPageMetadata({ title: "Terms" }).openGraph).toMatchObject({ type: "website" });
+  });
+
   it("marks non-landing pages noindex, nofollow", () => {
     const meta = createPageMetadata({ title: "Sign In", path: "/auth/signin/", noindex: true });
     expect(meta.robots).toMatchObject({ index: false, follow: false });

@@ -25,7 +25,8 @@ import { MarketingNav } from "@/components/marketing/MarketingNav";
 import { RecipeBrowser } from "@/components/recipes-public/RecipeBrowser";
 import { DEFAULT_FILTERS, filterRecipes } from "@/components/recipes-public/recipe-filter";
 import { buildFaqJsonLd, buildRecipeJsonLd, isoDuration } from "@/components/recipes-public/recipe-jsonld";
-import { RECIPES, getRecipe, recipeMetaDescription, relatedRecipes, totalMinutes } from "@/content/recipes";
+import { socialImagePath } from "@/content/recipes/social-images";
+import { RECIPES, getRecipe, recipeHubDescription, recipeHubTitle as hubTitle, recipeMetaDescription, relatedRecipes, totalMinutes } from "@/content/recipes";
 import {
   MIN_RECIPES_FOR_SITEMAP,
   PUBLIC_RECIPES_INDEXABLE,
@@ -447,8 +448,8 @@ describe("recipe page (PP-184)", () => {
 
   it("uses the illustration as the OG image and shows the honest caption", async () => {
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "canned-tuna-pasta" }) });
-    expect(JSON.stringify(meta.openGraph?.images)).toContain("/recipes/canned-tuna-pasta.webp");
-    expect(JSON.stringify(meta.twitter?.images)).toContain("/recipes/canned-tuna-pasta.webp");
+    expect(JSON.stringify(meta.openGraph?.images)).toContain("/recipes/social/canned-tuna-pasta-16x9.webp");
+    expect(JSON.stringify(meta.twitter?.images)).toContain("/recipes/social/canned-tuna-pasta-16x9.webp");
     const { container } = await renderRecipe("canned-tuna-pasta");
     expect(screen.queryByTestId("recipe-image-placeholder")).toBeNull();
     const hero = screen.getByRole("img", { name: getRecipe("canned-tuna-pasta")!.imageAlt });
@@ -459,12 +460,16 @@ describe("recipe page (PP-184)", () => {
         .map((n) => n.textContent ?? "")
         .find((t) => t.includes('"Recipe"')) ?? "{}"
     );
-    expect(recipeLd.image).toEqual(["https://www.mypantryhub.com/recipes/canned-tuna-pasta.webp"]);
+    expect(recipeLd.image).toEqual([
+      "https://www.mypantryhub.com/recipes/social/canned-tuna-pasta-1x1.webp",
+      "https://www.mypantryhub.com/recipes/social/canned-tuna-pasta-4x3.webp",
+      "https://www.mypantryhub.com/recipes/social/canned-tuna-pasta-16x9.webp",
+    ]);
   });
 
   it("uses the batch 2 illustration in JSON-LD and has no placeholder", async () => {
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "lasagna-soup" }) });
-    expect(JSON.stringify(meta.openGraph?.images)).toContain("/recipes/lasagna-soup.webp");
+    expect(JSON.stringify(meta.openGraph?.images)).toContain("/recipes/social/lasagna-soup-16x9.webp");
     const { container } = await renderRecipe("lasagna-soup");
     expect(screen.queryByTestId("recipe-image-placeholder")).toBeNull();
     const hero = screen.getByRole("img", { name: getRecipe("lasagna-soup")!.imageAlt });
@@ -474,14 +479,18 @@ describe("recipe page (PP-184)", () => {
         .map((n) => n.textContent ?? "")
         .find((t) => t.includes('"Recipe"')) ?? "{}"
     );
-    expect(recipeLd.image).toEqual(["https://www.mypantryhub.com/recipes/lasagna-soup.webp"]);
+    expect(recipeLd.image).toEqual([
+      "https://www.mypantryhub.com/recipes/social/lasagna-soup-1x1.webp",
+      "https://www.mypantryhub.com/recipes/social/lasagna-soup-4x3.webp",
+      "https://www.mypantryhub.com/recipes/social/lasagna-soup-16x9.webp",
+    ]);
     expect(screen.getAllByTestId("recipe-newsletter-form").length).toBeGreaterThan(0);
     expect(screen.getByText("We'll email new recipes occasionally. Unsubscribe anytime.")).toBeTruthy();
   });
 
   it("uses the holiday illustration in JSON-LD and has no placeholder", async () => {
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "leftover-turkey-pot-pie" }) });
-    expect(JSON.stringify(meta.openGraph?.images)).toContain("/recipes/leftover-turkey-pot-pie.webp");
+    expect(JSON.stringify(meta.openGraph?.images)).toContain("/recipes/social/leftover-turkey-pot-pie-16x9.webp");
     const { container } = await renderRecipe("leftover-turkey-pot-pie");
     expect(screen.queryByTestId("recipe-image-placeholder")).toBeNull();
     const hero = screen.getByRole("img", { name: getRecipe("leftover-turkey-pot-pie")!.imageAlt });
@@ -491,7 +500,11 @@ describe("recipe page (PP-184)", () => {
         .map((n) => n.textContent ?? "")
         .find((t) => t.includes('"Recipe"')) ?? "{}"
     );
-    expect(recipeLd.image).toEqual(["https://www.mypantryhub.com/recipes/leftover-turkey-pot-pie.webp"]);
+    expect(recipeLd.image).toEqual([
+      "https://www.mypantryhub.com/recipes/social/leftover-turkey-pot-pie-1x1.webp",
+      "https://www.mypantryhub.com/recipes/social/leftover-turkey-pot-pie-4x3.webp",
+      "https://www.mypantryhub.com/recipes/social/leftover-turkey-pot-pie-16x9.webp",
+    ]);
   });
 });
 
@@ -503,7 +516,8 @@ describe("Recipe JSON-LD (PP-184)", () => {
       expect(ld.name).toBe(r.title);
       expect(ld.description).toBe(r.intro);
       expect(ld.datePublished).toBe(r.datePublished);
-      expect(ld.recipeYield).toBe(`${r.servings} servings`);
+      expect(ld.recipeYield).toEqual([`${r.servings}`, `${r.servings} servings`]);
+      expect(ld.dateModified).toBe(r.updated);
       expect(ld.author).toMatchObject({ "@type": "Organization", name: "Pantry Hub" });
       expect(ld.recipeInstructions.every((st: { text: string }) => !/^step\s*\d/i.test(st.text))).toBe(true);
       expect(ld.recipeIngredient).toHaveLength(r.ingredients.length);
@@ -517,7 +531,11 @@ describe("Recipe JSON-LD (PP-184)", () => {
   it("includes image only when the image exists, and omits cookTime for no-cook recipes", () => {
     const r = getRecipe("canned-tuna-pasta")!;
     const ld = buildRecipeJsonLd(r, { hasImage: true });
-    expect(ld.image).toEqual(["https://www.mypantryhub.com/recipes/canned-tuna-pasta.webp"]);
+    expect(ld.image).toEqual([
+      "https://www.mypantryhub.com/recipes/social/canned-tuna-pasta-1x1.webp",
+      "https://www.mypantryhub.com/recipes/social/canned-tuna-pasta-4x3.webp",
+      "https://www.mypantryhub.com/recipes/social/canned-tuna-pasta-16x9.webp",
+    ]);
     expect(ld.cookTime).toBe("PT15M");
     expect(ld.prepTime).toBe("PT5M");
     expect(buildRecipeJsonLd({ ...r, cookMin: 0 }, { hasImage: false })).not.toHaveProperty("cookTime");
@@ -536,6 +554,83 @@ describe("Recipe JSON-LD (PP-184)", () => {
     expect(scripts).toHaveLength(3);
     const types = scripts.map((s) => JSON.parse(s.textContent ?? "{}")["@type"]);
     expect(types).toEqual(["Recipe", "BreadcrumbList", "FAQPage"]);
+  });
+});
+
+describe("rich results (PP-254)", () => {
+  const imageSize = (file: string): { width: number; height: number } => {
+    // WebP VP8 (lossy) header: width/height are 14-bit little-endian values at bytes 26 and 28.
+    const buf = fs.readFileSync(file);
+    expect(buf.toString("ascii", 0, 4)).toBe("RIFF");
+    expect(buf.toString("ascii", 8, 12)).toBe("WEBP");
+    expect(buf.toString("ascii", 12, 16)).toBe("VP8 ");
+    return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+  };
+
+  it("hub title and H1 are number-led from the real recipe count; description fits", () => {
+    expect(hubTitle(96)).toBe("96+ Easy Pantry Recipes From What You Have | Pantry Hub");
+    expect(browseMetadata.title).toEqual({ absolute: `${RECIPES.length}+ Easy Pantry Recipes From What You Have | Pantry Hub` });
+    expect(recipeHubDescription().length).toBeLessThanOrEqual(160);
+    expect(browseMetadata.description).toBe(recipeHubDescription());
+    expect(browseMetadata.description).toContain(`${RECIPES.length}+`);
+    expect(`${browseMetadata.description}${String(browseMetadata.title)}`).not.toMatch(MODEL_NAMES);
+  });
+
+  it("hub has an ItemList of every recipe URL in order, and visible dates", async () => {
+    const el = await RecipesPage();
+    const { container } = render(el);
+    const lds = Array.from(container.querySelectorAll('script[type="application/ld+json"]')).map((n) =>
+      JSON.parse(n.textContent ?? "{}")
+    );
+    const list = lds.find((l) => l["@type"] === "ItemList");
+    expect(list.numberOfItems).toBe(RECIPES.length);
+    expect(list.itemListElement.map((i: { url: string }) => i.url)).toEqual(
+      RECIPES.map((r) => `https://www.mypantryhub.com/recipes/${r.slug}/`)
+    );
+    expect(list.itemListElement.map((i: { position: number }) => i.position)).toEqual(RECIPES.map((_, i) => i + 1));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`${RECIPES.length}+ easy pantry recipes from what you have`);
+    const dates = screen.getByTestId("recipe-dates");
+    expect(dates.textContent).toContain("Published Nov 26, 2026");
+    expect(dates.textContent).toContain("Updated Nov 26, 2026");
+  });
+
+  it("every recipe has 1200px+ 16:9, 4:3 and 1:1 derivatives, an article OG image, and complete Recipe JSON-LD", async () => {
+    for (const r of RECIPES) {
+      const sizes = { "16x9": [1200, 675], "4x3": [1200, 900], "1x1": [1200, 1200] } as const;
+      for (const [key, [w, h]] of Object.entries(sizes)) {
+        const file = path.join(process.cwd(), "public", socialImagePath(r.slug, key as keyof typeof sizes));
+        expect(fs.existsSync(file), file).toBe(true);
+        expect(imageSize(file)).toEqual({ width: w, height: h });
+      }
+      const meta = await generateMetadata({ params: Promise.resolve({ slug: r.slug }) });
+      const og = meta.openGraph as { type?: string; publishedTime?: string; modifiedTime?: string; images?: Array<{ url: string; width: number }> };
+      expect(og.type).toBe("article");
+      expect(og.publishedTime).toBe(r.datePublished);
+      expect(og.modifiedTime).toBe(r.updated);
+      expect(og.images?.[0].url).toBe(socialImagePath(r.slug, "16x9"));
+      expect(og.images?.[0].width).toBeGreaterThanOrEqual(1200);
+      const ld = JSON.parse(JSON.stringify(buildRecipeJsonLd(r, { hasImage: true })));
+      expect(ld.image).toHaveLength(3);
+      expect(ld.publisher).toMatchObject({ "@type": "Organization", name: "Pantry Hub" });
+      expect(ld.datePublished).toBe(r.datePublished);
+      expect(ld.dateModified).toBe(r.updated);
+      expect(ld.dateModified >= ld.datePublished).toBe(true);
+      expect(ld.prepTime).toMatch(/^PT(\d+H)?(\d+M)?$/);
+      expect(ld.totalTime).toMatch(/^PT(\d+H)?(\d+M)?$/);
+      expect(ld.recipeCategory).toBeTruthy();
+      expect(ld.keywords).toContain("pantry recipe");
+      expect(ld.recipeInstructions.every((st: { "@type": string }) => st["@type"] === "HowToStep")).toBe(true);
+      expect(ld).not.toHaveProperty("nutrition");
+    }
+  });
+
+  it("recipe page shows visible published/updated dates; recipeCuisine only where known", async () => {
+    await renderRecipe("black-bean-tacos");
+    expect(screen.getByTestId("recipe-dates").textContent).toBe("Published Nov 26, 2026 · Updated Nov 26, 2026");
+    const tacos = buildRecipeJsonLd(getRecipe("black-bean-tacos")!, { hasImage: true });
+    expect(tacos.recipeCuisine).toBe("Mexican");
+    expect(buildRecipeJsonLd(getRecipe("easy-red-lentil-soup")!, { hasImage: true })).not.toHaveProperty("recipeCuisine");
+    expect(buildRecipeJsonLd(getRecipe("weeknight-chili")!, { hasImage: true }).recipeCuisine).toBe("American");
   });
 });
 

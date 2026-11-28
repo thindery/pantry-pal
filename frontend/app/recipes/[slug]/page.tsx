@@ -5,6 +5,7 @@ import { RecipePageShell } from "@/components/recipes-public/RecipePageShell";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildRecipeJsonLd, recipeUrl } from "@/components/recipes-public/recipe-jsonld";
 import { RECIPES, getRecipe, recipeMetaDescription, relatedRecipes } from "@/content/recipes";
 import { PUBLIC_RECIPES_INDEXABLE } from "@/content/recipes/config";
+import { socialImagePath } from "@/content/recipes/social-images";
 import { withImageState } from "@/content/recipes/images";
 import { BRAND_NAME, SITE_URL } from "@/lib/site-content";
 import { createPageMetadata } from "@/lib/site-metadata";
@@ -27,7 +28,13 @@ export async function generateMetadata({ params }: RecipePageProps) {
     title: recipe.seoTitle,
     description: recipeMetaDescription(recipe),
     path: `/recipes/${recipe.slug}/`,
-    image: hasImage ? recipe.image : undefined,
+    // PP-254: 1200x675 (16:9) derivative so og:image / twitter:image are 1200px wide or larger.
+    ...(hasImage
+      ? { image: socialImagePath(recipe.slug, "16x9"), imageWidth: 1200, imageHeight: 675, imageAlt: recipe.imageAlt }
+      : {}),
+    ogType: "article",
+    publishedTime: recipe.datePublished,
+    modifiedTime: recipe.updated,
     noindex: !PUBLIC_RECIPES_INDEXABLE,
   });
 }

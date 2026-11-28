@@ -17,6 +17,7 @@ import {
   servingsForFactor,
 } from "@/lib/recipe-scaling";
 import { RecipeCard } from "./RecipeCard";
+import { RecipeDates } from "./RecipeDates";
 import { RecipeImage } from "./RecipeImage";
 import { RecipeNewsletterForm } from "./RecipeNewsletterForm";
 import { RecipeSignedInActions } from "./RecipeSignedInActions";
@@ -89,6 +90,7 @@ export function RecipeDetail({ recipe, related }: { recipe: RecipeWithImage; rel
         </nav>
 
         <h1 className="mt-4 font-serif-heading text-3xl font-bold text-slate-900 sm:text-4xl">{recipe.title}</h1>
+        <RecipeDates published={recipe.datePublished} updated={recipe.updated} className="mt-2" />
         <p className="mt-3 max-w-2xl text-base text-slate-700 sm:text-lg">{recipe.intro}</p>
 
         <RecipeSignedInActions recipe={recipe} />

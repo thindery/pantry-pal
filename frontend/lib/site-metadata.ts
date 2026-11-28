@@ -9,6 +9,15 @@ type PageMetadataOptions = {
   path?: string;
   /** OG/Twitter image path (defaults to the site-wide /og-image card). */
   image?: string;
+  /** Pixel size of `image`. Defaults to the 1200x630 site card. */
+  imageWidth?: number;
+  imageHeight?: number;
+  /** Alt text for the OG image. Defaults to the social title. */
+  imageAlt?: string;
+  /** Open Graph type. Recipes use "article" with the two dates below (YYYY-MM-DD). */
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
   /** Send `noindex, nofollow` (auth, checkout, and other non-landing surfaces). */
   noindex?: boolean;
 };
@@ -30,6 +39,12 @@ export function createPageMetadata({
   description = SITE_DESCRIPTION,
   path = "/",
   image = "/og-image",
+  imageWidth = 1200,
+  imageHeight = 630,
+  imageAlt,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
   noindex = false,
 }: PageMetadataOptions): Metadata {
   const canonical = canonicalPath(path);
@@ -45,9 +60,11 @@ export function createPageMetadata({
       description,
       url,
       siteName: BRAND_NAME,
-      type: "website",
+      ...(ogType === "article"
+        ? { type: "article" as const, ...(publishedTime ? { publishedTime } : {}), ...(modifiedTime ? { modifiedTime } : {}) }
+        : { type: "website" as const }),
       locale: "en_US",
-      images: [{ url: image, width: 1200, height: 630, alt: socialTitle }],
+      images: [{ url: image, width: imageWidth, height: imageHeight, alt: imageAlt ?? socialTitle }],
     },
     twitter: {
       card: "summary_large_image",
