@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-28, 8:52 AM CT (PP-253 live at `630d006` #180; GROWTH-003 GA4 reporting rules still open)
+Last updated: 2026-11-28, 3:40 PM CT (PP-254 recipe rich results live at `6628303` #182; PP-253 live at `630d006` #180; GROWTH-003 GA4 reporting rules still open)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -41,7 +41,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-244 | Real signup timestamps and login events so 7/30-day signups are measurable | P1 | can ship now | ✅ Live Nov 27, ~6:20 PM CT, build `35f9a8f`, [#177](https://github.com/thindery/pantry-pal/pull/177) |
 | PP-249 | Family plan sells household features that are not built | P1 | approved (Tylor via Remy, 5:16 PM CT) | ✅ Live Nov 27, ~6:20 PM CT, build `35f9a8f`, [#177](https://github.com/thindery/pantry-pal/pull/177) |
 | PP-252 | Acquisition push: directories, recipe pins and posts as Tylor | P1 | directories approved (Tylor, 6:02 PM CT); posts still need Tylor yes | 🚧 Directories in progress (free only, Pantry Hub brand); no social posts |
-| PP-254 | Recipe hub + recipe pages earn Google rich results: number-led hub title, dates, 1200px images (16:9, 4:3, 1:1), fuller Recipe JSON-LD, ItemList, `max-image-preview:large` | P1 | can ship now | 🚧 In progress Nov 28 |
+| PP-254 | Recipe hub + recipe pages earn Google rich results: number-led hub title, dates, 1200px images (16:9, 4:3, 1:1), fuller Recipe JSON-LD, ItemList, `max-image-preview:large` | P1 | can ship now | ✅ Live Nov 28, ~3:35 PM CT, build `6628303`, [#182](https://github.com/thindery/pantry-pal/pull/182). Manual: "Request indexing" in Search Console |
 
 ### P2
 

@@ -1,6 +1,6 @@
 # PP-254: Recipe hub and recipe pages earn Google rich results (number-led title, dates, images, JSON-LD)
 
-**Status:** 🚧 In progress (Nov 28)
+**Status:** ✅ Live Nov 28, ~3:35 PM CT, build `6628303`, [#182](https://github.com/thindery/pantry-pal/pull/182). Manual follow-up: click "Request indexing" in Search Console
 **Priority:** P1
 **Phase:** Growth / SEO
 **Created:** 2026-11-28
@@ -32,8 +32,8 @@
 - [x] 288 image derivatives at 1200px wide, test asserts every file and its pixel size
 - [x] `max-image-preview:large` in the root robots meta
 - [x] Typecheck, lint, tests, build
-- [ ] Deployed; live hub and a recipe verified (title, robots, og:image, JSON-LD)
-- [ ] Sitemap resubmitted; Search Console URL inspection run on the hub and 2 recipes
+- [x] Deployed; live hub and a recipe verified (title, robots, og:image, JSON-LD). `build-id.txt` = `6628303`
+- [x] Sitemap resubmitted (HTTP 204); URL Inspection run on the hub, Black Bean Tacos and Canned Tuna Pasta. All are indexed and Google already detects Recipes + Breadcrumbs, but the last crawl was Nov 27, before this change, so the new fields show after the next crawl
 - [ ] Manual: someone clicks "Request indexing" in Search Console for the hub and top recipes (the API cannot)
 
 ## Allowed paths
