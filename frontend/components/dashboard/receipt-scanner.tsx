@@ -5,6 +5,7 @@ import type { ScanResult } from "@/types";
 import { scanReceiptBackend } from "@/services/apiService";
 import { compressReceiptImage, ReceiptImageError } from "@/lib/compress-receipt-image";
 import { ReceiptScanOverlay } from "@/components/dashboard/receipt-scan-overlay";
+import { categoryIcon } from "@/lib/category-icons";
 
 interface ReceiptScannerProps {
   onAddItems: (items: ScanResult[]) => Promise<void>;
@@ -238,12 +239,33 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
             </div>
             <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
               {scanResults.map((item, _index) => (
-                <div key={_index} className="px-6 py-4 flex justify-between items-center">
-                  <div>
-                    <p className="font-medium text-slate-800">{item.name}</p>
-                    <p className="text-xs text-slate-400 capitalize">{item.category || 'other'}</p>
+                <div key={_index} className="px-6 py-4 flex justify-between items-center gap-3">
+                  {item.imageUrl ? (
+                    // Product CDN thumbnails (Open Food Facts / UPCitemdb); not in next/image allowlist.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.imageUrl}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 shrink-0 rounded-lg bg-slate-100 object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="h-12 w-12 shrink-0 rounded-lg bg-slate-100 flex items-center justify-center text-2xl"
+                      aria-hidden="true"
+                    >
+                      {categoryIcon(item.category || "other", item.name)}
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-slate-800 truncate">{item.name}</p>
+                    <p className="text-xs text-slate-400 capitalize truncate">
+                      {item.brand ? `${item.brand} · ` : ""}
+                      {item.category || "other"}
+                    </p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <p className="font-bold text-emerald-600">
                       +{item.quantity} {item.unit || 'units'}
                     </p>

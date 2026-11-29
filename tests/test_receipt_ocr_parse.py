@@ -56,3 +56,51 @@ def test_parse_grocery_abbreviations_tax_flags_plu_and_qty_at():
 
 def test_parse_skips_blank_and_short_lines():
     assert parse_receipt_lines("\\nA\\n  \\n") == []
+
+
+CASHSAVER_STYLE = """
+CHERRY COKE 6PK
+4900007596                 3.48 F
+FOLGERS BLACK SILK
+2550030439                 8.98 F
+PLU 4053 LEMONS 2 @ 0.48
+0.96 F
+"""
+
+
+def test_parse_extracts_ten_digit_upc_and_skips_short_plu():
+    items = parse_receipt_lines(CASHSAVER_STYLE)
+    found = {item["name"].lower(): item for item in items}
+    assert found["cherry coke 6pk"]["upc"] == "4900007596"
+    assert found["cherry coke 6pk"]["price"] == 3.48
+    assert found["folgers black silk"]["upc"] == "2550030439"
+    assert "lemons" in found
+    assert found["lemons"]["upc"] == "4053"
+
+
+
+def test_skips_non_item_lines_cost_plus_deposits_and_fees():
+    # (d) coupons, discounts, deposits, bag fees, tax, totals, COST PLUS markup.
+    text = """
+SPRITE                    3.48 F
+COST PLUS 10%             5.21 F
+BOTTLE DEPOSIT            0.10 T
+BAG FEE                   0.08 T
+COUPON SAVE               -1.00
+SUBTOTAL                 12.52
+TAX                       0.82
+TOTAL                    13.34
+"""
+    items = parse_receipt_lines(text)
+    names = [item["name"].lower() for item in items]
+    assert names == ["sprite"]
+    assert items[0]["price"] == 3.48
+
+
+def test_quantity_at_price_sets_qty_two():
+    # (e) "2 @ 0.48" → quantity 2
+    items = parse_receipt_lines("LEMONS 2 @ 0.48          0.96 F")
+    assert len(items) == 1
+    assert items[0]["name"].lower() == "lemons"
+    assert items[0]["quantity"] == 2.0
+    assert items[0]["price"] == 0.96

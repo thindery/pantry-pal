@@ -42,6 +42,7 @@ _SCHEMA = {
                     "unit": {"type": "STRING"},
                     "category": {"type": "STRING"},
                     "price": {"type": "NUMBER", "nullable": True},
+                    "upc": {"type": "STRING", "nullable": True},
                 },
                 "required": ["name"],
             },

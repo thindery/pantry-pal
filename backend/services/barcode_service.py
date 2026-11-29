@@ -21,8 +21,10 @@ UNKNOWN_PRODUCT_PLACEHOLDER = "unknown product"
 
 OPEN_FOOD_FACTS_API = "https://world.openfoodfacts.org/api/v0/product"
 UPCITEMDB_API = "https://api.upcitemdb.com/prod/trial/lookup"
+OPEN_FOOD_FACTS_SEARCH_API = "https://world.openfoodfacts.org/cgi/search.pl"
 PRODUCT_CACHE_MAX_AGE_DAYS = int(os.getenv("PRODUCT_CACHE_MAX_AGE_DAYS", "60"))
 OPEN_FOOD_FACTS_TIMEOUT_SECONDS = 4.0
+OPEN_FOOD_FACTS_SEARCH_TIMEOUT_SECONDS = 2.0
 UPCITEMDB_TIMEOUT_SECONDS = 6.0
 LOOKUP_USER_AGENT = "PantryHub/1.0 (https://www.mypantryhub.com)"
 
@@ -439,3 +441,187 @@ async def lookup_external_product(barcode: str) -> dict[str, Any]:
         if _should_skip_remaining_source_attempts(result):
             break
     return last
+
+
+def gtin_check_digit(body: str) -> str:
+    """GTIN check digit for a 7, 11, or 12-digit body (EAN-8 / UPC-A / EAN-13)."""
+    total = 0
+    for index, char in enumerate(reversed(body)):
+        total += int(char) * (3 if index % 2 == 0 else 1)
+    return str((10 - (total % 10)) % 10)
+
+
+def is_valid_gtin(digits: str) -> bool:
+    if not digits.isdigit() or len(digits) not in (8, 12, 13, 14):
+        return False
+    return gtin_check_digit(digits[:-1]) == digits[-1]
+
+
+# Produce PLUs are typically 4–5 digits. Retail UPC/EAN codes are 8+.
+MIN_RECEIPT_BARCODE_DIGITS = 8
+
+
+def expand_upc_e(upc_e: str) -> str | None:
+    """Expand an 8-digit UPC-E (number system 0 or 1) to UPC-A, or None."""
+    digits = "".join(c for c in (upc_e or "") if c.isdigit())
+    if len(digits) != 8 or digits[0] not in "01":
+        return None
+    number_system, check, body = digits[0], digits[7], digits[1:7]
+    last = body[5]
+    if last in "012":
+        upc_a = f"{number_system}{body[0]}{body[1]}{last}0000{body[2]}{body[3]}{body[4]}{check}"
+    elif last == "3":
+        upc_a = f"{number_system}{body[0]}{body[1]}{body[2]}00000{body[3]}{body[4]}{check}"
+    elif last == "4":
+        upc_a = f"{number_system}{body[0]}{body[1]}{body[2]}{body[3]}00000{body[4]}{check}"
+    else:
+        upc_a = f"{number_system}{body[0]}{body[1]}{body[2]}{body[3]}{body[4]}0000{last}{check}"
+    if gtin_check_digit(upc_a[:11]) != upc_a[11]:
+        return None
+    return upc_a
+
+
+def is_random_weight_code(raw: str | None) -> bool:
+    """In-store random-weight / price-embedded codes start with 2 (or 02 as EAN-13).
+
+    These encode a store item number plus the price, so they must not be
+    looked up as manufacturer UPCs. 10-digit CashSaver-style codes that
+    happen to start with 2 (e.g. Folgers ``2550030439``) are not random-weight.
+    """
+    digits = "".join(c for c in (raw or "") if c.isdigit())
+    # 12-digit UPC-A prefix 2, or the EAN-13 form (2… / 02…). 10- and 11-digit
+    # codes starting with 2 can be CashSaver-style manufacturer UPCs (Folgers).
+    if len(digits) == 12 and digits.startswith("2"):
+        return True
+    if len(digits) == 13 and digits.startswith(("2", "02")):
+        return True
+    return False
+
+
+def receipt_barcode_candidates(raw: str | None) -> list[str]:
+    """Normalize a receipt-printed product code into UPC-A / EAN lookup keys.
+
+    CashSaver (and similar) often print 10-digit codes that drop the UPC-A
+    leading zero and the trailing check digit, e.g. ``4900007596`` →
+    ``049000075960`` and ``2550030439`` → ``025500304397``. Short PLUs and
+    random-weight (price-embedded) codes are skipped. 8-digit UPC-E is
+    expanded to UPC-A. EAN-13 / GTIN-14 collapse to UPC-A when they carry
+    a leading zero. Existing ``barcode_variants`` still adds the EAN-13
+    form at lookup time.
+    """
+    digits = "".join(c for c in (raw or "") if c.isdigit())
+    if len(digits) < MIN_RECEIPT_BARCODE_DIGITS or len(digits) > 14:
+        return []
+    if is_random_weight_code(digits):
+        return []
+
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def add(code: str) -> None:
+        if code and code not in seen:
+            seen.add(code)
+            out.append(code)
+
+    if len(digits) == 8:
+        expanded = expand_upc_e(digits)
+        if expanded:
+            add(expanded)
+        else:
+            add(digits)  # EAN-8
+        return out
+
+    if len(digits) in (10, 11):
+        body11 = digits.zfill(11)
+        add(body11 + gtin_check_digit(body11))
+        # 11 digits that already include the check digit but dropped the
+        # leading 0. Do not apply this when the value already starts with 0
+        # (that is the 11-digit UPC-A body) — a padded checksum can collide.
+        if len(digits) == 11 and not digits.startswith("0"):
+            padded12 = "0" + digits
+            if is_valid_gtin(padded12):
+                add(padded12)
+        return [code for code in out if not is_random_weight_code(code)]
+
+    if len(digits) == 14 and digits.startswith("0") and is_valid_gtin(digits[1:]):
+        digits = digits[1:]
+    if len(digits) == 13 and digits.startswith("0") and is_valid_gtin(digits[1:]):
+        add(digits[1:])
+        add(digits)
+        return out
+
+    add(digits)
+    return out
+
+
+async def search_open_food_facts_by_name(name: str) -> dict[str, Any]:
+    """Cheap, short-timeout Open Food Facts search when a receipt line has no code."""
+    query = " ".join(str(name or "").split())[:80]
+    if len(query) < 3:
+        return {"success": False, "cached": False, "notFound": True, "error": "Query too short"}
+    try:
+        async with httpx.AsyncClient(timeout=OPEN_FOOD_FACTS_SEARCH_TIMEOUT_SECONDS) as client:
+            response = await client.get(
+                OPEN_FOOD_FACTS_SEARCH_API,
+                params={
+                    "search_terms": query,
+                    "search_simple": 1,
+                    "action": "process",
+                    "json": 1,
+                    "page_size": 1,
+                },
+                headers=_lookup_headers(),
+            )
+        if response.status_code == 429:
+            logger.warning("Open Food Facts rate-limited name search %r", query)
+            return {
+                "success": False,
+                "cached": False,
+                "rateLimited": True,
+                "timeout": False,
+                "error": "Rate limit exceeded. Please try again later.",
+            }
+        if not response.is_success:
+            logger.warning("Open Food Facts search HTTP %s for %r", response.status_code, query)
+            return {
+                "success": False,
+                "cached": False,
+                "timeout": False,
+                "error": f"HTTP error {response.status_code}",
+            }
+        data = response.json()
+        products = data.get("products") or []
+        if not products:
+            return {"success": False, "cached": False, "notFound": True, "error": "Product not found"}
+        product = products[0]
+        barcode = "".join(c for c in str(product.get("code") or "") if c.isdigit())
+        category = _map_category(
+            product.get("categories", "") or "",
+            product.get("pnns_groups_1", "") or "",
+        )
+        mapped = {
+            "barcode": barcode or None,
+            "name": product.get("product_name") or product.get("generic_name") or "Unknown Product",
+            "brand": (product.get("brands") or "").split(",")[0].strip() or None,
+            "category": category,
+            "imageUrl": product.get("image_url") or product.get("image_front_url"),
+            "ingredients": product.get("ingredients_text"),
+            "nutrition": None,
+            "source": "openfoodfacts",
+            "infoLastSynced": _now(),
+        }
+        if not _has_usable_product({"success": True, "product": mapped}):
+            return {
+                "success": False,
+                "cached": False,
+                "notFound": True,
+                "error": "Product name missing or too short",
+            }
+        return {"success": True, "cached": False, "product": mapped}
+    except httpx.TimeoutException:
+        logger.warning("Open Food Facts name search timed out for %r", query)
+        return {"success": False, "cached": False, "timeout": True, "error": "Request timed out"}
+    except Exception as exc:
+        logger.warning("Open Food Facts name search failed for %r: %s", query, exc)
+        return {"success": False, "cached": False, "error": f"Failed to fetch: {exc}"}
+

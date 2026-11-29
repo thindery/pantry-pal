@@ -12,7 +12,7 @@ from fastapi.concurrency import run_in_threadpool
 from backend.auth_session import require_authenticated_user_id
 from backend.models.responses import error_response, success_response
 from backend.models.schemas import ReceiptScanRequest
-from backend.services import ai_providers, receipt_ocr, subscription_service
+from backend.services import ai_providers, receipt_enrichment, receipt_ocr, subscription_service
 
 router = APIRouter(prefix="/api/receipts", tags=["Receipts"])
 logger = logging.getLogger("pantry.receipts")
@@ -54,11 +54,17 @@ async def scan_receipt(body: ReceiptScanRequest, user_id: str = Depends(require_
                 engine,
             )
         else:
+            try:
+                result["items"] = await receipt_enrichment.enrich_receipt_items(result["items"], store=result.get("store"))
+            except Exception:
+                logger.exception("receipt_enrichment failed; returning unenriched items")
+            matched = sum(1 for item in result["items"] if item.get("matchSource"))
             logger.info(
-                "receipt_scan engine=%s items=%d ai_items=%s",
+                "receipt_scan engine=%s items=%d ai_items=%s matched=%d",
                 engine,
                 len(result["items"]),
                 ai_count,
+                matched,
             )
         subscription_service.increment_usage(user_id, "receiptScans")
         duration_ms = int((time.time() - start) * 1000)

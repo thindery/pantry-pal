@@ -1399,7 +1399,9 @@ export function usePantryState() {
     for (const item of items) {
       try {
         const existing = inventory.find(
-          (i) => i.name.toLowerCase() === item.name.toLowerCase()
+          (i) =>
+            (item.barcode != null && item.barcode !== "" && barcodesMatch(i.barcode, item.barcode)) ||
+            i.name.toLowerCase() === item.name.toLowerCase()
         );
 
         if (existing != null) {
@@ -1411,6 +1413,7 @@ export function usePantryState() {
             quantity: item.quantity,
             unit: item.unit || 'units',
             category: item.category || 'pantry',
+            barcode: item.barcode || undefined,
           });
           addedItems.push(`${item.name} (new +${item.quantity})`);
         }
