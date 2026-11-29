@@ -50,3 +50,28 @@ describe("parseReceiptScanResponse", () => {
     expect(result.items[0].imageUrl).toContain("cherry.jpg");
   });
 });
+
+  it("passes through store ZIP, receipt date, unit price, and price badge", () => {
+    const result = parseReceiptScanResponse({
+      success: true,
+      data: {
+        store: "Cash Saver",
+        storeZip: "65802",
+        receiptDate: "2026-11-29",
+        items: [
+          {
+            name: "Cherry Coke 6pk",
+            quantity: 1,
+            price: 3.48,
+            unitPrice: 3.48,
+            productKey: "049000075960",
+            priceBadge: { level: "good", label: "Good", median: 3.79, deltaPct: -8.2, sampleCount: 12, sampleUsers: 4 },
+          },
+        ],
+      },
+    });
+    expect(result.storeZip).toBe("65802");
+    expect(result.receiptDate).toBe("2026-11-29");
+    expect(result.items[0].unitPrice).toBe(3.48);
+    expect(result.items[0].priceBadge?.label).toBe("Good");
+  });

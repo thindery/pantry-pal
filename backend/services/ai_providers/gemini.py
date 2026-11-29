@@ -31,6 +31,9 @@ _SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "store": {"type": "STRING", "nullable": True},
+        "storeAddress": {"type": "STRING", "nullable": True},
+        "storeZip": {"type": "STRING", "nullable": True},
+        "receiptDate": {"type": "STRING", "nullable": True},
         "total": {"type": "NUMBER", "nullable": True},
         "items": {
             "type": "ARRAY",
@@ -42,6 +45,8 @@ _SCHEMA = {
                     "unit": {"type": "STRING"},
                     "category": {"type": "STRING"},
                     "price": {"type": "NUMBER", "nullable": True},
+                    "unitPrice": {"type": "NUMBER", "nullable": True},
+                    "pricePerLb": {"type": "NUMBER", "nullable": True},
                     "upc": {"type": "STRING", "nullable": True},
                 },
                 "required": ["name"],

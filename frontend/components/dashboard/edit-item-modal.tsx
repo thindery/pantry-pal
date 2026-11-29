@@ -7,6 +7,7 @@ import { UNITS, CATEGORIES } from "@/lib/constants";
 import { getProductByBarcode } from "@/services/apiService";
 import { usePantry } from "@/contexts/pantry-provider";
 import { GroupWithModal } from "@/components/dashboard/GroupWithModal";
+import { PriceHistoryCard } from "@/components/dashboard/PriceHistoryCard";
 
 interface EditItemModalProps {
   item: PantryItem;
@@ -481,6 +482,8 @@ export function EditItemModal({
               {settingsFields}
             </div>
           )}
+
+          <PriceHistoryCard barcode={item.barcode} />
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between gap-2">
             {currentGroup ? (

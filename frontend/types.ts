@@ -105,17 +105,60 @@ export interface Activity {
   itemBarcode?: string | null;
 }
 
+export type PriceBadgeLevel = "great" | "good" | "typical" | "high";
+
+export interface PriceBadgeInfo {
+  level: PriceBadgeLevel;
+  label: string;
+  median: number;
+  p10?: number | null;
+  deltaPct: number;
+  sampleCount: number;
+  sampleUsers: number;
+  basis?: "zip5" | "zip3" | "national" | null;
+}
+
+export interface PricePoint {
+  observedAt: string;
+  unitPrice: number;
+  storeName?: string | null;
+  quantity?: number;
+  unit?: string;
+}
+
+export interface PriceWeekAggregate {
+  weekStart: string;
+  areaLevel?: "zip5" | "zip3" | "national";
+  area?: { median: number; count: number };
+  zip5?: { median: number; count: number };
+  zip3?: { median: number; count: number };
+  national?: { median: number; count: number };
+}
+
+export interface PriceHistory {
+  productKey: string | null;
+  locked?: boolean;
+  badge: PriceBadgeInfo | null;
+  mine: PricePoint[];
+  weeks: PriceWeekAggregate[];
+}
+
 export interface ScanResult {
   name: string;
   quantity: number;
   unit?: string;
   category?: string;
   price?: number | null;
+  unitPrice?: number | null;
+  pricePerLb?: number | null;
   barcode?: string | null;
   upc?: string | null;
+  plu?: string | null;
+  productKey?: string | null;
   brand?: string | null;
   imageUrl?: string | null;
   matchSource?: string | null;
+  priceBadge?: PriceBadgeInfo | null;
 }
 
 export interface UsageResult {

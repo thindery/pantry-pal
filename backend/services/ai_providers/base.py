@@ -30,13 +30,19 @@ RECEIPT_PROMPT = (
     "0.48. Ignore tax, subtotal, total, savings, coupons, payments, change, "
     "bottle deposits, bag fees, 'COST PLUS 10%' (or similar markup) lines, "
     "and header/footer lines. Do not invent items. Return JSON only, with: "
-    '"store" (string or null), "total" (number or null), and "items" '
+    '"store" (string or null), "storeAddress" (string or null: the street '
+    "address line from the header, if printed), \"storeZip\" (string or null: "
+    "the 5-digit ZIP from the header address, if printed), \"receiptDate\" "
+    "(string or null: the date printed on the receipt, as written), "
+    '"total" (number or null), and "items" '
     "(array). Each item has: name (string, cleaned product name), quantity "
     "(number, default 1), unit (string, default \"units\"), category "
     "(one of produce, dairy, meat, frozen, beverages, pantry, snacks, other), "
-    "price (number or null), and upc (string or null: the numeric product "
-    "code printed on the line, such as a 10–12 digit SKU/UPC; omit short "
-    "produce PLUs under 8 digits; copy the digits as printed, including "
+    "price (number or null: the line total), unitPrice (number or null: the "
+    "price of one unit; for '2 @ 0.48' this is 0.48), pricePerLb (number or "
+    "null: dollars per pound when printed, e.g. 4.99/lb), and upc (string or "
+    "null: the numeric product code printed on the line, such as a 10–12 digit "
+    "SKU/UPC or a 4–5 digit produce PLU; copy the digits as printed, including "
     "leading zeros if shown)."
 )
 
@@ -44,6 +50,9 @@ RECEIPT_JSON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
         "store": {"type": ["string", "null"]},
+        "storeAddress": {"type": ["string", "null"]},
+        "storeZip": {"type": ["string", "null"]},
+        "receiptDate": {"type": ["string", "null"]},
         "total": {"type": ["number", "null"]},
         "items": {
             "type": "array",
@@ -55,6 +64,8 @@ RECEIPT_JSON_SCHEMA: dict[str, Any] = {
                     "unit": {"type": "string"},
                     "category": {"type": "string"},
                     "price": {"type": ["number", "null"]},
+                    "unitPrice": {"type": ["number", "null"]},
+                    "pricePerLb": {"type": ["number", "null"]},
                     "upc": {"type": ["string", "null"]},
                 },
                 "required": ["name"],
@@ -146,6 +157,8 @@ def normalize_receipt(provider: str, data: Any) -> dict[str, Any]:
             if digits:
                 upc = digits[:14]
                 break
+        unit_price = _num(raw.get("unitPrice") or raw.get("unit_price"))
+        price_per_lb = _num(raw.get("pricePerLb") or raw.get("price_per_lb"))
         items.append(
             {
                 "name": name,
@@ -153,14 +166,22 @@ def normalize_receipt(provider: str, data: Any) -> dict[str, Any]:
                 "unit": (str(raw.get("unit") or "units").strip()[:20]) or "units",
                 "category": category,
                 "price": _num(raw.get("price")),
+                "unitPrice": unit_price,
+                "pricePerLb": price_per_lb,
                 "upc": upc,
                 "confidence": 85,
             }
         )
     store = data.get("store")
+    store_address = data.get("storeAddress") or data.get("store_address")
+    store_zip = data.get("storeZip") or data.get("store_zip")
+    receipt_date = data.get("receiptDate") or data.get("receipt_date")
     return {
         "items": items,
         "store": str(store).strip()[:50] if isinstance(store, str) and store.strip() else None,
+        "storeAddress": str(store_address).strip()[:200] if isinstance(store_address, str) and store_address.strip() else None,
+        "storeZip": str(store_zip).strip()[:10] if isinstance(store_zip, str) and store_zip.strip() else None,
+        "receiptDate": str(receipt_date).strip()[:40] if isinstance(receipt_date, str) and str(receipt_date).strip() else None,
         "total": _num(data.get("total")),
         "rawText": "",
         "confidence": 85 if items else 40,

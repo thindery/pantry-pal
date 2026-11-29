@@ -115,6 +115,11 @@ def parse_receipt_lines(text: str) -> list[dict[str, Any]]:
             price = round(unit_price * quantity, 2)
         else:
             price = line_price
+        if unit_price is None and quantity > 1:
+            unit_price = round(price / quantity, 2)
+        elif unit_price is None:
+            unit_price = price
+        raw_line = line
         items.append(
             {
                 "name": name,
@@ -122,7 +127,9 @@ def parse_receipt_lines(text: str) -> list[dict[str, Any]]:
                 "unit": "units",
                 "category": detect_category(name),
                 "price": price,
+                "unitPrice": unit_price,
                 "upc": upc,
+                "rawLine": raw_line,
                 "confidence": 75,
             }
         )
