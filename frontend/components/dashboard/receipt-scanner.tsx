@@ -16,6 +16,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
   const [scanResults, setScanResults] = useState<ScanResult[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -96,6 +97,9 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
     setBase64Image(null);
     setScanResults(null);
     setError(null);
+    if (cameraInputRef.current != null) {
+      cameraInputRef.current.value = '';
+    }
     if (fileInputRef.current != null) {
       fileInputRef.current.value = '';
     }
@@ -136,6 +140,15 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
             <div className="text-6xl">📷</div>
             <p className="text-slate-500">Take a photo or upload a receipt image</p>
             <input
+              ref={cameraInputRef}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={handleFileSelect}
+              className="hidden"
+              id="receipt-camera-input"
+            />
+            <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
@@ -145,7 +158,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
             />
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <label
-                htmlFor="receipt-file-input"
+                htmlFor="receipt-camera-input"
                 className="bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-emerald-700 active:bg-emerald-800 transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <span>📷</span> Take Photo
