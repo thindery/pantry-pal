@@ -271,8 +271,9 @@ def build_recipes(user_id: str, tier: str, options: dict[str, Any]) -> dict[str,
         temperature = llm_client.REGENERATE_TEMPERATURE if regenerate else llm_client.DEFAULT_TEMPERATURE
         request_id = str(uuid.uuid4())
         configured = {
-            llm_client.PROVIDER_OLLAMA: llm_client.ollama_configured(),
             llm_client.PROVIDER_GEMINI: llm_client.gemini_configured(),
+            llm_client.PROVIDER_GEMINI_PAID: llm_client.gemini_paid_configured(),
+            llm_client.PROVIDER_OLLAMA: llm_client.ollama_configured(),
         }
         for provider in llm_client.PROVIDERS:
             if not configured[provider]:

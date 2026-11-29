@@ -1,8 +1,9 @@
 """Text/JSON chat client for Pro AI features (PP-183). Server-side only.
 
-Provider order matches PP-186 (receipt AI): Ollama Cloud (`gemma4:cloud`) first,
-Gemini (`gemini-3.1-flash-lite`) only when Ollama errors, times out, is not
-configured, or hits a cap/quota. A valid answer is final.
+Provider order (PP-255): Ollama Cloud (`gemma4:cloud`) first, then Gemini on the
+free key (GEMINI_API_KEY), then Gemini on the paid key (GEMINI_API_KEY_PAID),
+model `gemini-3.1-flash-lite` (cheapest that passed the quality test). Each falls
+through on error, timeout, not configured, or cap/quota. A valid answer is final.
 
 This module never decides *whether* a call may happen. Every call must go
 through `backend.services.ai_guard`, which checks the kill switch and both
@@ -36,6 +37,7 @@ from backend.services.ai_providers.base import (
     KIND_NOT_CONFIGURED,
     KIND_TIMEOUT,
     PROVIDER_GEMINI,
+    PROVIDER_GEMINI_PAID,
     PROVIDER_OLLAMA,
     PROVIDERS,
 )
@@ -81,11 +83,22 @@ def estimate_tokens(text: str) -> int:
     return (len(text) + 3) // 4
 
 
-def timeout_seconds() -> float:
+def timeout_seconds(provider: str | None = None) -> float:
     try:
-        return max(1.0, float(os.getenv("AI_PROVIDER_TIMEOUT_SECONDS", "25")))
+        gen = max(1.0, float(os.getenv("AI_PROVIDER_TIMEOUT_SECONDS", "25")))
     except ValueError:
-        return 25.0
+        gen = 25.0
+    if provider == PROVIDER_OLLAMA:
+        try:
+            val = max(1.0, float(os.getenv("AI_OLLAMA_TIMEOUT_SECONDS", "15")))
+        except ValueError:
+            val = 15.0
+        return min(val, gen)
+    return gen
+
+
+def ollama_timeout_seconds() -> float:
+    return timeout_seconds(PROVIDER_OLLAMA)
 
 
 def _post(url: str, headers: dict[str, str], payload: dict[str, Any], timeout: float) -> httpx.Response:
@@ -133,7 +146,7 @@ def ollama_chat_json(prompt: str, schema: dict[str, Any], max_output_tokens: int
         "messages": [{"role": "user", "content": prompt}],
     }
     try:
-        resp = _post(f"{host}/api/chat", headers, payload, timeout_seconds())
+        resp = _post(f"{host}/api/chat", headers, payload, ollama_timeout_seconds())
     except httpx.TimeoutException as exc:
         raise ProviderError(PROVIDER_OLLAMA, KIND_TIMEOUT, "timeout") from exc
     except httpx.HTTPError as exc:
@@ -164,6 +177,10 @@ def gemini_configured() -> bool:
     return _gemini_receipt.is_configured()
 
 
+def gemini_paid_configured() -> bool:
+    return _gemini_receipt.is_paid_configured()
+
+
 def _to_gemini_schema(schema: Any) -> Any:
     """JSON Schema subset -> Gemini OpenAPI subset (upper-case types, no unions)."""
     if isinstance(schema, dict):
@@ -187,10 +204,17 @@ def _to_gemini_schema(schema: Any) -> Any:
     return schema
 
 
-def gemini_chat_json(prompt: str, schema: dict[str, Any], max_output_tokens: int, temperature: float = DEFAULT_TEMPERATURE) -> ChatResult:
-    key = os.getenv("GEMINI_API_KEY", "").strip()
+def gemini_chat_json(
+    prompt: str,
+    schema: dict[str, Any],
+    max_output_tokens: int,
+    temperature: float = DEFAULT_TEMPERATURE,
+    provider: str = PROVIDER_GEMINI,
+) -> ChatResult:
+    key_env = "GEMINI_API_KEY_PAID" if provider == PROVIDER_GEMINI_PAID else "GEMINI_API_KEY"
+    key = os.getenv(key_env, "").strip()
     if not key:
-        raise ProviderError(PROVIDER_GEMINI, KIND_NOT_CONFIGURED, "no_key")
+        raise ProviderError(provider, KIND_NOT_CONFIGURED, "no_key")
     model = gemini_model()
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -210,28 +234,45 @@ def gemini_chat_json(prompt: str, schema: dict[str, Any], max_output_tokens: int
             timeout_seconds(),
         )
     except httpx.TimeoutException as exc:
-        raise ProviderError(PROVIDER_GEMINI, KIND_TIMEOUT, "timeout") from exc
+        raise ProviderError(provider, KIND_TIMEOUT, "timeout") from exc
     except httpx.HTTPError as exc:
-        raise ProviderError(PROVIDER_GEMINI, KIND_ERROR, type(exc).__name__) from exc
+        raise ProviderError(provider, KIND_ERROR, type(exc).__name__) from exc
     if resp.status_code >= 400:
-        raise classify_http_failure(PROVIDER_GEMINI, resp.status_code, resp.text)
+        raise classify_http_failure(provider, resp.status_code, resp.text)
     try:
         body = resp.json()
         text = body["candidates"][0]["content"]["parts"][0]["text"]
     except (ValueError, KeyError, IndexError, TypeError) as exc:
-        raise ProviderError(PROVIDER_GEMINI, KIND_BAD_JSON, "bad_body") from exc
+        raise ProviderError(provider, KIND_BAD_JSON, "bad_body") from exc
     usage = body.get("usageMetadata") or {}
     p_tok = int(usage.get("promptTokenCount") or estimate_tokens(prompt))
     c_tok = int(usage.get("candidatesTokenCount") or estimate_tokens(text or ""))
     try:
         data = json.loads(text)
     except (ValueError, TypeError) as exc:
-        raise ProviderError(PROVIDER_GEMINI, KIND_BAD_JSON, "bad_json", p_tok, c_tok) from exc
-    return ChatResult(data, PROVIDER_GEMINI, model, p_tok, c_tok)
+        raise ProviderError(provider, KIND_BAD_JSON, "bad_json", p_tok, c_tok) from exc
+    return ChatResult(data, provider, model, p_tok, c_tok)
 
 
-_CALLERS = {PROVIDER_OLLAMA: ollama_chat_json, PROVIDER_GEMINI: gemini_chat_json}
-_MODELS = {PROVIDER_OLLAMA: ollama_model, PROVIDER_GEMINI: gemini_model}
+def gemini_paid_chat_json(
+    prompt: str,
+    schema: dict[str, Any],
+    max_output_tokens: int,
+    temperature: float = DEFAULT_TEMPERATURE,
+) -> ChatResult:
+    return gemini_chat_json(prompt, schema, max_output_tokens, temperature, provider=PROVIDER_GEMINI_PAID)
+
+
+_CALLERS = {
+    PROVIDER_OLLAMA: ollama_chat_json,
+    PROVIDER_GEMINI: gemini_chat_json,
+    PROVIDER_GEMINI_PAID: gemini_paid_chat_json,
+}
+_MODELS = {
+    PROVIDER_OLLAMA: ollama_model,
+    PROVIDER_GEMINI: gemini_model,
+    PROVIDER_GEMINI_PAID: gemini_model,
+}
 
 
 def call_provider(
@@ -252,7 +293,12 @@ def model_for(provider: str) -> str:
 _capped_until: dict[str, float] = {}
 
 
-def cap_cooldown_seconds() -> float:
+def cap_cooldown_seconds(provider: str = PROVIDER_GEMINI) -> float:
+    if provider == PROVIDER_OLLAMA:
+        try:
+            return max(0.0, float(os.getenv("AI_OLLAMA_CAP_COOLDOWN_SECONDS", "3600")))
+        except ValueError:
+            return 3600.0
     try:
         return max(0.0, float(os.getenv("AI_CAP_COOLDOWN_SECONDS", "600")))
     except ValueError:
@@ -264,7 +310,7 @@ def in_cooldown(provider: str) -> bool:
 
 
 def mark_capped(provider: str) -> None:
-    _capped_until[provider] = time.monotonic() + cap_cooldown_seconds()
+    _capped_until[provider] = time.monotonic() + cap_cooldown_seconds(provider)
 
 
 def reset_state() -> None:

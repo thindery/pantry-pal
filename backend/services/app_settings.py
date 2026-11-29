@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 
-from backend.services.ai_providers.base import DEFAULT_PROVIDER, PROVIDERS
+from backend.services.ai_providers.base import DEFAULT_PROVIDER, PROVIDERS, SELECTABLE_PROVIDERS
 from database.db import db_connection
 
 logger = logging.getLogger("pantry.app_settings")
@@ -41,11 +41,11 @@ def get_ai_provider() -> str:
     except Exception:
         logger.warning("ai provider setting unreadable, using default=%s", DEFAULT_PROVIDER)
         return DEFAULT_PROVIDER
-    return value if value in PROVIDERS else DEFAULT_PROVIDER
+    return value if value in SELECTABLE_PROVIDERS else DEFAULT_PROVIDER
 
 
 def set_ai_provider(provider: str, updated_by: str | None = None) -> str:
-    if provider not in PROVIDERS:
+    if provider not in SELECTABLE_PROVIDERS:
         raise ValueError("unknown provider")
     set_setting(AI_PROVIDER_KEY, provider, updated_by)
     return provider

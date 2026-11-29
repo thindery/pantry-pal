@@ -34,6 +34,7 @@ def _env(monkeypatch):
     monkeypatch.setenv("AI_RECEIPT_SCAN_ENABLED", "1")
     monkeypatch.setenv("OLLAMA_API_KEY", SECRET)
     monkeypatch.setenv("GEMINI_API_KEY", SECRET)
+    monkeypatch.setenv("GEMINI_API_KEY_PAID", SECRET + "-paid")
     monkeypatch.delenv("OLLAMA_HOST", raising=False)
     ai_providers.reset_state()
     yield
@@ -46,9 +47,9 @@ def selected(monkeypatch):
 
     def _set(value: str | None):
         def fake():
-            from backend.services.app_settings import DEFAULT_PROVIDER, PROVIDERS
+            from backend.services.app_settings import DEFAULT_PROVIDER, SELECTABLE_PROVIDERS
 
-            return value if value in PROVIDERS else DEFAULT_PROVIDER
+            return value if value in SELECTABLE_PROVIDERS else DEFAULT_PROVIDER
 
         monkeypatch.setattr("backend.services.app_settings.get_ai_provider", fake)
 
@@ -59,10 +60,14 @@ def selected(monkeypatch):
 @pytest.fixture
 def calls(monkeypatch):
     log: list[str] = []
-    behavior = {"ollama": lambda: _result("ollama"), "gemini": lambda: _result("gemini")}
+    behavior = {
+        "gemini": lambda: _result("gemini"),
+        "gemini_paid": lambda: _result("gemini_paid"),
+        "ollama": lambda: _result("ollama"),
+    }
 
     def make(name):
-        def fake(image, timeout):
+        def fake(image, timeout, *args, **kwargs):
             log.append(name)
             out = behavior[name]()
             if isinstance(out, Exception):
@@ -71,8 +76,9 @@ def calls(monkeypatch):
 
         return fake
 
-    monkeypatch.setattr(ollama, "scan_receipt", make("ollama"))
     monkeypatch.setattr(gemini, "scan_receipt", make("gemini"))
+    monkeypatch.setattr(gemini, "scan_receipt_paid", make("gemini_paid"))
+    monkeypatch.setattr(ollama, "scan_receipt", make("ollama"))
     log_obj = type("Calls", (), {"log": log, "behavior": behavior})
     return log_obj
 
@@ -83,6 +89,7 @@ def calls(monkeypatch):
 def test_default_provider_is_ollama_when_nothing_stored(selected):
     selected(None)
     assert ai_providers.provider_order("anything-else")[0] == "ollama"
+    assert ai_providers.provider_order("anything-else") == ["ollama", "gemini", "gemini_paid"]
     from backend.services.app_settings import get_ai_provider
 
     assert get_ai_provider() == "ollama"
@@ -94,6 +101,8 @@ def test_get_ai_provider_defaults_to_ollama_on_missing_row_bad_value_or_db_error
     with patch.object(app_settings, "get_setting", return_value=None):
         assert app_settings.get_ai_provider() == "ollama"
     with patch.object(app_settings, "get_setting", return_value="gpt-9"):
+        assert app_settings.get_ai_provider() == "ollama"
+    with patch.object(app_settings, "get_setting", return_value="ollama"):
         assert app_settings.get_ai_provider() == "ollama"
     with patch.object(app_settings, "get_setting", return_value="gemini"):
         assert app_settings.get_ai_provider() == "gemini"
@@ -125,7 +134,7 @@ def test_zero_items_from_ollama_is_a_success_not_a_failure(calls):
 
 
 @pytest.mark.parametrize("kind", [KIND_ERROR, KIND_TIMEOUT, KIND_CAP, "not_configured"])
-def test_ollama_failure_or_cap_falls_over_to_gemini(calls, kind):
+def test_ollama_failure_or_cap_falls_over_to_free_gemini(calls, kind):
     calls.behavior["ollama"] = lambda: ProviderError("ollama", kind, "x")
     result = ai_providers.scan_receipt_with_ai(IMG)
     assert result["provider"] == "gemini"
@@ -135,26 +144,43 @@ def test_ollama_failure_or_cap_falls_over_to_gemini(calls, kind):
 def test_ollama_unexpected_exception_also_falls_over(calls):
     calls.behavior["ollama"] = lambda: RuntimeError("boom")
     assert ai_providers.scan_receipt_with_ai(IMG)["provider"] == "gemini"
-
-
-def test_both_fail_returns_none_so_caller_uses_pytesseract(calls):
-    calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_CAP, "http_429")
-    calls.behavior["gemini"] = lambda: ProviderError("gemini", KIND_ERROR, "http_500")
-    assert ai_providers.scan_receipt_with_ai(IMG) is None
     assert calls.log == ["ollama", "gemini"]
 
 
-def test_manually_selected_gemini_falls_back_to_ollama(calls, selected):
-    selected("gemini")
-    calls.behavior["gemini"] = lambda: ProviderError("gemini", KIND_ERROR, "http_500")
-    assert ai_providers.scan_receipt_with_ai(IMG)["provider"] == "ollama"
-    assert calls.log == ["gemini", "ollama"]
-
-
-def test_cap_sets_cooldown_so_ollama_is_not_hammered(calls):
+@pytest.mark.parametrize("kind", [KIND_ERROR, KIND_TIMEOUT, KIND_CAP])
+def test_ollama_and_free_gemini_fail_falls_back_to_paid(calls, kind):
     calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_CAP, "http_429")
-    ai_providers.scan_receipt_with_ai(IMG)
-    ai_providers.scan_receipt_with_ai(IMG)
+    calls.behavior["gemini"] = lambda: ProviderError("gemini", kind, "x")
+    assert ai_providers.scan_receipt_with_ai(IMG)["provider"] == "gemini_paid"
+    assert calls.log == ["ollama", "gemini", "gemini_paid"]
+
+
+def test_all_fail_returns_none_so_caller_uses_pytesseract(calls):
+    calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_CAP, "http_429")
+    calls.behavior["gemini"] = lambda: ProviderError("gemini", KIND_CAP, "http_429")
+    calls.behavior["gemini_paid"] = lambda: ProviderError("gemini_paid", KIND_ERROR, "http_500")
+    assert ai_providers.scan_receipt_with_ai(IMG) is None
+    assert calls.log == ["ollama", "gemini", "gemini_paid"]
+
+
+def test_paid_key_not_configured_skips_cleanly(calls, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY_PAID", raising=False)
+    calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_CAP, "http_429")
+    calls.behavior["gemini"] = lambda: ProviderError("gemini", KIND_CAP, "http_429")
+    result = ai_providers.scan_receipt_with_ai(IMG)
+    assert result is None
+    assert calls.log == ["ollama", "gemini"]
+
+
+def test_ollama_429_sets_cooldown_3600_default(calls):
+    assert ai_providers._cap_cooldown("ollama") == 3600.0
+    assert ai_providers._cap_cooldown("gemini") == 600.0
+    calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_CAP, "http_429")
+    first = ai_providers.scan_receipt_with_ai(IMG)
+    assert first["provider"] == "gemini"
+    assert calls.log == ["ollama", "gemini"]
+    second = ai_providers.scan_receipt_with_ai(IMG)
+    assert second["provider"] == "gemini"
     assert calls.log == ["ollama", "gemini", "gemini"]
 
 
@@ -242,6 +268,14 @@ def test_gemini_default_model_is_pinned_flash_lite(monkeypatch):
     with patch("httpx.post", return_value=reply) as post:
         gemini.scan_receipt(IMG, 5)
     assert "models/gemini-3.1-flash-lite:generateContent" in post.call_args.args[0]
+
+
+def test_gemini_paid_sends_paid_key_in_header():
+    reply = _resp(200, {"candidates": [{"content": {"parts": [{"text": json.dumps(AI_ITEMS)}]}}]})
+    with patch("httpx.post", return_value=reply) as post:
+        out = gemini.scan_receipt_paid(IMG, 5)
+    assert out["items"][0]["category"] == "dairy"
+    assert post.call_args.kwargs["headers"]["x-goog-api-key"] == f"{SECRET}-paid"
 
 
 def test_ollama_real_world_weekly_cap_message_is_a_cap():
@@ -333,6 +367,19 @@ def test_gemini_without_key_makes_no_call(monkeypatch):
     post.assert_not_called()
 
 
+def test_ollama_timeout_env_respected(monkeypatch):
+    monkeypatch.setenv("AI_OLLAMA_TIMEOUT_SECONDS", "8")
+    assert ai_providers._timeout("ollama") == 8.0
+    assert ollama.default_timeout() == 8.0
+    monkeypatch.setenv("AI_PROVIDER_TIMEOUT_SECONDS", "10")
+    monkeypatch.setenv("AI_OLLAMA_TIMEOUT_SECONDS", "20")
+    assert ai_providers._timeout("ollama") == 10.0
+    assert ollama.default_timeout() == 10.0
+    monkeypatch.setenv("AI_OLLAMA_TIMEOUT_SECONDS", "0")
+    assert ai_providers._timeout("ollama") == 1.0
+    assert ollama.default_timeout() == 1.0
+
+
 # ── Route: /api/receipts/scan ────────────────────────────────────────────────
 
 
@@ -357,18 +404,21 @@ def test_route_uses_ai_result_when_ollama_works_and_skips_ocr(route, calls):
 
 def test_route_ollama_cap_uses_gemini(route, calls):
     calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_CAP, "http_429")
+    calls.behavior["gemini"] = lambda: {"items": [{"name": "Gemini Milk"}], "store": "S", "total": 2.0, "rawText": "", "confidence": 85}
     body = route.post().json()
-    assert body["data"]["items"][0]["name"] == "gemini item"
+    assert body["data"]["items"][0]["name"] == "Gemini Milk"
     assert calls.log == ["ollama", "gemini"]
     route.ocr.assert_not_called()
 
 
-def test_route_both_fail_uses_pytesseract_as_today(route, calls):
-    calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_ERROR, "http_500")
-    calls.behavior["gemini"] = lambda: ProviderError("gemini", KIND_TIMEOUT, "timeout")
+def test_route_all_fail_uses_pytesseract_as_today(route, calls):
+    calls.behavior["ollama"] = lambda: ProviderError("ollama", KIND_TIMEOUT, "timeout")
+    calls.behavior["gemini"] = lambda: ProviderError("gemini", KIND_ERROR, "http_500")
+    calls.behavior["gemini_paid"] = lambda: ProviderError("gemini_paid", KIND_ERROR, "http_500")
     body = route.post().json()
     assert body["data"]["items"][0]["name"] == "OCR Item"
     assert body["meta"]["ocrEngine"] == "pytesseract"
+    assert calls.log == ["ollama", "gemini", "gemini_paid"]
     route.ocr.assert_called_once()
 
 
@@ -405,21 +455,21 @@ def test_admin_ai_provider_get_defaults_to_ollama_and_exposes_no_keys(admin_clie
     data = body["data"]
     assert data["provider"] == "ollama"
     assert data["options"] == ["ollama", "gemini"]
-    assert data["ollamaConfigured"] is True and data["geminiConfigured"] is True
+    assert data["ollamaConfigured"] is True and data["geminiConfigured"] is True and data["geminiPaidConfigured"] is True
     assert SECRET not in json.dumps(body)
 
 
 def test_admin_ai_provider_put_persists_and_rejects_unknown(admin_client):
     with patch("backend.services.app_settings.set_setting") as store, patch(
-        "backend.services.app_settings.get_setting", return_value="gemini"
+        "backend.services.app_settings.get_setting", return_value="ollama"
     ):
-        ok = admin_client.put("/api/admin/ai-provider", json={"provider": "gemini"})
+        ok = admin_client.put("/api/admin/ai-provider", json={"provider": "ollama"})
         bad = admin_client.put("/api/admin/ai-provider", json={"provider": "gpt"})
-    assert ok.status_code == 200 and ok.json()["data"]["provider"] == "gemini"
-    store.assert_called_once_with("ai_receipt_provider", "gemini", "admin_1")
+    assert ok.status_code == 200 and ok.json()["data"]["provider"] == "ollama"
+    store.assert_called_once_with("ai_receipt_provider", "ollama", "admin_1")
     assert bad.status_code == 422
 
 
 def test_admin_ai_provider_requires_admin(client, auth_headers):
     assert client.get("/api/admin/ai-provider").status_code in (401, 403)
-    assert client.put("/api/admin/ai-provider", json={"provider": "gemini"}).status_code in (401, 403)
+    assert client.put("/api/admin/ai-provider", json={"provider": "ollama"}).status_code in (401, 403)
