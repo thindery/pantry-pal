@@ -49,7 +49,21 @@ def is_configured() -> bool:
     return has_key or _host() != DEFAULT_HOST
 
 
-def scan_receipt(image_b64: str, timeout: float) -> dict[str, Any]:
+def default_timeout() -> float:
+    try:
+        gen = max(1.0, float(os.getenv("AI_PROVIDER_TIMEOUT_SECONDS", "25")))
+    except ValueError:
+        gen = 25.0
+    try:
+        val = max(1.0, float(os.getenv("AI_OLLAMA_TIMEOUT_SECONDS", "15")))
+    except ValueError:
+        val = 15.0
+    return min(val, gen)
+
+
+def scan_receipt(image_b64: str, timeout: float | None = None) -> dict[str, Any]:
+    if timeout is None:
+        timeout = default_timeout()
     if not is_configured():
         raise ProviderError(PROVIDER_OLLAMA, KIND_NOT_CONFIGURED, "no_key")
     host = _host()

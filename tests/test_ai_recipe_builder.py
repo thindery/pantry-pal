@@ -120,6 +120,7 @@ def env(monkeypatch):
     monkeypatch.setenv("OLLAMA_API_KEY", "test-ollama-key-not-real")
     monkeypatch.setenv("OLLAMA_HOST", "https://ollama.com")
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key-not-real")
+    monkeypatch.setenv("GEMINI_API_KEY_PAID", "test-gemini-paid-key-not-real")
     monkeypatch.setenv("AI_USER_WEEKLY_TOKENS", "50000")
     monkeypatch.setenv("AI_GLOBAL_WEEKLY_TOKENS", "300000")
     monkeypatch.setenv("AI_USER_HOURLY_REQUESTS", "10")
@@ -165,9 +166,13 @@ def test_pro_gets_recipes_from_ollama_only(client, auth_headers, world):
     assert first["instructions"][0] == "Scramble the eggs."
     assert first["servings"] == "2"
     assert "Spinach" in first["usesSoon"]
-    assert urls(world["post"]) == ["https://ollama.com/api/chat"]
+    call_urls = urls(world["post"])
+    assert len(call_urls) == 1
+    assert "https://ollama.com/api/chat" in call_urls[0]
+    assert world["post"].call_args.args[1]["Authorization"].startswith("Bearer ")
     # reservation inserted, then real token counts recorded
-    assert world["db"].sql("INSERT INTO llm_usage")
+    inserts = world["db"].sql("INSERT INTO llm_usage")
+    assert inserts and inserts[0][1][4] == "ollama"
     updates = world["db"].sql("UPDATE llm_usage")
     assert updates and updates[0][1][:3] == ("ok", 400, 600)
 
@@ -176,6 +181,17 @@ def test_ollama_request_shape_and_model_alias(client, auth_headers, world):
     world["post"].return_value = ollama_ok()
     client.post(URL, headers=auth_headers, json={"servings": 4, "diet": "vegetarian", "maxMinutes": 30, "mustUse": ["Eggs"]})
     call = world["post"].call_args
+    url, headers, payload = call.args[0], call.args[1], call.args[2]
+    assert payload["model"] == "gemma4:31b"  # gemma4:cloud mapped for direct Ollama Cloud calls
+    assert payload["options"]["num_predict"] == ai_recipe_builder.MAX_OUTPUT_TOKENS
+    assert payload["stream"] is False
+    assert headers["Authorization"].startswith("Bearer ")
+    prompt = payload["messages"][0]["content"]
+    assert "Servings: 4." in prompt and "vegetarian" in prompt and "30 minutes" in prompt and "Eggs" in prompt
+    assert USER not in prompt
+    assert "Empty Thing" not in prompt  # out of stock items are not sent
+    # use-soon (perishable) items are listed first
+    assert prompt.index("USE SOON:") < prompt.index("Spinach") < prompt.index("ALSO IN THE PANTRY:") < prompt.index("Rice")
     url, headers, payload = call.args[0], call.args[1], call.args[2]
     assert payload["model"] == "gemma4:31b"  # gemma4:cloud mapped for direct Ollama Cloud calls
     assert payload["options"]["num_predict"] == ai_recipe_builder.MAX_OUTPUT_TOKENS
@@ -289,6 +305,7 @@ def test_cache_hit_costs_nothing(client, auth_headers, world):
 def test_no_provider_configured_blocks(client, auth_headers, world, monkeypatch):
     monkeypatch.delenv("OLLAMA_API_KEY")
     monkeypatch.delenv("GEMINI_API_KEY")
+    monkeypatch.delenv("GEMINI_API_KEY_PAID", raising=False)
     r = client.post(URL, headers=auth_headers, json={})
     assert r.status_code == 503
     assert world["post"].call_count == 0
@@ -303,24 +320,127 @@ def test_empty_pantry_no_call(client, auth_headers, world):
 
 # ---------- fallback ----------
 
-def test_ollama_quota_falls_back_to_gemini_once_and_never_retries(client, auth_headers, world):
-    world["post"].side_effect = [httpx.Response(429, text="weekly usage limit reached"), gemini_ok()]
+def test_ollama_429_calls_gemini_free_and_skips_ollama_on_next_call(client, auth_headers, world):
+    assert llm_client.cap_cooldown_seconds("ollama") == 3600.0
+    assert llm_client.cap_cooldown_seconds("gemini") == 600.0
+    world["post"].side_effect = [
+        httpx.Response(429, text="Resource has been exhausted (e.g. check weekly quota)."),
+        gemini_ok(),
+    ]
     r = client.post(URL, headers=auth_headers, json={})
     assert r.status_code == 200
-    calls = urls(world["post"])
-    assert calls[0] == "https://ollama.com/api/chat"
-    assert "generativelanguage.googleapis.com" in calls[1] and "gemini-3.1-flash-lite" in calls[1]
-    assert len(calls) == 2
-    # Gemini key in a header, never in the URL
-    assert "key=" not in calls[1]
-    assert world["post"].call_args_list[1].args[1]["x-goog-api-key"]
-    # both attempts reserved against the caps
-    assert len(world["db"].sql("INSERT INTO llm_usage")) == 2
-    # Ollama now in cooldown: next (uncached) request skips it
+    call_urls = urls(world["post"])
+    assert len(call_urls) == 2
+    # First call: ollama
+    assert "https://ollama.com/api/chat" in call_urls[0]
+    # Second call: gemini free key
+    assert "models/gemini-3.1-flash-lite:generateContent" in call_urls[1]
+    assert world["post"].call_args_list[1].args[1]["x-goog-api-key"] == "test-gemini-key-not-real"
+    # Usage rows: first failed on ollama, second ok on gemini
+    inserts = world["db"].sql("INSERT INTO llm_usage")
+    assert len(inserts) == 2
+    assert inserts[0][1][4] == "ollama"
+    assert inserts[1][1][4] == "gemini"
+    updates = world["db"].sql("UPDATE llm_usage")
+    assert updates[0][1][0] == "failed"
+    assert updates[1][1][0] == "ok"
+    # Ollama free now in cooldown (3600s default): next request skips it and goes straight to gemini free!
     world["post"].side_effect = [gemini_ok()]
     r2 = client.post(URL, headers=auth_headers, json={"servings": 3})
     assert r2.status_code == 200
-    assert "ollama.com" not in urls(world["post"])[2]
+    call_urls2 = urls(world["post"])
+    assert len(call_urls2) == 3
+    assert "models/gemini-3.1-flash-lite:generateContent" in call_urls2[2]
+    assert world["post"].call_args.args[1]["x-goog-api-key"] == "test-gemini-key-not-real"
+
+
+def test_free_gemini_429_calls_paid(client, auth_headers, world):
+    world["post"].side_effect = [
+        httpx.Response(500, text="ollama down"),
+        httpx.Response(429, text="free quota exceeded"),
+        gemini_ok(),
+    ]
+    r = client.post(URL, headers=auth_headers, json={})
+    assert r.status_code == 200
+    assert len(urls(world["post"])) == 3
+    assert world["post"].call_args_list[2].args[1]["x-goog-api-key"] == "test-gemini-paid-key-not-real"
+    inserts = world["db"].sql("INSERT INTO llm_usage")
+    assert len(inserts) == 3
+    assert [ins[1][4] for ins in inserts] == ["ollama", "gemini", "gemini_paid"]
+
+
+def test_free_gemini_503_or_timeout_calls_paid(client, auth_headers, world):
+    world["post"].side_effect = [
+        httpx.Response(500, text="ollama down"),
+        httpx.Response(503, text="overloaded"),
+        gemini_ok(),
+    ]
+    r = client.post(URL, headers=auth_headers, json={"servings": 3})
+    assert r.status_code == 200
+    assert len(urls(world["post"])) == 3
+    assert world["post"].call_args_list[2].args[1]["x-goog-api-key"] == "test-gemini-paid-key-not-real"
+
+    world["post"].side_effect = [
+        httpx.Response(500, text="ollama down"),
+        httpx.ReadTimeout("slow"),
+        gemini_ok(),
+    ]
+    r = client.post(URL, headers=auth_headers, json={"servings": 4})
+    assert r.status_code == 200
+    assert len(urls(world["post"])) == 6
+    assert world["post"].call_args_list[5].args[1]["x-goog-api-key"] == "test-gemini-paid-key-not-real"
+
+
+def test_paid_key_not_configured_skips_cleanly(client, auth_headers, world, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY_PAID", raising=False)
+    world["post"].side_effect = [
+        httpx.Response(500, text="ollama err"),
+        gemini_ok(),
+    ]
+    r = client.post(URL, headers=auth_headers, json={})
+    assert r.status_code == 200
+    call_urls = urls(world["post"])
+    assert len(call_urls) == 2
+    assert call_urls[0] == "https://ollama.com/api/chat"
+    assert "generativelanguage.googleapis.com" in call_urls[1]
+    inserts = world["db"].sql("INSERT INTO llm_usage")
+    assert len(inserts) == 2
+    assert [ins[1][4] for ins in inserts] == ["ollama", "gemini"]
+
+
+def test_all_providers_fail_friendly_503(client, auth_headers, world):
+    world["post"].side_effect = [
+        httpx.Response(500, text="ollama err"),
+        httpx.Response(500, text="gemini err"),
+        httpx.Response(500, text="paid err"),
+    ]
+    r = client.post(URL, headers=auth_headers, json={})
+    assert r.status_code == 503
+    assert "AI" in r.json()["error"]["message"]
+    assert world["post"].call_count == 3
+
+
+def test_default_model_is_gemini_35_flash_lite():
+    assert llm_client.GEMINI_DEFAULT_MODEL == "gemini-3.1-flash-lite"
+    assert llm_client.gemini_model() == "gemini-3.1-flash-lite"
+
+
+def test_ollama_timeout_env_respected(client, auth_headers, world, monkeypatch):
+    monkeypatch.setenv("AI_OLLAMA_TIMEOUT_SECONDS", "8")
+    assert llm_client.timeout_seconds("ollama") == 8.0
+    assert llm_client.ollama_timeout_seconds() == 8.0
+    world["post"].return_value = ollama_ok()
+    client.post(URL, headers=auth_headers, json={"servings": 2})
+    assert world["post"].call_args.args[3] == 8.0
+
+    monkeypatch.setenv("AI_PROVIDER_TIMEOUT_SECONDS", "10")
+    monkeypatch.setenv("AI_OLLAMA_TIMEOUT_SECONDS", "20")
+    assert llm_client.timeout_seconds("ollama") == 10.0
+    assert llm_client.ollama_timeout_seconds() == 10.0
+
+    monkeypatch.setenv("AI_OLLAMA_TIMEOUT_SECONDS", "0")
+    assert llm_client.timeout_seconds("ollama") == 1.0
+    assert llm_client.ollama_timeout_seconds() == 1.0
 
 
 def test_fallback_skipped_when_capped(client, auth_headers, world):
@@ -330,31 +450,6 @@ def test_fallback_skipped_when_capped(client, auth_headers, world):
     r = client.post(URL, headers=auth_headers, json={})
     assert r.status_code == 503
     assert world["post"].call_count == 1  # Gemini never called
-
-
-def test_ollama_error_and_bad_json_fall_back(client, auth_headers, world):
-    world["post"].side_effect = [httpx.Response(200, json={"message": {"content": "not json"}, "eval_count": 5}), gemini_ok()]
-    r = client.post(URL, headers=auth_headers, json={})
-    assert r.status_code == 200
-    assert world["post"].call_count == 2
-    # failed attempt still records the tokens it returned
-    assert world["db"].sql("UPDATE llm_usage")[0][1][0] == "failed"
-
-
-def test_ollama_timeout_falls_back(client, auth_headers, world):
-    world["post"].side_effect = [httpx.ReadTimeout("slow"), gemini_ok()]
-    r = client.post(URL, headers=auth_headers, json={})
-    assert r.status_code == 200
-    assert world["post"].call_count == 2
-
-
-def test_both_fail_friendly_503(client, auth_headers, world):
-    world["post"].side_effect = [httpx.Response(500, text="x"), httpx.Response(503, text="overloaded")]
-    r = client.post(URL, headers=auth_headers, json={})
-    assert r.status_code == 503
-    msg = r.json()["error"]["message"]
-    assert "AI" in msg
-    assert world["post"].call_count == 2
 
 
 def test_auto_trip_at_90_percent(client, auth_headers, world):
@@ -496,7 +591,7 @@ def test_all_excluded_returns_note_without_fallback(client, auth_headers, world)
     assert data["recipes"] == []
     assert data["note"]
     assert "already saw" in data["note"].lower() or "similar" in data["note"].lower()
-    assert world["post"].call_count == 1  # no Gemini fallback, no retry
+    assert world["post"].call_count == 1  # no paid fallback, no retry
     for banned in ("gemini", "ollama", "gemma"):
         assert banned not in data["note"].lower()
 

@@ -148,7 +148,7 @@ class AiProviderUpdate(BaseModel):
 
 
 def _ai_provider_payload() -> dict:
-    return {"provider": app_settings.get_ai_provider(), "options": list(ai_providers.PROVIDERS), **ai_providers.provider_status()}
+    return {"provider": app_settings.get_ai_provider(), "options": list(ai_providers.SELECTABLE_PROVIDERS), **ai_providers.provider_status()}
 
 
 @router.get("/ai-provider")
