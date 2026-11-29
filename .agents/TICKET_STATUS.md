@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 4:31 PM CT (PP-259 receipt product lookup in progress; PP-258 still live at `10893bc` #190)
+Last updated: 2026-11-29, 4:51 PM CT (PP-259 receipt product lookup live at `46f5f6b` #192)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -46,7 +46,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-256 | Scan Receipt Take Photo opens the gallery, not the camera (Android Chrome) | P1 | can ship now | ✅ Live Nov 29, ~3:20 PM CT, build `5686c53`, [#186](https://github.com/thindery/pantry-pal/pull/186). Take Photo has its own `capture="environment"` input; Choose File stays gallery-only |
 | PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | P1 | can ship now | ✅ Live Nov 29, ~3:53 PM CT, build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188). Nginx 20MB body limit (reloaded 3:55 PM CT); client compresses to 2400px JPEG; Lens-style particle overlay |
 | PP-258 | Stronger receipt swarm/orbit animation, and Scan Receipt found no items on a CashSaver receipt | P1 | can ship now | ✅ Live Nov 29, ~4:20 PM CT, build `10893bc`, [#190](https://github.com/thindery/pantry-pal/pull/190). Client unwraps API `data.items`; flocks orbit then converge; 4000px long edge |
-| PP-259 | Enrich receipt items via product lookup (cache → OFF → UPCitemdb); CashSaver 10-digit UPC reconstruction | P1 | can ship now | 🚧 In progress. Receipt scan was not matching the product DB; 10-digit codes pad to UPC-A + check digit (`4900007596` → `049000075960`, `2550030439` → `025500304397`) |
+| PP-259 | Enrich receipt items via product lookup (cache → OFF → UPCitemdb); CashSaver 10-digit UPC reconstruction | P1 | can ship now | ✅ Live Nov 29, ~4:51 PM CT, build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192). 10-digit codes pad to UPC-A + check digit; PLU 4053 → Lemons; thumbnails on the review list |
 
 ### P2
 
@@ -183,7 +183,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
-| PP-259 | Enrich receipt items via product lookup; CashSaver 10-digit UPC reconstruction | 🚧 In progress | User-reported |
+| PP-259 | Enrich receipt items via product lookup; CashSaver 10-digit UPC reconstruction | ✅ Live (build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192)) | User-reported |
 | PP-258 | Stronger receipt swarm/orbit animation, and Scan Receipt found no items on a CashSaver receipt | ✅ Live (build `10893bc`, [#190](https://github.com/thindery/pantry-pal/pull/190)) | User-reported |
 | PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | ✅ Live (build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188)) | User-reported |
 | PP-256 | Scan Receipt Take Photo opens the gallery, not the camera (Android Chrome) | ✅ Live (build `5686c53`, [#186](https://github.com/thindery/pantry-pal/pull/186)) | User-reported |
