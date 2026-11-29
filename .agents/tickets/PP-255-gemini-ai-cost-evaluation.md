@@ -99,3 +99,9 @@ No new dependencies. No commits, pushes, or secrets. Don't touch other files. Do
 - Recipes rerun (8 prompts): `gemini-3.1-flash-lite` 8/8 valid, 1.3-5.2s. The 1 rule flag was a test false positive ("peanut butter" in a vegan dish), same as 3.5.
 - Chosen: **`gemini-3.1-flash-lite` for recipes and receipts on both keys** ($0.25 in / $1.50 out per 1M). It's about 37% cheaper per recipe call than 3.5 Flash-Lite at equal quality. Code default plus `GEMINI_TEXT_MODEL` / `GEMINI_RECEIPT_MODEL` in prod env. No Neon or Pro anywhere.
 - Ollama: `gemma4:31b` is valid on the account (listed by `/api/tags`; `kimi-k2.6` is also listed). Quality comparison wasn't possible: the account is at its weekly limit (429 "you (thindery) have reached your weekly usage limit"). The limit is account-wide and shared with Hermes (`ollama-cloud` provider, kimi-k2.7-code), opencode and the FlowRuns llm-proxy on the Mini. Pantry Hub made only 5 Ollama attempts ever.
+
+
+## Shipped
+- ✅ Live Nov 29, ~5:30 AM CT, build `96efd89` ([#184](https://github.com/thindery/pantry-pal/pull/184)). CI green. Local: 685 passed, 63 skipped.
+- Prod env names: `GEMINI_API_KEY` (replaced with Tylor's new free key), `GEMINI_API_KEY_PAID` (new), `GEMINI_TEXT_MODEL` / `GEMINI_RECEIPT_MODEL` = `gemini-3.1-flash-lite`. `NEXT_PUBLIC_GEMINI_API_KEY` left in place.
+- Live check in the prod container: Ollama 429 in 0.2s, then a 1h skip; free Gemini returned 3 recipes in 4.8s; a direct paid-key call returned 3 recipes; receipt chain went Ollama 429 -> free Gemini, 6/6 items.
