@@ -1,6 +1,6 @@
 # PP-259: Enrich receipt scan items from the product lookup chain
 
-**Status:** 🚧 In progress
+**Status:** ✅ Done
 **Priority:** P1
 **Phase:** Receipt scan
 **Created:** 2026-11-29
@@ -31,15 +31,21 @@ Short produce PLUs are looked up in a local IFPS map (4053 → Lemons; 9xxxx →
 
 ## Acceptance Criteria
 
-- [ ] Confirm receipt items were not previously matched against the product lookup chain
-- [ ] Unit tests: `4900007596` → `049000075960` and `2550030439` → `025500304397`
-- [ ] 4053 → Lemons; 94053 → Organic Lemons (local IFPS PLU map, no fake photos)
-- [ ] Random-weight (leading 2) not looked up; receipt name kept
-- [ ] UPC-E expands to UPC-A; EAN-13 / GTIN-14 normalize
-- [ ] Non-item lines skipped (coupons, deposits, bag fees, tax, totals, COST PLUS)
-- [ ] `2 @ 0.48` → quantity 2
-- [ ] No-code lines use OFF name search; keep receipt name if no confident match
-- [ ] Per-store receipt-code → UPC cache
-- [ ] Synthetic enrichment test (no customer receipt images)
-- [ ] Results UI shows product thumbnails when an image is found, otherwise a category icon
-- [ ] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+- [x] Confirm receipt items were not previously matched against the product lookup chain
+- [x] Unit tests: `4900007596` → `049000075960` and `2550030439` → `025500304397`
+- [x] 4053 → Lemons; 94053 → Organic Lemons (local IFPS PLU map, no fake photos)
+- [x] Random-weight (leading 2) not looked up; receipt name kept
+- [x] UPC-E expands to UPC-A; EAN-13 / GTIN-14 normalize
+- [x] Non-item lines skipped (coupons, deposits, bag fees, tax, totals, COST PLUS)
+- [x] `2 @ 0.48` → quantity 2
+- [x] No-code lines use OFF name search; keep receipt name if no confident match
+- [x] Per-store receipt-code → UPC cache
+- [x] Synthetic enrichment test (no customer receipt images)
+- [x] Results UI shows product thumbnails when an image is found, otherwise a category icon
+- [x] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+
+## Shipped
+
+- ✅ Live Nov 29, ~4:51 PM CT, build `46f5f6b` ([#192](https://github.com/thindery/pantry-pal/pull/192)). CI green. Local check: 441 frontend tests; pytest 711 passed, 63 skipped.
+- Receipt items were not previously matched against the product lookup chain. After this change, extracted codes are normalized and looked up cache → Open Food Facts → UPCitemdb; produce PLUs use a local IFPS map; the review list shows thumbnails or a category icon.
+- Tylor's receipt photos were not committed.
