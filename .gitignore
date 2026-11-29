@@ -72,3 +72,6 @@ deploy/terraform/terraform
 # Legacy lint dumps
 lint_output.txt
 lint_results.txt
+
+# Private local scratch (never commit receipt photos)
+.agents/tmp-*

@@ -182,11 +182,27 @@ export const logActivity = async (
 };
 
 // Receipt OCR API (Tesseract.js backend)
-export const scanReceiptBackend = async (base64Image: string): Promise<{ items: Array<{ name: string; quantity: number; unit?: string; category?: string }> }> =>
-  fetchApi<{ items: Array<{ name: string; quantity: number; unit?: string; category?: string }> }>('/api/receipts/scan', {
+export type ReceiptScanResult = {
+  items: Array<{ name: string; quantity: number; unit?: string; category?: string; price?: number | null }>;
+  store?: string | null;
+  total?: number | null;
+  confidence?: number;
+};
+
+/** Receipt scan payloads are `{ success, data: { items } }`. Always read `data`. */
+export function parseReceiptScanResponse(payload: unknown): ReceiptScanResult {
+  const data = unwrapData<ReceiptScanResult>(payload);
+  const items = Array.isArray(data?.items) ? data.items : [];
+  return { ...(data ?? { items: [] }), items };
+}
+
+export const scanReceiptBackend = async (base64Image: string): Promise<ReceiptScanResult> => {
+  const payload = await fetchApi<unknown>('/api/receipts/scan', {
     method: 'POST',
     body: JSON.stringify({ image: base64Image }),
   });
+  return parseReceiptScanResponse(payload);
+};
 
 // Scan/Usage API
 export const processScan = (scanData: unknown) =>

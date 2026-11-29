@@ -1,6 +1,6 @@
 /** Client-side receipt photo compression. No extra dependencies. */
 
-export const RECEIPT_MAX_LONG_EDGE = 2400;
+export const RECEIPT_MAX_LONG_EDGE = 4000;
 export const RECEIPT_JPEG_QUALITY = 0.85;
 export const RECEIPT_MAX_INPUT_BYTES = 25 * 1024 * 1024;
 export const RECEIPT_MAX_INPUT_MB = 25;

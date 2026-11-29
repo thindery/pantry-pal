@@ -77,7 +77,7 @@ def scan_receipt(image_b64: str, timeout: float, provider: str = PROVIDER_GEMINI
         ],
         "generationConfig": {
             "temperature": 0,
-            "maxOutputTokens": 2048,
+            "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
             "responseSchema": _SCHEMA,
         },

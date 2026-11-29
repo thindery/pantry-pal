@@ -21,13 +21,19 @@ DEFAULT_PROVIDER = PROVIDER_OLLAMA
 SELECTABLE_PROVIDERS = (PROVIDER_OLLAMA, PROVIDER_GEMINI)
 
 RECEIPT_PROMPT = (
-    "Read this grocery receipt photo. Return JSON only, with: "
+    "Read this grocery receipt photo. Store receipts are often abbreviated: "
+    "SKU or PLU codes before or above the name, tax flags like F or T after "
+    "the price (e.g. '3.48 F'), and quantity written as '2 @ 0.48'. Extract "
+    "every purchased product line. Use the printed product name; if the name "
+    "is missing, use a short description plus the SKU/PLU. For '2 @ 0.48', "
+    "quantity is 2 and price is the line total if shown, otherwise 2 times "
+    "0.48. Ignore tax, subtotal, total, savings, coupons, payments, change, "
+    "and header/footer lines. Do not invent items. Return JSON only, with: "
     '"store" (string or null), "total" (number or null), and "items" '
     "(array). Each item has: name (string, cleaned product name), quantity "
     "(number, default 1), unit (string, default \"units\"), category "
     "(one of produce, dairy, meat, frozen, beverages, pantry, snacks, other) "
-    "and price (number or null). Only include purchased products, not tax, "
-    "totals, discounts or payment lines. Do not invent items."
+    "and price (number or null)."
 )
 
 RECEIPT_JSON_SCHEMA: dict[str, Any] = {
@@ -107,7 +113,8 @@ def normalize_receipt(provider: str, data: Any) -> dict[str, Any]:
     """Validate model JSON and map it to the same shape the OCR path returns.
 
     Anything that is not an object with an `items` list is a provider failure,
-    so the caller can fall back. An empty `items` list is a valid answer.
+    so the caller can fall back. An empty `items` list is also treated as a
+    soft miss by the caller, which tries the next provider.
     """
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ProviderError(provider, KIND_ERROR, "bad_shape")

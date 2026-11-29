@@ -123,11 +123,20 @@ def test_selected_gemini_is_used_first(calls, selected):
     assert calls.log == ["gemini"]
 
 
-def test_zero_items_from_ollama_is_a_success_not_a_failure(calls):
+def test_zero_items_from_ollama_falls_over_to_gemini(calls):
     calls.behavior["ollama"] = lambda: {"items": [], "store": None, "total": None, "rawText": "", "confidence": 40}
     result = ai_providers.scan_receipt_with_ai(IMG)
-    assert result["provider"] == "ollama" and result["items"] == []
-    assert calls.log == ["ollama"]
+    assert result["provider"] == "gemini"
+    assert calls.log == ["ollama", "gemini"]
+
+
+def test_zero_items_from_all_providers_returns_none(calls):
+    empty = {"items": [], "store": None, "total": None, "rawText": "", "confidence": 40}
+    calls.behavior["ollama"] = lambda: empty
+    calls.behavior["gemini"] = lambda: empty
+    calls.behavior["gemini_paid"] = lambda: empty
+    assert ai_providers.scan_receipt_with_ai(IMG) is None
+    assert calls.log == ["ollama", "gemini", "gemini_paid"]
 
 
 # ── Fallback ─────────────────────────────────────────────────────────────────
@@ -429,11 +438,14 @@ def test_route_flag_off_is_pytesseract_only(route, calls, monkeypatch):
     assert calls.log == []
 
 
-def test_route_ai_zero_items_falls_to_ocr_without_calling_gemini(route, calls):
-    calls.behavior["ollama"] = lambda: {"items": [], "store": None, "total": None, "rawText": "", "confidence": 40}
+def test_route_ai_zero_items_tries_all_providers_then_ocr(route, calls):
+    empty = {"items": [], "store": None, "total": None, "rawText": "", "confidence": 40}
+    calls.behavior["ollama"] = lambda: empty
+    calls.behavior["gemini"] = lambda: empty
+    calls.behavior["gemini_paid"] = lambda: empty
     body = route.post().json()
     assert body["meta"]["ocrEngine"] == "pytesseract"
-    assert calls.log == ["ollama"]
+    assert calls.log == ["ollama", "gemini", "gemini_paid"]
 
 
 # ── Admin settings endpoints ─────────────────────────────────────────────────

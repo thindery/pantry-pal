@@ -26,26 +26,71 @@ def detect_category(name: str) -> str:
     return "other"
 
 
+_SKIP_LINE = re.compile(
+    r"\b(subtotal|sub\s*total|total|tax|balance|change|payment|tender|"
+    r"debit|credit|visa|mastercard|cash|savings?|you\s*saved|coupon|"
+    r"discount|amount\s*due|thank\s*you|cashier|register|invoice|"
+    r"receipt\s*#|member)\b",
+    re.I,
+)
+_PRICE = re.compile(r"\$?(\d+\.\d{2})\s*[A-Za-z]?\s*$")
+_QTY_AT = re.compile(r"(\d+(?:\.\d+)?)\s*@\s*\$?(\d+\.\d{2})")
+_SKU_PREFIX = re.compile(r"^(?:PLU|SKU|#)?\s*\d{4,14}\s+", re.I)
+
+
+_TRAILING_QTY_AT = re.compile(r"\d+(?:\.\d+)?\s*@\s*$")
+
+
+def _clean_item_name(name: str) -> str:
+    name = _SKU_PREFIX.sub("", name)
+    name = _QTY_AT.sub("", name)
+    name = _TRAILING_QTY_AT.sub("", name)
+    return name.strip(" -*:")[:80]
+
+
 def parse_receipt_lines(text: str) -> list[dict[str, Any]]:
+    """Parse OCR text from grocery receipts, including tax flags and qty @ price."""
     items: list[dict[str, Any]] = []
-    for line in text.splitlines():
-        line = line.strip()
-        if not line or len(line) < 3:
+    pending_name = ""
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or len(line) < 3 or _SKIP_LINE.search(line):
+            if line and _SKIP_LINE.search(line):
+                pending_name = ""
             continue
-        price_match = re.search(r"(\d+\.\d{2})\s*$", line)
-        if price_match:
-            name = line[: price_match.start()].strip(" -*")
-            if name and len(name) > 2:
-                items.append(
-                    {
-                        "name": name[:80],
-                        "quantity": 1,
-                        "unit": "units",
-                        "category": detect_category(name),
-                        "price": float(price_match.group(1)),
-                        "confidence": 75,
-                    }
-                )
+        price_match = _PRICE.search(line)
+        if not price_match:
+            cleaned = _clean_item_name(line)
+            if len(cleaned) > 2 and not cleaned.isdigit():
+                pending_name = cleaned
+            continue
+        name = _clean_item_name(line[: price_match.start()])
+        if len(name) < 3 and pending_name:
+            name = pending_name
+        pending_name = ""
+        if len(name) < 3:
+            continue
+        qty_at = _QTY_AT.search(line)
+        quantity = float(qty_at.group(1)) if qty_at else 1.0
+        if not (0 < quantity <= 1000):
+            quantity = 1.0
+        unit_price = float(qty_at.group(2)) if qty_at else None
+        line_price = float(price_match.group(1))
+        # "2 @ 0.48" / "2 @ 0.48  0.96": prefer a distinct line total, else qty * unit.
+        if qty_at and abs(line_price - unit_price) < 0.001 and quantity > 1:
+            price = round(unit_price * quantity, 2)
+        else:
+            price = line_price
+        items.append(
+            {
+                "name": name,
+                "quantity": quantity,
+                "unit": "units",
+                "category": detect_category(name),
+                "price": price,
+                "confidence": 75,
+            }
+        )
     return items
 
 
