@@ -1,29 +1,52 @@
 import { describe, expect, it } from "vitest";
 import {
+  BURST_MS,
   MIN_SPEED,
+  PHASE_ENDS,
+  burstFade,
   enforceMinSpeed,
   motionPhase,
   spawnOnEdge,
 } from "@/lib/receipt-scan-motion";
 
 describe("motionPhase", () => {
-  it("never enters a hold-still phase — wander stays above half", () => {
-    for (let i = 0; i <= 100; i += 1) {
-      const phase = motionPhase(i / 100);
-      expect(phase.wander).toBeGreaterThan(0.5);
-      expect(phase.cluster).toBeGreaterThanOrEqual(0);
-      expect(phase.cluster).toBeLessThanOrEqual(1);
-    }
+  it("follows hunt → focus → glow → release in one cycle", () => {
+    expect(motionPhase(0).name).toBe("hunt");
+    expect(motionPhase((PHASE_ENDS.hunt + PHASE_ENDS.focus) / 2).name).toBe("focus");
+    expect(motionPhase((PHASE_ENDS.focus + PHASE_ENDS.glow) / 2).name).toBe("glow");
+    expect(motionPhase((PHASE_ENDS.glow + 1) / 2).name).toBe("release");
   });
 
-  it("clusters only in brief pulses, not most of the cycle", () => {
-    let clustered = 0;
-    const steps = 200;
-    for (let i = 0; i < steps; i += 1) {
-      if (motionPhase(i / steps).cluster > 0.5) clustered += 1;
-    }
-    expect(clustered / steps).toBeLessThan(0.35);
-    expect(clustered).toBeGreaterThan(0);
+  it("hunts with full wander and no settle", () => {
+    const phase = motionPhase(0.1);
+    expect(phase.name).toBe("hunt");
+    expect(phase.wander).toBe(1);
+    expect(phase.settle).toBe(0);
+    expect(phase.glow).toBe(0);
+  });
+
+  it("focus ramps settle up so dots converge onto text rows", () => {
+    const early = motionPhase(PHASE_ENDS.hunt + 0.01);
+    const late = motionPhase(PHASE_ENDS.focus - 0.01);
+    expect(early.name).toBe("focus");
+    expect(late.settle).toBeGreaterThan(early.settle);
+    expect(late.wander).toBeLessThan(early.wander);
+  });
+
+  it("glow is fully settled with a pulsing glow, not a frozen park", () => {
+    const phase = motionPhase((PHASE_ENDS.focus + PHASE_ENDS.glow) / 2);
+    expect(phase.name).toBe("glow");
+    expect(phase.settle).toBe(1);
+    expect(phase.wander).toBe(0);
+    expect(phase.glow).toBe(1);
+  });
+
+  it("release lifts off so the loop can hunt again", () => {
+    const early = motionPhase(PHASE_ENDS.glow + 0.01);
+    const late = motionPhase(0.99);
+    expect(early.name).toBe("release");
+    expect(late.wander).toBeGreaterThan(early.wander);
+    expect(late.settle).toBeLessThan(early.settle);
   });
 });
 
@@ -45,7 +68,7 @@ describe("spawnOnEdge", () => {
 });
 
 describe("enforceMinSpeed", () => {
-  it("does not leave a nearly-stopped particle frozen", () => {
+  it("does not leave a nearly-stopped particle frozen during hunt", () => {
     const moved = enforceMinSpeed(0.2, -0.1);
     expect(Math.hypot(moved.vx, moved.vy)).toBeGreaterThanOrEqual(MIN_SPEED - 1e-6);
   });
@@ -53,5 +76,14 @@ describe("enforceMinSpeed", () => {
   it("gives a parked particle a kick instead of leaving it at rest", () => {
     const moved = enforceMinSpeed(0, 0);
     expect(Math.hypot(moved.vx, moved.vy)).toBeGreaterThanOrEqual(MIN_SPEED - 1e-6);
+  });
+});
+
+describe("burstFade", () => {
+  it("starts opaque and reaches zero at the burst duration", () => {
+    expect(burstFade(0)).toBe(1);
+    expect(burstFade(BURST_MS / 2)).toBeCloseTo(0.5, 5);
+    expect(burstFade(BURST_MS)).toBe(0);
+    expect(burstFade(BURST_MS + 50)).toBe(0);
   });
 });

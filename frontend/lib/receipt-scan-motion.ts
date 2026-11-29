@@ -1,30 +1,56 @@
-/** Motion helpers for the receipt "fairy dust" overlay (PP-260). */
+/** Motion helpers for the receipt "fairy dust" loader (PP-260). */
 
-export const SCAN_CYCLE_MS = 5200;
+export const SCAN_CYCLE_MS = 5600;
 export const TRAIL_LENGTH = 5;
 export const MIN_SPEED = 18;
+export const BURST_MS = 480;
+
+export const PHASE_ENDS = {
+  hunt: 0.36,
+  focus: 0.52,
+  glow: 0.80,
+} as const;
+
+export type LoaderPhaseName = "hunt" | "focus" | "glow" | "release";
 
 export type MotionPhase = {
-  /** 0–1 how strongly particles should cluster on a text row. */
-  cluster: number;
-  /** 0–1 wander / orbit around moving attractors. */
+  name: LoaderPhaseName;
+  /** 0–1 how strongly particles should sit on text rows / edges. */
+  settle: number;
+  /** 0–1 wander / orbit around moving attractors (hunt). */
   wander: number;
+  /** 0–1 settled shimmer / pulse (peaks during glow). */
+  glow: number;
 };
 
+function clamp01(t: number): number {
+  return Math.max(0, Math.min(1, t));
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
 /**
- * Cluster only in short pulses. There is no hold-still phase:
- * wander stays high even at peak cluster so dots keep drifting.
+ * Custom loader sequence, looping while the request is pending:
+ * hunt (fairy-dust wander) → focus (converge onto text/edges) →
+ * glow (settled dots pulse) → release back into hunt.
  */
 export function motionPhase(cycleT: number): MotionPhase {
   const t = ((cycleT % 1) + 1) % 1;
-  // Brief cluster windows around 0.22–0.38 and 0.62–0.78 of the cycle.
-  const pulse = (center: number, width: number) => {
-    const d = Math.abs(t - center);
-    if (d >= width) return 0;
-    return 0.5 + 0.5 * Math.cos((d / width) * Math.PI);
-  };
-  const cluster = Math.max(pulse(0.3, 0.12), pulse(0.7, 0.12));
-  return { cluster, wander: 0.55 + (1 - cluster) * 0.45 };
+  if (t < PHASE_ENDS.hunt) {
+    return { name: "hunt", settle: 0, wander: 1, glow: 0 };
+  }
+  if (t < PHASE_ENDS.focus) {
+    const settle = smoothstep(PHASE_ENDS.hunt, PHASE_ENDS.focus, t);
+    return { name: "focus", settle, wander: 1 - settle, glow: settle * 0.35 };
+  }
+  if (t < PHASE_ENDS.glow) {
+    return { name: "glow", settle: 1, wander: 0, glow: 1 };
+  }
+  const released = smoothstep(PHASE_ENDS.glow, 1, t);
+  return { name: "release", settle: 1 - released, wander: released, glow: 1 - released };
 }
 
 export type Rect = { x: number; y: number; width: number; height: number };
@@ -72,4 +98,8 @@ export function enforceMinSpeed(vx: number, vy: number, min = MIN_SPEED): { vx: 
   }
   const scale = min / speed;
   return { vx: vx * scale, vy: vy * scale };
+}
+
+export function burstFade(elapsedMs: number, durationMs = BURST_MS): number {
+  return clamp01(1 - elapsedMs / durationMs);
 }
