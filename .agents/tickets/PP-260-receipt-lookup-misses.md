@@ -43,3 +43,15 @@ Tylor rescanned a CashSaver receipt on build `46f5f6b` (~5:22 PM CT) and got 15 
 - [ ] Per-line enrich logs appear in backend logs
 - [ ] Unit tests for the above (no customer receipt images)
 - [ ] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+
+
+## Scan overlay animation (added 2026-11-29 5:43 PM CT)
+
+Tylor reported that on upload the receipt dots just appear statically on the image (screenshot at 5:22 PM CT: static green dots sitting on text, with "Reading your receipt…"). They must visibly move the whole time.
+
+Acceptance:
+
+- Fairy-dust feel: particles spawn from edges/corners, float in on curved paths, orbit/swirl in flocks around moving attractors, twinkle (size/opacity flicker, soft glow trails), wander across the receipt as if searching, briefly cluster on text rows then drift to the next region, never freeze.
+- Verify it actually animates on mobile Chrome: `requestAnimationFrame` keeps running after the image loads; `prefers-reduced-motion` is only treated as reduce when `matchMedia` confirms it (default is motion on; listen for changes). Genuine reduced motion is respected with the label only — no frozen dots parked on the text.
+- Do not use per-particle `shadowBlur` (expensive on Android Chrome and can stall the frame loop).
+- Ship with the lookup fixes in this ticket.
