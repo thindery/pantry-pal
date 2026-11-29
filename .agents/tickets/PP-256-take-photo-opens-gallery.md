@@ -1,6 +1,6 @@
 # PP-256: Take Photo on Scan Receipt opens the gallery, not the camera
 
-**Status:** 🚧 In progress
+**Status:** ✅ Done
 **Priority:** P1
 **Phase:** User-reported
 **Created:** 2026-11-29
@@ -23,8 +23,14 @@ Both buttons were wired to one hidden `<input type="file" accept="image/*">` wit
 
 ## Acceptance Criteria
 
-- [ ] Take Photo and Choose File no longer share a single file input
-- [ ] The Take Photo input has `accept="image/*"` and `capture="environment"`
-- [ ] The Choose File input has `accept="image/*"` and no `capture`
-- [ ] Shipped to production; `https://www.mypantryhub.com/build-id.txt` shows the new commit
-- [ ] Deployed JS includes `capture="environment"`
+- [x] Take Photo and Choose File no longer share a single file input
+- [x] The Take Photo input has `accept="image/*"` and `capture="environment"`
+- [x] The Choose File input has `accept="image/*"` and no `capture`
+- [x] Shipped to production; `https://www.mypantryhub.com/build-id.txt` shows `5686c53`
+- [x] Deployed JS includes `capture="environment"` (`/_next/static/chunks/3y0s54_g18c9g.js`)
+
+## Shipped
+
+- ✅ Live Nov 29, ~3:20 PM CT, build `5686c53` ([#186](https://github.com/thindery/pantry-pal/pull/186)). CI green. Local `npm run check`: 685 passed, 63 skipped.
+- Cause: both buttons pointed at one hidden file input with no `capture`, so Android Chrome opened the gallery.
+- Fix: dedicated camera input (`accept="image/*"` `capture="environment"` `id="receipt-camera-input"`) for Take Photo; separate gallery input (no `capture`, `id="receipt-file-input"`) for Choose File.
