@@ -184,10 +184,13 @@ ssh ovh "
     cp /opt/nginx/conf.d/pantry-pal.conf /opt/nginx/conf.d/pantry-pal.conf.bak-$(date +%Y%m%d%H%M%S)
   fi
   cp deploy/nginx/pantry-pal.conf /opt/nginx/conf.d/pantry-pal.conf
-  if docker compose -f /opt/nginx/docker-compose.yml exec -T nginx nginx -t 2>/dev/null; then
-    docker compose -f /opt/nginx/docker-compose.yml exec -T nginx nginx -s reload
+  # docker exec (not compose exec): this script exports COMPOSE_PROJECT_NAME=pantry-pal,
+  # which makes `docker compose -f /opt/nginx/docker-compose.yml exec` miss the
+  # central nginx container and skip the reload (PP-257).
+  if docker exec nginx nginx -t; then
+    docker exec nginx nginx -s reload
   else
-    echo 'WARNING: nginx container not running; skipped vhost reload (app containers are up).' >&2
+    echo 'WARNING: nginx -t failed or nginx container not running; skipped vhost reload (app containers are up).' >&2
   fi
 
   docker system prune -f

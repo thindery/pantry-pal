@@ -1,6 +1,6 @@
 # PP-257: Receipt Take Photo 413 and Lens-style scanning animation
 
-**Status:** 🚧 In progress
+**Status:** ✅ Done
 **Priority:** P1
 **Phase:** User-reported
 **Created:** 2026-11-29
@@ -25,9 +25,15 @@ Tylor also wants a Google Lens–style “reading the image” animation while t
 
 ## Acceptance Criteria
 
-- [ ] 413 cause identified (nginx 1MB default) from OVH logs
-- [ ] Client compresses receipt images before upload
-- [ ] Server/proxy limits raised to 20MB in repo nginx + Next.js proxy + FastAPI
-- [ ] Lens-style scan overlay while pending; reduced-motion fallback
-- [ ] Shipped; `https://www.mypantryhub.com/build-id.txt` shows the new commit
-- [ ] Smoke: a large (~8–10MB) POST to `/api/receipts/scan` is not 413 (401 without auth is OK)
+- [x] 413 cause identified (nginx 1MB default) from OVH logs
+- [x] Client compresses receipt images before upload
+- [x] Server/proxy limits raised to 20MB in repo nginx + Next.js proxy + FastAPI
+- [x] Lens-style scan overlay while pending; reduced-motion fallback
+- [x] Shipped; `https://www.mypantryhub.com/build-id.txt` shows `64ee37d`
+- [x] Smoke: an 8,388,621-byte POST to `/api/receipts/scan` via local nginx returned 307 (sign-in), not 413
+
+## Shipped
+
+- ✅ Live Nov 29, ~3:53 PM CT, build `64ee37d` ([#188](https://github.com/thindery/pantry-pal/pull/188)). CI green. Local `npm run check`: 437 frontend tests passed; pytest 685 passed, 63 skipped.
+- Cause: central nginx vhost had no `client_max_body_size` (default 1MB). Log at 3:38 PM CT: `client intended to send too large body: 3802792 bytes` on `POST /api/receipts/scan` → 413.
+- The first deploy copied the 20MB vhost but skipped reload because `COMPOSE_PROJECT_NAME=pantry-pal` made `docker compose -f /opt/nginx/... exec` miss the nginx container. Reloaded at 3:55 PM CT after `nginx -t` (backup `pantry-pal.conf.bak-20261129155057`). Deploy script now uses `docker exec nginx`.

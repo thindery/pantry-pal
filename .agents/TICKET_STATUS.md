@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 3:45 PM CT (PP-257 receipt 413 + scan animation in progress)
+Last updated: 2026-11-29, 3:56 PM CT (PP-257 receipt 413 + scan animation live at `64ee37d` #188)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -44,7 +44,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-254 | Recipe hub + recipe pages earn Google rich results: number-led hub title, dates, 1200px images (16:9, 4:3, 1:1), fuller Recipe JSON-LD, ItemList, `max-image-preview:large` | P1 | can ship now | ✅ Live Nov 28, ~3:35 PM CT, build `6628303`, [#182](https://github.com/thindery/pantry-pal/pull/182). Manual: "Request indexing" in Search Console |
 | PP-255 | AI provider chain: Ollama -> Gemini free key -> Gemini paid key (`GEMINI_API_KEY_PAID`), cheapest model `gemini-3.1-flash-lite` for recipes + receipts; Ollama fast failover (15s timeout, 1h skip after weekly-cap 429) | P1 | approved (Tylor via Remy, 4:50-5:02 AM CT Nov 29) | ✅ Live Nov 29, ~5:30 AM CT, build `96efd89`, [#184](https://github.com/thindery/pantry-pal/pull/184). Live check: Ollama 429 (0.2s, then 1h skip) -> free Gemini ok; paid key ok; receipt -> free Gemini 6 items |
 | PP-256 | Scan Receipt Take Photo opens the gallery, not the camera (Android Chrome) | P1 | can ship now | ✅ Live Nov 29, ~3:20 PM CT, build `5686c53`, [#186](https://github.com/thindery/pantry-pal/pull/186). Take Photo has its own `capture="environment"` input; Choose File stays gallery-only |
-| PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | P1 | can ship now | 🚧 In progress |
+| PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | P1 | can ship now | ✅ Live Nov 29, ~3:53 PM CT, build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188). Nginx 20MB body limit (reloaded 3:55 PM CT); client compresses to 2400px JPEG; Lens-style particle overlay |
 
 ### P2
 
@@ -181,7 +181,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
-| PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | 🚧 In progress | User-reported |
+| PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | ✅ Live (build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188)) | User-reported |
 | PP-256 | Scan Receipt Take Photo opens the gallery, not the camera (Android Chrome) | ✅ Live (build `5686c53`, [#186](https://github.com/thindery/pantry-pal/pull/186)) | User-reported |
 | PP-238 | Holiday recipe collection and first holiday batch (/recipes/holiday/) | ✅ Live (build `f73f60a`, [#166](https://github.com/thindery/pantry-pal/pull/166)) | Growth / recipes |
 | PP-239 | Public recipe library expansion (~60 more recipes, images with each batch) | ✅ Live (build `336b82a`, [#171](https://github.com/thindery/pantry-pal/pull/171); also #167–#170) | Growth / recipes |
