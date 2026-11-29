@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 3:24 PM CT (PP-256 Take Photo camera fix live at `5686c53` #186)
+Last updated: 2026-11-29, 3:45 PM CT (PP-257 receipt 413 + scan animation in progress)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -20,7 +20,7 @@ Last updated: 2026-11-29, 3:24 PM CT (PP-256 Take Photo camera fix live at `5686
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
-| Open by priority | P0: 5 · P1: 8 · P2: 12 · P3: 2 (27 on the board below) |
+| Open by priority | P0: 5 · P1: 9 · P2: 12 · P3: 2 (28 on the board below) |
 | User action pending | Tylor: Bing Webmaster import (PP-119); add GA4 Viewer for the read-only SA (PP-121); create a Resend read key in the mypantryhub Resend account (PP-129); OK the low-stock email copy (PP-137); AdSense in-app ad unit (PP-140); recipes and photos (PP-139) |
 
 ---
@@ -44,6 +44,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-254 | Recipe hub + recipe pages earn Google rich results: number-led hub title, dates, 1200px images (16:9, 4:3, 1:1), fuller Recipe JSON-LD, ItemList, `max-image-preview:large` | P1 | can ship now | ✅ Live Nov 28, ~3:35 PM CT, build `6628303`, [#182](https://github.com/thindery/pantry-pal/pull/182). Manual: "Request indexing" in Search Console |
 | PP-255 | AI provider chain: Ollama -> Gemini free key -> Gemini paid key (`GEMINI_API_KEY_PAID`), cheapest model `gemini-3.1-flash-lite` for recipes + receipts; Ollama fast failover (15s timeout, 1h skip after weekly-cap 429) | P1 | approved (Tylor via Remy, 4:50-5:02 AM CT Nov 29) | ✅ Live Nov 29, ~5:30 AM CT, build `96efd89`, [#184](https://github.com/thindery/pantry-pal/pull/184). Live check: Ollama 429 (0.2s, then 1h skip) -> free Gemini ok; paid key ok; receipt -> free Gemini 6 items |
 | PP-256 | Scan Receipt Take Photo opens the gallery, not the camera (Android Chrome) | P1 | can ship now | ✅ Live Nov 29, ~3:20 PM CT, build `5686c53`, [#186](https://github.com/thindery/pantry-pal/pull/186). Take Photo has its own `capture="environment"` input; Choose File stays gallery-only |
+| PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | P1 | can ship now | 🚧 In progress |
 
 ### P2
 
@@ -176,10 +177,11 @@ Triage board for work that is not done. Area inventories later in this file stay
 | PP-152 | E2E: checkout to Pro (Stripe test mode + webhook → plan active) | 🟡 Partly done (backend integration #99; Stripe test-mode browser run blocked on test keys) | E2E |
 | PP-153 | E2E: cancel subscription and billing portal | 🟡 Partly done (backend integration #99; Stripe test-mode browser run blocked on test keys) | E2E |
 
-### P1 — next up, high impact (8)
+### P1 — next up, high impact (9)
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
+| PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | 🚧 In progress | User-reported |
 | PP-256 | Scan Receipt Take Photo opens the gallery, not the camera (Android Chrome) | ✅ Live (build `5686c53`, [#186](https://github.com/thindery/pantry-pal/pull/186)) | User-reported |
 | PP-238 | Holiday recipe collection and first holiday batch (/recipes/holiday/) | ✅ Live (build `f73f60a`, [#166](https://github.com/thindery/pantry-pal/pull/166)) | Growth / recipes |
 | PP-239 | Public recipe library expansion (~60 more recipes, images with each batch) | ✅ Live (build `336b82a`, [#171](https://github.com/thindery/pantry-pal/pull/171); also #167–#170) | Growth / recipes |
