@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 
@@ -14,6 +15,7 @@ from backend.models.schemas import ReceiptScanRequest
 from backend.services import ai_providers, receipt_ocr, subscription_service
 
 router = APIRouter(prefix="/api/receipts", tags=["Receipts"])
+logger = logging.getLogger("pantry.receipts")
 
 
 @router.post("/scan")
@@ -38,9 +40,26 @@ async def scan_receipt(body: ReceiptScanRequest, user_id: str = Depends(require_
         # Threadpool: provider calls are blocking HTTP with a timeout.
         result = await run_in_threadpool(ai_providers.scan_receipt_with_ai, body.image)
         engine = "ai"
+        ai_count = 0 if result is None else len(result["items"])
         if result is None or not result["items"]:
+            logger.warning(
+                "receipt_scan ai_items=%s fallback=pytesseract",
+                "none" if result is None else "0",
+            )
             result = receipt_ocr.scan_receipt_image(body.image)
             engine = "pytesseract"
+        if not result["items"]:
+            logger.warning(
+                "receipt_scan engine=%s items=0 reason=no_items_extracted",
+                engine,
+            )
+        else:
+            logger.info(
+                "receipt_scan engine=%s items=%d ai_items=%s",
+                engine,
+                len(result["items"]),
+                ai_count,
+            )
         subscription_service.increment_usage(user_id, "receiptScans")
         duration_ms = int((time.time() - start) * 1000)
         return success_response(

@@ -4,9 +4,9 @@ Flow (only when AI_RECEIPT_SCAN_ENABLED is on; off = today's pytesseract-only pa
 
 1. Try the selected provider. Default is Ollama (also when nothing is stored).
 2. If it fails (error, timeout, not configured, bad response) or hits a cap/quota
-   (HTTP 402/429, quota text), try the other provider. A provider that succeeds,
-   even with zero items, is final: the fallback is never called "just in case".
-3. If both fail, return None and the caller runs pytesseract as before.
+   (HTTP 402/429, quota text), try the next provider. A provider that returns
+   zero items is a soft miss: log it and try the next provider (paid key, then OCR).
+3. If every provider fails or returns no items, return None and the caller runs pytesseract.
 
 Logs carry provider names, outcome kinds and HTTP status only. Never keys, URLs
 with keys, response bodies or image data.
@@ -84,7 +84,7 @@ def _cap_cooldown(provider: str = PROVIDER_GEMINI) -> float:
 
 def _max_image_bytes() -> int:
     try:
-        return int(os.getenv("AI_RECEIPT_MAX_IMAGE_BYTES", str(6 * 1024 * 1024)))
+        return int(os.getenv("AI_RECEIPT_MAX_IMAGE_BYTES", str(20 * 1024 * 1024)))
     except ValueError:
         return 6 * 1024 * 1024
 
@@ -150,7 +150,15 @@ def scan_receipt_with_ai(image_b64: str) -> dict[str, Any] | None:
                 nxt or "pytesseract",
             )
             continue
-        logger.info("ai_receipt provider=%s outcome=ok items=%d", name, len(result["items"]))
+        count = len(result["items"])
+        if count == 0:
+            logger.warning(
+                "ai_receipt provider=%s outcome=ok_empty fallback=%s",
+                name,
+                nxt or "pytesseract",
+            )
+            continue
+        logger.info("ai_receipt provider=%s outcome=ok items=%d", name, count)
         result["provider"] = name
         return result
     logger.warning("ai_receipt outcome=all_providers_failed fallback=pytesseract")
