@@ -25,6 +25,9 @@ build/
 
 # Database
 data/
+# Keep the shipped IFPS produce PLU map (PP-259).
+!backend/data/
+!backend/data/**
 *.db
 *.db-shm
 *.db-wal

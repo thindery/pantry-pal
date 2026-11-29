@@ -28,12 +28,16 @@ RECEIPT_PROMPT = (
     "is missing, use a short description plus the SKU/PLU. For '2 @ 0.48', "
     "quantity is 2 and price is the line total if shown, otherwise 2 times "
     "0.48. Ignore tax, subtotal, total, savings, coupons, payments, change, "
+    "bottle deposits, bag fees, 'COST PLUS 10%' (or similar markup) lines, "
     "and header/footer lines. Do not invent items. Return JSON only, with: "
     '"store" (string or null), "total" (number or null), and "items" '
     "(array). Each item has: name (string, cleaned product name), quantity "
     "(number, default 1), unit (string, default \"units\"), category "
-    "(one of produce, dairy, meat, frozen, beverages, pantry, snacks, other) "
-    "and price (number or null)."
+    "(one of produce, dairy, meat, frozen, beverages, pantry, snacks, other), "
+    "price (number or null), and upc (string or null: the numeric product "
+    "code printed on the line, such as a 10–12 digit SKU/UPC; omit short "
+    "produce PLUs under 8 digits; copy the digits as printed, including "
+    "leading zeros if shown)."
 )
 
 RECEIPT_JSON_SCHEMA: dict[str, Any] = {
@@ -51,6 +55,7 @@ RECEIPT_JSON_SCHEMA: dict[str, Any] = {
                     "unit": {"type": "string"},
                     "category": {"type": "string"},
                     "price": {"type": ["number", "null"]},
+                    "upc": {"type": ["string", "null"]},
                 },
                 "required": ["name"],
             },
@@ -127,10 +132,20 @@ def normalize_receipt(provider: str, data: Any) -> dict[str, Any]:
         name = str(raw.get("name") or "").strip()[:80]
         if len(name) < 2:
             continue
+        from backend.services.receipt_ocr import is_non_item_text
+
+        if is_non_item_text(name):
+            continue
         category = str(raw.get("category") or "").strip().lower()
         if category not in _CATEGORIES:
             category = detect_category(name)
         qty = _num(raw.get("quantity"))
+        upc = None
+        for key in ("upc", "barcode", "sku"):
+            digits = "".join(c for c in str(raw.get(key) or "") if c.isdigit())
+            if digits:
+                upc = digits[:14]
+                break
         items.append(
             {
                 "name": name,
@@ -138,6 +153,7 @@ def normalize_receipt(provider: str, data: Any) -> dict[str, Any]:
                 "unit": (str(raw.get("unit") or "units").strip()[:20]) or "units",
                 "category": category,
                 "price": _num(raw.get("price")),
+                "upc": upc,
                 "confidence": 85,
             }
         )

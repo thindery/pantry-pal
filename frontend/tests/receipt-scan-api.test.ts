@@ -28,4 +28,25 @@ describe("parseReceiptScanResponse", () => {
     expect(parseReceiptScanResponse({ success: true, data: {} }).items).toEqual([]);
     expect(parseReceiptScanResponse(null).items).toEqual([]);
   });
+
+  it("passes through product lookup fields for the review list", () => {
+    const result = parseReceiptScanResponse({
+      success: true,
+      data: {
+        items: [
+          {
+            name: "Cherry flavored 6 pack",
+            quantity: 1,
+            brand: "Coca-Cola",
+            barcode: "049000075960",
+            imageUrl: "https://images.openfoodfacts.org/cherry.jpg",
+            category: "beverages",
+          },
+        ],
+      },
+    });
+    expect(result.items[0].barcode).toBe("049000075960");
+    expect(result.items[0].brand).toBe("Coca-Cola");
+    expect(result.items[0].imageUrl).toContain("cherry.jpg");
+  });
 });

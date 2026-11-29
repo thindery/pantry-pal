@@ -183,7 +183,18 @@ export const logActivity = async (
 
 // Receipt OCR API (Tesseract.js backend)
 export type ReceiptScanResult = {
-  items: Array<{ name: string; quantity: number; unit?: string; category?: string; price?: number | null }>;
+  items: Array<{
+    name: string;
+    quantity: number;
+    unit?: string;
+    category?: string;
+    price?: number | null;
+    barcode?: string | null;
+    upc?: string | null;
+    brand?: string | null;
+    imageUrl?: string | null;
+    matchSource?: string | null;
+  }>;
   store?: string | null;
   total?: number | null;
   confidence?: number;

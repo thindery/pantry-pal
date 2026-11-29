@@ -30,15 +30,48 @@ _SKIP_LINE = re.compile(
     r"\b(subtotal|sub\s*total|total|tax|balance|change|payment|tender|"
     r"debit|credit|visa|mastercard|cash|savings?|you\s*saved|coupon|"
     r"discount|amount\s*due|thank\s*you|cashier|register|invoice|"
-    r"receipt\s*#|member)\b",
+    r"receipt\s*#|member|bottle\s*deposit|\bcrv\b|bag\s*(fee|charge|tax)|"
+    r"cost\s*plus|plus\s*\d+\s*%|surcharge)\b",
     re.I,
 )
+
+
+def is_non_item_text(text: str | None) -> bool:
+    """True for coupons, totals, deposits, bag fees, 'COST PLUS 10%', etc."""
+    value = (text or "").strip()
+    if not value:
+        return False
+    return bool(_SKIP_LINE.search(value))
 _PRICE = re.compile(r"\$?(\d+\.\d{2})\s*[A-Za-z]?\s*$")
 _QTY_AT = re.compile(r"(\d+(?:\.\d+)?)\s*@\s*\$?(\d+\.\d{2})")
 _SKU_PREFIX = re.compile(r"^(?:PLU|SKU|#)?\s*\d{4,14}\s+", re.I)
+_CODE = re.compile(r"(?:(?:PLU|SKU|#)\s*)?(\d{8,14})\b", re.I)
 
 
 _TRAILING_QTY_AT = re.compile(r"\d+(?:\.\d+)?\s*@\s*$")
+
+
+
+_PLU_CODE = re.compile(r"(?:PLU\s*)?(\d{4,5})\b", re.I)
+
+
+def _extract_upc(*texts: str) -> str | None:
+    """Return a printed retail UPC (8–14 digits) or a 4–5 digit produce PLU."""
+    from backend.services.barcode_service import is_random_weight_code, receipt_barcode_candidates
+    from backend.services.plu_service import lookup_plu
+
+    for text in texts:
+        if not text:
+            continue
+        for match in _CODE.finditer(text):
+            raw = match.group(1)
+            if receipt_barcode_candidates(raw) or is_random_weight_code(raw):
+                return raw
+        for match in _PLU_CODE.finditer(text):
+            raw = match.group(1)
+            if lookup_plu(raw):
+                return raw
+    return None
 
 
 def _clean_item_name(name: str) -> str:
@@ -67,6 +100,7 @@ def parse_receipt_lines(text: str) -> list[dict[str, Any]]:
         name = _clean_item_name(line[: price_match.start()])
         if len(name) < 3 and pending_name:
             name = pending_name
+        upc = _extract_upc(line, pending_name)
         pending_name = ""
         if len(name) < 3:
             continue
@@ -88,6 +122,7 @@ def parse_receipt_lines(text: str) -> list[dict[str, Any]]:
                 "unit": "units",
                 "category": detect_category(name),
                 "price": price,
+                "upc": upc,
                 "confidence": 75,
             }
         )

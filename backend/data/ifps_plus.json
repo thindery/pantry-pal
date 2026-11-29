@@ -1,0 +1,782 @@
+{
+  "3029": {
+    "category": "produce",
+    "name": "Satsuma Mandarins"
+  },
+  "3030": {
+    "category": "produce",
+    "name": "Mandarins"
+  },
+  "3047": {
+    "category": "produce",
+    "name": "Medjool Dates"
+  },
+  "3052": {
+    "category": "produce",
+    "name": "Garlic"
+  },
+  "3065": {
+    "category": "produce",
+    "name": "Cameo Apples"
+  },
+  "3066": {
+    "category": "produce",
+    "name": "Cameo Apples"
+  },
+  "3073": {
+    "category": "produce",
+    "name": "Macoun Apples"
+  },
+  "3082": {
+    "category": "produce",
+    "name": "Broccoli"
+  },
+  "3083": {
+    "category": "produce",
+    "name": "Brussels Sprouts"
+  },
+  "3107": {
+    "category": "produce",
+    "name": "Oranges"
+  },
+  "3151": {
+    "category": "produce",
+    "name": "Tomatoes on the Vine"
+  },
+  "3171": {
+    "category": "produce",
+    "name": "Limes"
+  },
+  "3268": {
+    "category": "produce",
+    "name": "Green Beans"
+  },
+  "3279": {
+    "category": "produce",
+    "name": "Kiwi"
+  },
+  "3283": {
+    "category": "produce",
+    "name": "Honeycrisp Apples"
+  },
+  "3284": {
+    "category": "produce",
+    "name": "Honeycrisp Apples"
+  },
+  "3317": {
+    "category": "produce",
+    "name": "Jazz Apples"
+  },
+  "3334": {
+    "category": "produce",
+    "name": "Pink Lady Apples"
+  },
+  "3355": {
+    "category": "produce",
+    "name": "Strawberries"
+  },
+  "3402": {
+    "category": "produce",
+    "name": "Poblano Peppers"
+  },
+  "3421": {
+    "category": "produce",
+    "name": "Seedless Watermelon"
+  },
+  "3603": {
+    "category": "produce",
+    "name": "Apricots"
+  },
+  "3615": {
+    "category": "produce",
+    "name": "Ambrosia Apples"
+  },
+  "4011": {
+    "category": "produce",
+    "name": "Bananas"
+  },
+  "4012": {
+    "category": "produce",
+    "name": "Navel Oranges"
+  },
+  "4013": {
+    "category": "produce",
+    "name": "Navel Oranges"
+  },
+  "4014": {
+    "category": "produce",
+    "name": "Valencia Oranges"
+  },
+  "4015": {
+    "category": "produce",
+    "name": "Red Delicious Apples"
+  },
+  "4016": {
+    "category": "produce",
+    "name": "Red Delicious Apples"
+  },
+  "4017": {
+    "category": "produce",
+    "name": "Granny Smith Apples"
+  },
+  "4018": {
+    "category": "produce",
+    "name": "Granny Smith Apples"
+  },
+  "4019": {
+    "category": "produce",
+    "name": "McIntosh Apples"
+  },
+  "4020": {
+    "category": "produce",
+    "name": "Golden Delicious Apples"
+  },
+  "4021": {
+    "category": "produce",
+    "name": "Golden Delicious Apples"
+  },
+  "4022": {
+    "category": "produce",
+    "name": "Green Grapes"
+  },
+  "4023": {
+    "category": "produce",
+    "name": "Red Grapes"
+  },
+  "4024": {
+    "category": "produce",
+    "name": "Bartlett Pears"
+  },
+  "4025": {
+    "category": "produce",
+    "name": "Anjou Pears"
+  },
+  "4026": {
+    "category": "produce",
+    "name": "Bosc Pears"
+  },
+  "4027": {
+    "category": "produce",
+    "name": "Grapefruit"
+  },
+  "4028": {
+    "category": "produce",
+    "name": "Strawberries"
+  },
+  "4029": {
+    "category": "produce",
+    "name": "Pineapple"
+  },
+  "4030": {
+    "category": "produce",
+    "name": "Kiwi"
+  },
+  "4031": {
+    "category": "produce",
+    "name": "Watermelon"
+  },
+  "4032": {
+    "category": "produce",
+    "name": "Seedless Watermelon"
+  },
+  "4033": {
+    "category": "produce",
+    "name": "Lemons"
+  },
+  "4034": {
+    "category": "produce",
+    "name": "Honeydew"
+  },
+  "4035": {
+    "category": "produce",
+    "name": "Nectarines"
+  },
+  "4036": {
+    "category": "produce",
+    "name": "Nectarines"
+  },
+  "4038": {
+    "category": "produce",
+    "name": "Apricots"
+  },
+  "4040": {
+    "category": "produce",
+    "name": "Plums"
+  },
+  "4041": {
+    "category": "produce",
+    "name": "Plums"
+  },
+  "4043": {
+    "category": "produce",
+    "name": "Peaches"
+  },
+  "4044": {
+    "category": "produce",
+    "name": "Peaches"
+  },
+  "4045": {
+    "category": "produce",
+    "name": "Cherries"
+  },
+  "4046": {
+    "category": "produce",
+    "name": "Hass Avocados"
+  },
+  "4047": {
+    "category": "produce",
+    "name": "Grapefruit"
+  },
+  "4048": {
+    "category": "produce",
+    "name": "Limes"
+  },
+  "4049": {
+    "category": "produce",
+    "name": "Cantaloupe"
+  },
+  "4050": {
+    "category": "produce",
+    "name": "Cantaloupe"
+  },
+  "4051": {
+    "category": "produce",
+    "name": "Mangoes"
+  },
+  "4052": {
+    "category": "produce",
+    "name": "Papaya"
+  },
+  "4053": {
+    "category": "produce",
+    "name": "Lemons"
+  },
+  "4054": {
+    "category": "produce",
+    "name": "Raspberries"
+  },
+  "4055": {
+    "category": "produce",
+    "name": "Tangerines"
+  },
+  "4060": {
+    "category": "produce",
+    "name": "Ginger"
+  },
+  "4061": {
+    "category": "produce",
+    "name": "Iceberg Lettuce"
+  },
+  "4062": {
+    "category": "produce",
+    "name": "Cucumbers"
+  },
+  "4063": {
+    "category": "produce",
+    "name": "Red Cabbage"
+  },
+  "4064": {
+    "category": "produce",
+    "name": "Kale"
+  },
+  "4065": {
+    "category": "produce",
+    "name": "Green Bell Peppers"
+  },
+  "4067": {
+    "category": "produce",
+    "name": "Zucchini"
+  },
+  "4068": {
+    "category": "produce",
+    "name": "Yellow Squash"
+  },
+  "4069": {
+    "category": "produce",
+    "name": "Eggplant"
+  },
+  "4070": {
+    "category": "produce",
+    "name": "Celery"
+  },
+  "4072": {
+    "category": "produce",
+    "name": "Russet Potatoes"
+  },
+  "4073": {
+    "category": "produce",
+    "name": "Red Potatoes"
+  },
+  "4074": {
+    "category": "produce",
+    "name": "Potatoes"
+  },
+  "4076": {
+    "category": "produce",
+    "name": "Green Leaf Lettuce"
+  },
+  "4077": {
+    "category": "produce",
+    "name": "Red Leaf Lettuce"
+  },
+  "4078": {
+    "category": "produce",
+    "name": "Corn"
+  },
+  "4079": {
+    "category": "produce",
+    "name": "Corn"
+  },
+  "4080": {
+    "category": "produce",
+    "name": "Asparagus"
+  },
+  "4081": {
+    "category": "produce",
+    "name": "Green Beans"
+  },
+  "4082": {
+    "category": "produce",
+    "name": "Eggplant"
+  },
+  "4083": {
+    "category": "produce",
+    "name": "Yukon Gold Potatoes"
+  },
+  "4085": {
+    "category": "produce",
+    "name": "White Mushrooms"
+  },
+  "4086": {
+    "category": "produce",
+    "name": "Romaine Lettuce"
+  },
+  "4087": {
+    "category": "produce",
+    "name": "Artichokes"
+  },
+  "4088": {
+    "category": "produce",
+    "name": "Red Bell Peppers"
+  },
+  "4089": {
+    "category": "produce",
+    "name": "Tomatoes"
+  },
+  "4090": {
+    "category": "produce",
+    "name": "Spinach"
+  },
+  "4091": {
+    "category": "produce",
+    "name": "White Potatoes"
+  },
+  "4093": {
+    "category": "produce",
+    "name": "Yellow Onions"
+  },
+  "4094": {
+    "category": "produce",
+    "name": "Asparagus"
+  },
+  "4095": {
+    "category": "produce",
+    "name": "White Onions"
+  },
+  "4096": {
+    "category": "produce",
+    "name": "Turnips"
+  },
+  "4124": {
+    "category": "produce",
+    "name": "Cortland Apples"
+  },
+  "4128": {
+    "category": "produce",
+    "name": "Braeburn Apples"
+  },
+  "4129": {
+    "category": "produce",
+    "name": "Red Delicious Apples"
+  },
+  "4130": {
+    "category": "produce",
+    "name": "Pink Lady Apples"
+  },
+  "4131": {
+    "category": "produce",
+    "name": "Fuji Apples"
+  },
+  "4132": {
+    "category": "produce",
+    "name": "Fuji Apples"
+  },
+  "4133": {
+    "category": "produce",
+    "name": "Gala Apples"
+  },
+  "4134": {
+    "category": "produce",
+    "name": "Gala Apples"
+  },
+  "4135": {
+    "category": "produce",
+    "name": "Gala Apples"
+  },
+  "4138": {
+    "category": "produce",
+    "name": "Granny Smith Apples"
+  },
+  "4146": {
+    "category": "produce",
+    "name": "Empire Apples"
+  },
+  "4166": {
+    "category": "produce",
+    "name": "Red Onions"
+  },
+  "4173": {
+    "category": "produce",
+    "name": "Honeycrisp Apples"
+  },
+  "4186": {
+    "category": "produce",
+    "name": "Bananas"
+  },
+  "4225": {
+    "category": "produce",
+    "name": "Hass Avocados"
+  },
+  "4226": {
+    "category": "produce",
+    "name": "Plantains"
+  },
+  "4234": {
+    "category": "produce",
+    "name": "Baby Bananas"
+  },
+  "4235": {
+    "category": "produce",
+    "name": "Red Bananas"
+  },
+  "4236": {
+    "category": "produce",
+    "name": "Plantains"
+  },
+  "4239": {
+    "category": "produce",
+    "name": "Dates"
+  },
+  "4240": {
+    "category": "produce",
+    "name": "Blueberries"
+  },
+  "4241": {
+    "category": "produce",
+    "name": "Blackberries"
+  },
+  "4260": {
+    "category": "produce",
+    "name": "Coconuts"
+  },
+  "4261": {
+    "category": "produce",
+    "name": "Coconuts"
+  },
+  "4382": {
+    "category": "produce",
+    "name": "Cara Cara Oranges"
+  },
+  "4413": {
+    "category": "produce",
+    "name": "Pears"
+  },
+  "4430": {
+    "category": "produce",
+    "name": "Pineapple"
+  },
+  "4497": {
+    "category": "produce",
+    "name": "Black Grapes"
+  },
+  "4521": {
+    "category": "produce",
+    "name": "Asparagus"
+  },
+  "4540": {
+    "category": "produce",
+    "name": "Beets"
+  },
+  "4541": {
+    "category": "produce",
+    "name": "Beets"
+  },
+  "4545": {
+    "category": "produce",
+    "name": "Butter Lettuce"
+  },
+  "4546": {
+    "category": "produce",
+    "name": "Bok Choy"
+  },
+  "4547": {
+    "category": "produce",
+    "name": "Broccoli"
+  },
+  "4548": {
+    "category": "produce",
+    "name": "Carrots"
+  },
+  "4549": {
+    "category": "produce",
+    "name": "Napa Cabbage"
+  },
+  "4550": {
+    "category": "produce",
+    "name": "Broccoli Crowns"
+  },
+  "4552": {
+    "category": "produce",
+    "name": "Broccoli"
+  },
+  "4554": {
+    "category": "produce",
+    "name": "Bunch Carrots"
+  },
+  "4555": {
+    "category": "produce",
+    "name": "Baby Carrots"
+  },
+  "4556": {
+    "category": "produce",
+    "name": "Brussels Sprouts"
+  },
+  "4558": {
+    "category": "produce",
+    "name": "Cabbage"
+  },
+  "4562": {
+    "category": "produce",
+    "name": "Carrots"
+  },
+  "4573": {
+    "category": "produce",
+    "name": "Okra"
+  },
+  "4575": {
+    "category": "produce",
+    "name": "Celery Hearts"
+  },
+  "4577": {
+    "category": "produce",
+    "name": "Cauliflower"
+  },
+  "4585": {
+    "category": "produce",
+    "name": "Artichokes"
+  },
+  "4593": {
+    "category": "produce",
+    "name": "English Cucumbers"
+  },
+  "4604": {
+    "category": "produce",
+    "name": "Mustard Greens"
+  },
+  "4608": {
+    "category": "produce",
+    "name": "Garlic"
+  },
+  "4612": {
+    "category": "produce",
+    "name": "Ginger"
+  },
+  "4614": {
+    "category": "produce",
+    "name": "Swiss Chard"
+  },
+  "4627": {
+    "category": "produce",
+    "name": "Kale"
+  },
+  "4628": {
+    "category": "produce",
+    "name": "Collard Greens"
+  },
+  "4632": {
+    "category": "produce",
+    "name": "Romaine Hearts"
+  },
+  "4647": {
+    "category": "produce",
+    "name": "Baby Bella Mushrooms"
+  },
+  "4650": {
+    "category": "produce",
+    "name": "Leeks"
+  },
+  "4655": {
+    "category": "produce",
+    "name": "Portobello Mushrooms"
+  },
+  "4664": {
+    "category": "produce",
+    "name": "Roma Tomatoes"
+  },
+  "4665": {
+    "category": "produce",
+    "name": "Tomatoes"
+  },
+  "4666": {
+    "category": "produce",
+    "name": "Jalape\u00f1o Peppers"
+  },
+  "4668": {
+    "category": "produce",
+    "name": "Green Onions"
+  },
+  "4672": {
+    "category": "produce",
+    "name": "Parsnips"
+  },
+  "4678": {
+    "category": "produce",
+    "name": "Radishes"
+  },
+  "4688": {
+    "category": "produce",
+    "name": "Red Bell Peppers"
+  },
+  "4689": {
+    "category": "produce",
+    "name": "Yellow Bell Peppers"
+  },
+  "4690": {
+    "category": "produce",
+    "name": "Orange Bell Peppers"
+  },
+  "4693": {
+    "category": "produce",
+    "name": "Jalape\u00f1o Peppers"
+  },
+  "4694": {
+    "category": "produce",
+    "name": "Serrano Peppers"
+  },
+  "4695": {
+    "category": "produce",
+    "name": "Poblano Peppers"
+  },
+  "4722": {
+    "category": "produce",
+    "name": "White Mushrooms"
+  },
+  "4723": {
+    "category": "produce",
+    "name": "Gold Potatoes"
+  },
+  "4750": {
+    "category": "produce",
+    "name": "Acorn Squash"
+  },
+  "4758": {
+    "category": "produce",
+    "name": "Butternut Squash"
+  },
+  "4771": {
+    "category": "produce",
+    "name": "Avocados"
+  },
+  "4799": {
+    "category": "produce",
+    "name": "Cherry Tomatoes"
+  },
+  "4816": {
+    "category": "produce",
+    "name": "Sweet Potatoes"
+  },
+  "4819": {
+    "category": "produce",
+    "name": "Yuca"
+  },
+  "4884": {
+    "category": "produce",
+    "name": "Arugula"
+  },
+  "4885": {
+    "category": "produce",
+    "name": "Basil"
+  },
+  "4887": {
+    "category": "produce",
+    "name": "Basil"
+  },
+  "4888": {
+    "category": "produce",
+    "name": "Chives"
+  },
+  "4889": {
+    "category": "produce",
+    "name": "Cilantro"
+  },
+  "4891": {
+    "category": "produce",
+    "name": "Dill"
+  },
+  "4896": {
+    "category": "produce",
+    "name": "Mint"
+  },
+  "4899": {
+    "category": "produce",
+    "name": "Parsley"
+  },
+  "4901": {
+    "category": "produce",
+    "name": "Italian Parsley"
+  },
+  "4903": {
+    "category": "produce",
+    "name": "Rosemary"
+  },
+  "4904": {
+    "category": "produce",
+    "name": "Sage"
+  },
+  "4907": {
+    "category": "produce",
+    "name": "Thyme"
+  },
+  "4924": {
+    "category": "produce",
+    "name": "Almonds"
+  },
+  "4930": {
+    "category": "produce",
+    "name": "Peanuts"
+  },
+  "4936": {
+    "category": "produce",
+    "name": "Pecans"
+  },
+  "4939": {
+    "category": "produce",
+    "name": "Pistachios"
+  },
+  "4943": {
+    "category": "produce",
+    "name": "Walnuts"
+  },
+  "4958": {
+    "category": "produce",
+    "name": "Lemons"
+  },
+  "4959": {
+    "category": "produce",
+    "name": "Mangoes"
+  },
+  "4961": {
+    "category": "produce",
+    "name": "Mangoes"
+  }
+}

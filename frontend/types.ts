@@ -110,6 +110,12 @@ export interface ScanResult {
   quantity: number;
   unit?: string;
   category?: string;
+  price?: number | null;
+  barcode?: string | null;
+  upc?: string | null;
+  brand?: string | null;
+  imageUrl?: string | null;
+  matchSource?: string | null;
 }
 
 export interface UsageResult {
