@@ -394,9 +394,15 @@ def test_ollama_timeout_env_respected(monkeypatch):
 
 @pytest.fixture
 def route(client, auth_headers, calls, selected):
+    async def _passthrough(items, **kwargs):
+        return items
+
     with patch("backend.routers.receipts.subscription_service") as subs, patch(
         "backend.routers.receipts.receipt_ocr.scan_receipt_image", return_value=OCR_RESULT
-    ) as ocr:
+    ) as ocr, patch(
+        "backend.routers.receipts.receipt_enrichment.enrich_receipt_items",
+        side_effect=_passthrough,
+    ):
         subs.can_scan_receipt.return_value = {"allowed": True}
         yield type("R", (), {"post": lambda self: client.post("/api/receipts/scan", headers=auth_headers, json={"image": IMG}), "ocr": ocr, "subs": subs})()
 
