@@ -50,7 +50,7 @@ def _map_category(categories: str, pnns: str) -> str:
     pnns = pnns.lower()
     if any(k in categories or k in pnns for k in ("produce", "fruit", "vegetable", "fruits", "vegetables")):
         return "produce"
-    if "dairy" in pnns or "milk" in pnns:
+    if "dairy" in pnns or "milk" in pnns or "cheese" in categories or "cheese" in pnns:
         return "dairy"
     if "frozen" in categories or "frozen" in pnns:
         return "frozen"
@@ -165,6 +165,14 @@ def save_product(data: dict[str, Any]) -> None:
             data.get("barcode"),
         )
         return
+    # A later catalog hit without a photo must not wipe a photo we already have
+    # (including one saved from a user-confirmed barcode scan).
+    existing = get_product_by_barcode(str(data.get("barcode") or ""))
+    if existing:
+        if existing.get("imageUrl") and not data.get("imageUrl"):
+            data["imageUrl"] = existing["imageUrl"]
+        if existing.get("brand") and not data.get("brand"):
+            data["brand"] = existing["brand"]
     now = _now()
     nutrition = json.dumps(data["nutrition"]) if data.get("nutrition") else None
     with db_connection() as conn:
@@ -401,19 +409,40 @@ def _has_usable_product(result: dict[str, Any]) -> bool:
     return bool(product and is_usable_product_name(product.get("name")))
 
 
+def _has_product_image(product: dict[str, Any] | None) -> bool:
+    return bool(str((product or {}).get("imageUrl") or "").strip())
+
+
+def _merge_catalog_product(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    """Keep the first usable name; fill image/brand from a later source if missing."""
+    merged = dict(base)
+    if not _has_product_image(merged) and _has_product_image(extra):
+        merged["imageUrl"] = extra.get("imageUrl")
+        if extra.get("source"):
+            merged["imageSource"] = extra.get("source")
+    if not merged.get("brand") and extra.get("brand"):
+        merged["brand"] = extra.get("brand")
+    return merged
+
+
 async def lookup_external_product(barcode: str) -> dict[str, Any]:
     """Try Open Food Facts, then UPCitemdb. Also try UPC-A / EAN-13 variants.
 
-    Timeouts and HTTP failures are not treated as a cacheable miss.
+    If OFF has a usable name but no image, UPCitemdb is still queried to fill
+    the photo/brand. Timeouts and HTTP failures are not a cacheable miss.
     """
     last: dict[str, Any] = {"success": False, "cached": False, "error": "Product not found"}
     requested = "".join(c for c in barcode if c.isdigit())
+    off_hit: dict[str, Any] | None = None
     for variant in barcode_variants(requested):
         result = await lookup_open_food_facts(variant)
         last = result
         if _has_usable_product(result):
             result["product"]["barcode"] = requested
-            return result
+            if _has_product_image(result["product"]):
+                return result
+            off_hit = result
+            break
         if result.get("success") and result.get("product"):
             last = {
                 "success": False,
@@ -429,6 +458,8 @@ async def lookup_external_product(barcode: str) -> dict[str, Any]:
         last = result
         if _has_usable_product(result):
             result["product"]["barcode"] = requested
+            if off_hit:
+                result["product"] = _merge_catalog_product(off_hit["product"], result["product"])
             return result
         if result.get("success") and result.get("product"):
             last = {
@@ -440,6 +471,8 @@ async def lookup_external_product(barcode: str) -> dict[str, Any]:
             continue
         if _should_skip_remaining_source_attempts(result):
             break
+    if off_hit:
+        return off_hit
     return last
 
 

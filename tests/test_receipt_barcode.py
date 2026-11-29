@@ -103,3 +103,57 @@ def test_normalize_receipt_keeps_printed_upc():
     assert by_name["cherry coke 6pk"]["upc"] == "4900007596"
     assert by_name["lemons"]["upc"] == "4053"
     assert "cost plus 10%" not in by_name
+
+
+
+def test_save_product_does_not_wipe_an_existing_image():
+    from unittest.mock import patch
+    from backend.services import barcode_service
+
+    existing = {
+        "barcode": "070038582427",
+        "name": "Bc Italian fancy shred",
+        "brand": "Best Choice",
+        "category": "dairy",
+        "imageUrl": "https://example.com/user-scan.jpg",
+        "source": "openfoodfacts",
+    }
+    captured = {}
+
+    class _Cur:
+        def execute(self, sql, params=None):
+            if params and len(params) >= 5:
+                captured["image"] = params[4]
+                captured["brand"] = params[2]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    class _Conn:
+        def cursor(self):
+            return _Cur()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    with patch("backend.services.barcode_service.get_product_by_barcode", return_value=existing), patch(
+        "backend.services.barcode_service.db_connection", return_value=_Conn()
+    ):
+        barcode_service.save_product(
+            {
+                "barcode": "070038582427",
+                "name": "Bc Italian fancy shred",
+                "brand": None,
+                "category": "other",
+                "imageUrl": None,
+                "source": "openfoodfacts",
+            }
+        )
+    assert captured["image"] == "https://example.com/user-scan.jpg"
+    assert captured["brand"] == "Best Choice"
