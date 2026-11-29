@@ -266,6 +266,11 @@ def get_user_tier_info(user_id: str, current_item_count: int) -> dict[str, Any]:
     }
 
 
+def is_paid_user(user_id: str) -> bool:
+    """True for Pro or Family (the existing paid entitlement)."""
+    return get_or_create_user_subscription(user_id).get("tier") in {"pro", "family"}
+
+
 def can_add_items(user_id: str, current_count: int) -> dict[str, Any]:
     sub = get_or_create_user_subscription(user_id)
     limit = TIER_LIMITS[sub["tier"]]["maxItems"]

@@ -1,4 +1,4 @@
-import type { PantryItem, Activity, TierInfo, BarcodeProduct, ShoppingSession, ShoppingSessionItem, NutritionData} from '../types';
+import type { PantryItem, Activity, TierInfo, BarcodeProduct, ShoppingSession, ShoppingSessionItem, NutritionData, ScanResult} from '../types';
 import { useSession } from 'next-auth/react';
 import { useEffect } from 'react';
 import { getApiBaseUrl } from '@/lib/env';
@@ -183,19 +183,10 @@ export const logActivity = async (
 
 // Receipt OCR API (Tesseract.js backend)
 export type ReceiptScanResult = {
-  items: Array<{
-    name: string;
-    quantity: number;
-    unit?: string;
-    category?: string;
-    price?: number | null;
-    barcode?: string | null;
-    upc?: string | null;
-    brand?: string | null;
-    imageUrl?: string | null;
-    matchSource?: string | null;
-  }>;
+  items: ScanResult[];
   store?: string | null;
+  storeZip?: string | null;
+  receiptDate?: string | null;
   total?: number | null;
   confidence?: number;
 };

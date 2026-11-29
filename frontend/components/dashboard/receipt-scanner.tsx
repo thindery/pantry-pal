@@ -2,10 +2,16 @@
 
 import React, { useRef, useState } from "react";
 import type { ScanResult } from "@/types";
-import { scanReceiptBackend } from "@/services/apiService";
+import { scanReceiptBackend, type ReceiptScanResult } from "@/services/apiService";
 import { compressReceiptImage, ReceiptImageError } from "@/lib/compress-receipt-image";
 import { ReceiptScanOverlay } from "@/components/dashboard/receipt-scan-overlay";
 import { categoryIcon } from "@/lib/category-icons";
+import { PriceBadge } from "@/components/dashboard/PriceBadge";
+import { formatUsd, receiptDisplayPrice } from "@/lib/price-badge";
+import { recordPriceObservations, savedFallbackZip } from "@/services/priceHistory";
+import { useSubscription } from "@/services/subscription";
+import { PRO_PLAN_NAME } from "@/lib/site-content";
+import { useRouter } from "next/navigation";
 
 interface ReceiptScannerProps {
   onAddItems: (items: ScanResult[]) => Promise<void>;
@@ -13,10 +19,14 @@ interface ReceiptScannerProps {
 }
 
 export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
+  const { isPaid, tierInfo } = useSubscription();
+  const router = useRouter();
+  const showPriceUpsell = tierInfo != null && !isPaid;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [base64Image, setBase64Image] = useState<string | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [scanResults, setScanResults] = useState<ScanResult[] | null>(null);
+  const [scanMeta, setScanMeta] = useState<Pick<ReceiptScanResult, "store" | "storeZip" | "receiptDate"> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [isPreparing, setIsPreparing] = useState(false);
@@ -33,6 +43,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
     selectGenerationRef.current = generation;
     setError(null);
     setScanResults(null);
+    setScanMeta(null);
     setIsPreparing(true);
 
     void compressReceiptImage(file)
@@ -75,6 +86,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
         setError('No items detected in receipt. Try a clearer image.');
       } else {
         setScanResults(results);
+        setScanMeta({ store: response.store, storeZip: response.storeZip, receiptDate: response.receiptDate });
       }
     } catch (err) {
       console.error('Scan failed:', err);
@@ -90,6 +102,17 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
 
     setIsAdding(true);
     try {
+      try {
+        await recordPriceObservations({
+          items: scanResults,
+          store: scanMeta?.store,
+          storeZip: scanMeta?.storeZip,
+          fallbackZip: savedFallbackZip(),
+          receiptDate: scanMeta?.receiptDate,
+        });
+      } catch (err) {
+        console.error("Failed to record price history", err);
+      }
       await onAddItems(scanResults);
     } catch (_err) {
       setError('Failed to add items to inventory');
@@ -104,6 +127,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
     setSelectedImage(null);
     setBase64Image(null);
     setScanResults(null);
+    setScanMeta(null);
     setError(null);
     if (cameraInputRef.current != null) {
       cameraInputRef.current.value = '';
@@ -236,6 +260,18 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="px-6 py-4 border-b border-slate-100 bg-slate-50">
               <h3 className="font-bold text-slate-700">Extracted Items</h3>
+              {showPriceUpsell ? (
+                <p className="text-xs text-slate-500 mt-1">
+                  {PRO_PLAN_NAME} can tell you if these prices are a good deal.{" "}
+                  <button
+                    type="button"
+                    onClick={() => router.push("/pricing/")}
+                    className="font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2"
+                  >
+                    Upgrade to Pro
+                  </button>
+                </p>
+              ) : null}
             </div>
             <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
               {scanResults.map((item, _index) => (
@@ -265,8 +301,17 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
                       {item.category || "other"}
                     </p>
                   </div>
-                  <div className="text-right shrink-0">
-                    <p className="font-bold text-emerald-600">
+                  <div className="text-right shrink-0 space-y-1">
+                    {(() => {
+                      const display = receiptDisplayPrice(item);
+                      return display ? (
+                        <p className="font-bold text-slate-800">
+                          {formatUsd(display.amount)}{display.suffix}
+                        </p>
+                      ) : null;
+                    })()}
+                    {isPaid && item.priceBadge ? <PriceBadge badge={item.priceBadge} /> : null}
+                    <p className="font-semibold text-emerald-600 text-xs">
                       +{item.quantity} {item.unit || 'units'}
                     </p>
                   </div>

@@ -1408,12 +1408,16 @@ export function usePantryState() {
           await handleAdjustQuantity(existing.id, item.quantity);
           addedItems.push(`${item.name} (+${item.quantity})`);
         } else {
+          const barcode =
+            item.barcode ||
+            (item.productKey && item.productKey.startsWith("plu:") ? item.productKey : undefined) ||
+            (item.plu ? `plu:${item.plu}` : undefined);
           await handleCreateItem({
             name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
             quantity: item.quantity,
             unit: item.unit || 'units',
             category: item.category || 'pantry',
-            barcode: item.barcode || undefined,
+            barcode,
           });
           addedItems.push(`${item.name} (new +${item.quantity})`);
         }

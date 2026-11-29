@@ -12,7 +12,7 @@ from fastapi.concurrency import run_in_threadpool
 from backend.auth_session import require_authenticated_user_id
 from backend.models.responses import error_response, success_response
 from backend.models.schemas import ReceiptScanRequest
-from backend.services import ai_providers, receipt_enrichment, receipt_ocr, subscription_service
+from backend.services import ai_providers, price_history, receipt_enrichment, receipt_ocr, subscription_service
 
 router = APIRouter(prefix="/api/receipts", tags=["Receipts"])
 logger = logging.getLogger("pantry.receipts")
@@ -66,12 +66,26 @@ async def scan_receipt(body: ReceiptScanRequest, user_id: str = Depends(require_
                 ai_count,
                 matched,
             )
+        try:
+            price_history.attach_price_signals(
+                result,
+                user_id=user_id,
+                include_badges=subscription_service.is_paid_user(user_id),
+            )
+        except Exception:
+            logger.exception("price_history annotate failed; returning items without signals")
+            try:
+                price_history.annotate_scan_result(result)
+            except Exception:
+                logger.exception("price_history annotate_scan_result failed")
         subscription_service.increment_usage(user_id, "receiptScans")
         duration_ms = int((time.time() - start) * 1000)
         return success_response(
             {
                 "items": result["items"],
                 "store": result.get("store"),
+                "storeZip": result.get("storeZip"),
+                "receiptDate": result.get("receiptDate"),
                 "total": result.get("total"),
                 "confidence": result["confidence"],
             },

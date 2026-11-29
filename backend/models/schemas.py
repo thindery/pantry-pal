@@ -379,3 +379,39 @@ class InstacartHandoffRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     items: list[InstacartListItem] = Field(..., min_length=1, max_length=100)
+
+
+class PriceHistoryItem(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    name: Optional[str] = None
+    quantity: Optional[float] = Field(default=1, ge=0, le=1000)
+    unit: Optional[str] = Field(default=None, max_length=20)
+    price: Optional[float] = None
+    unitPrice: Optional[float] = None
+    pricePerLb: Optional[float] = None
+    upc: Optional[str] = Field(default=None, max_length=32)
+    barcode: Optional[str] = Field(default=None, max_length=50)
+    plu: Optional[str] = Field(default=None, max_length=16)
+    productKey: Optional[str] = Field(default=None, max_length=32)
+    rawLine: Optional[str] = Field(default=None, max_length=200)
+    matchSource: Optional[str] = Field(default=None, max_length=40)
+
+
+class PriceHistoryRecordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    items: list[PriceHistoryItem] = Field(..., min_length=1, max_length=100)
+    store: Optional[str] = Field(default=None, max_length=80)
+    storeZip: Optional[str] = Field(default=None, max_length=10)
+    storeAddress: Optional[str] = Field(default=None, max_length=200)
+    fallbackZip: Optional[str] = Field(default=None, max_length=10)
+    receiptDate: Optional[str] = Field(default=None, max_length=40)
+
+
+class PriceHistorySignalsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    items: list[PriceHistoryItem] = Field(..., min_length=1, max_length=100)
+    storeZip: Optional[str] = Field(default=None, max_length=10)
+    fallbackZip: Optional[str] = Field(default=None, max_length=10)
