@@ -180,6 +180,9 @@ ssh ovh "
   fi
 
   echo 'Installing nginx vhost...'
+  if [ -f /opt/nginx/conf.d/pantry-pal.conf ]; then
+    cp /opt/nginx/conf.d/pantry-pal.conf /opt/nginx/conf.d/pantry-pal.conf.bak-$(date +%Y%m%d%H%M%S)
+  fi
   cp deploy/nginx/pantry-pal.conf /opt/nginx/conf.d/pantry-pal.conf
   if docker compose -f /opt/nginx/docker-compose.yml exec -T nginx nginx -t 2>/dev/null; then
     docker compose -f /opt/nginx/docker-compose.yml exec -T nginx nginx -s reload

@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
   // Performance optimizations
   experimental: {
     optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
+    // PP-257: receipt scans are JSON + base64. Default proxy limit is 10MB.
+    proxyClientMaxBodySize: "20mb",
   },
   async rewrites() {
     const apiUrl =

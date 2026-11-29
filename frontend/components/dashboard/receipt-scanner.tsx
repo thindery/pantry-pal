@@ -3,6 +3,8 @@
 import React, { useRef, useState } from "react";
 import type { ScanResult } from "@/types";
 import { scanReceiptBackend } from "@/services/apiService";
+import { compressReceiptImage, ReceiptImageError } from "@/lib/compress-receipt-image";
+import { ReceiptScanOverlay } from "@/components/dashboard/receipt-scan-overlay";
 
 interface ReceiptScannerProps {
   onAddItems: (items: ScanResult[]) => Promise<void>;
@@ -16,40 +18,43 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
   const [scanResults, setScanResults] = useState<ScanResult[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
+  const [isPreparing, setIsPreparing] = useState(false);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const previewImageRef = useRef<HTMLImageElement>(null);
+  const selectGenerationRef = useRef(0);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file == null) return;
 
+    const generation = selectGenerationRef.current + 1;
+    selectGenerationRef.current = generation;
     setError(null);
     setScanResults(null);
+    setIsPreparing(true);
 
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      setError('Please select a valid image file');
-      return;
-    }
-
-    // Validate file size (max 10MB)
-    if (file.size > 10 * 1024 * 1024) {
-      setError('Image is too large. Max size is 10MB');
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      setSelectedImage(result);
-      // Extract base64 part (remove data:image/...;base64, prefix)
-      const base64 = result.split(',')[1];
-      setBase64Image(base64);
-    };
-    reader.onerror = () => {
-      setError('Failed to read image file');
-    };
-    reader.readAsDataURL(file);
+    void compressReceiptImage(file)
+      .then(({ dataUrl, base64 }) => {
+        if (generation !== selectGenerationRef.current) return;
+        setSelectedImage(dataUrl);
+        setBase64Image(base64);
+      })
+      .catch((err: unknown) => {
+        if (generation !== selectGenerationRef.current) return;
+        const message =
+          err instanceof ReceiptImageError
+            ? err.message
+            : "Couldn't process that image. Try another photo.";
+        setError(message);
+        setSelectedImage(null);
+        setBase64Image(null);
+      })
+      .finally(() => {
+        if (generation === selectGenerationRef.current) {
+          setIsPreparing(false);
+        }
+      });
   };
 
   const handleScan = async () => {
@@ -93,6 +98,8 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
   };
 
   const handleReset = () => {
+    selectGenerationRef.current += 1;
+    setIsPreparing(false);
     setSelectedImage(null);
     setBase64Image(null);
     setScanResults(null);
@@ -138,7 +145,9 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
         <div className="border-2 border-dashed border-slate-300 rounded-3xl p-12 bg-white hover:border-emerald-400 transition-colors">
           <div className="text-center space-y-4">
             <div className="text-6xl">📷</div>
-            <p className="text-slate-500">Take a photo or upload a receipt image</p>
+            <p className="text-slate-500">
+              {isPreparing ? "Preparing photo…" : "Take a photo or upload a receipt image"}
+            </p>
             <input
               ref={cameraInputRef}
               type="file"
@@ -177,12 +186,16 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
       {/* Image Preview */}
       {Boolean(selectedImage) && scanResults == null && (
         <div className="space-y-4 animate-in fade-in duration-300">
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div className="relative bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <img
+              ref={previewImageRef}
               src={selectedImage ?? undefined}
               alt="Receipt preview"
               className="w-full h-auto max-h-96 object-contain"
             />
+            {isScanning && selectedImage != null && (
+              <ReceiptScanOverlay imageSrc={selectedImage} imageRef={previewImageRef} />
+            )}
           </div>
 
           <div className="flex gap-3">
@@ -192,10 +205,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
               className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 active:bg-emerald-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isScanning ? (
-                <>
-                  <span className="animate-spin">⚙️</span>
-                  Scanning...
-                </>
+                "Reading…"
               ) : (
                 <>
                   <span>🧾</span> Scan Receipt
