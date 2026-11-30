@@ -244,7 +244,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
               ref={previewImageRef}
               src={selectedImage ?? undefined}
               alt="Receipt preview"
-              className="w-full h-auto max-h-96 object-contain"
+              className="block w-full h-auto max-h-96 object-contain"
             />
             {isScanning && selectedImage != null && (
               <ReceiptScanOverlay
