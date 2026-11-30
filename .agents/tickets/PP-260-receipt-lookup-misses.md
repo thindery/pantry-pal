@@ -43,3 +43,22 @@ Tylor rescanned a CashSaver receipt on build `46f5f6b` (~5:22 PM CT) and got 15 
 - [ ] Per-line enrich logs appear in backend logs
 - [ ] Unit tests for the above (no customer receipt images)
 - [ ] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+
+
+## Scan overlay animation (added 2026-11-29 5:43 PM CT, refined 5:48 PM CT)
+
+Tylor reported that on upload the receipt dots just appear statically on the image (screenshot at 5:22 PM CT: static green dots sitting on text, with "Reading your receipt…"). This is a custom loader, not a frozen field of dots.
+
+Sequence, looping while the request is still pending:
+
+1. HUNT — fairy-dust particles spawn from edges/corners, float in, wander and orbit around the receipt, searching (moving constantly).
+2. FOCUS — they converge and settle onto the receipt's item text rows and edges (the 5:22 snapshot is the *target end-state* of this phase, not a stuck frame).
+3. GLOW — once settled, a soft pulsing glow/shimmer on the dots while still waiting. Never sit static without motion or glow.
+4. Release back into hunt and repeat if the request is still pending.
+5. When the result arrives, a quick burst / fade-out, then show the items.
+
+Also:
+
+- Verify it actually animates on mobile Chrome: `requestAnimationFrame` keeps running after the image loads; `prefers-reduced-motion` is only treated as reduce when `matchMedia` confirms it (default is motion on; listen for changes). Genuine reduced motion is respected with the label only — no frozen dots parked on the text.
+- Do not use per-particle `shadowBlur` (expensive on Android Chrome and can stall the frame loop).
+- Ship with the lookup fixes in this ticket.

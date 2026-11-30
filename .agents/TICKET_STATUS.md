@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 5:47 PM CT (PP-261 receipt price history and PP-260 receipt lookup misses in progress; PP-259 still live at `46f5f6b` #192)
+Last updated: 2026-11-29, 5:54 PM CT (PP-260 lookup + hunt/focus/glow loader, and PP-261 receipt price history, in progress; PP-259 still live at `46f5f6b` #192)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -16,7 +16,7 @@ Last updated: 2026-11-29, 5:47 PM CT (PP-261 receipt price history and PP-260 re
 | | Count |
 |--|-------|
 | Done | 139 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly) |
-| In progress | 2 (PP-260 receipt lookup misses, PP-261 receipt price history) |
+| In progress | 2 (PP-260 receipt lookup misses + hunt/focus/glow loader, PP-261 receipt price history) |
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
@@ -47,7 +47,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | P1 | can ship now | ✅ Live Nov 29, ~3:53 PM CT, build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188). Nginx 20MB body limit (reloaded 3:55 PM CT); client compresses to 2400px JPEG; Lens-style particle overlay |
 | PP-258 | Stronger receipt swarm/orbit animation, and Scan Receipt found no items on a CashSaver receipt | P1 | can ship now | ✅ Live Nov 29, ~4:20 PM CT, build `10893bc`, [#190](https://github.com/thindery/pantry-pal/pull/190). Client unwraps API `data.items`; flocks orbit then converge; 4000px long edge |
 | PP-259 | Enrich receipt items via product lookup (cache → OFF → UPCitemdb); CashSaver 10-digit UPC reconstruction | P1 | can ship now | ✅ Live Nov 29, ~4:51 PM CT, build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192). 10-digit codes pad to UPC-A + check digit; PLU 4053 → Lemons; thumbnails on the review list |
-| PP-260 | Receipt lookup misses: no-image UPC, OFF rate-limit abort, abbreviation expansion | P1 | can ship now | 🚧 In progress. Italian cheese `7003858242` → `070038582427` is correct but no free-DB photo; veggie tray `030223060444` was rate-limited and dropped |
+| PP-260 | Receipt lookup misses + fairy-dust scan dots that must keep moving | P1 | can ship now | 🚧 In progress. Lookup fixes merged as `1cca54d` (not live). Animation: dots were freezing on the receipt; must visibly move the whole time |
 
 ### P2
 
@@ -185,7 +185,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
-| PP-260 | Receipt lookup misses: no-image UPC, rate-limit abort, abbreviations | 🚧 In progress | User-reported |
+| PP-260 | Receipt lookup misses + moving fairy-dust scan dots | 🚧 In progress | User-reported |
 | PP-259 | Enrich receipt items via product lookup; CashSaver 10-digit UPC reconstruction | ✅ Live (build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192)) | User-reported |
 | PP-258 | Stronger receipt swarm/orbit animation, and Scan Receipt found no items on a CashSaver receipt | ✅ Live (build `10893bc`, [#190](https://github.com/thindery/pantry-pal/pull/190)) | User-reported |
 | PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | ✅ Live (build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188)) | User-reported |
