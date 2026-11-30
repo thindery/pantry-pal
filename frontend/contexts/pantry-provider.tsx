@@ -34,6 +34,7 @@ import { COMBINE_SIMILAR_STORAGE_KEY, buildSimilarRepresentativeMap } from "@/li
 import { useToast } from "@/components/Toast";
 import { useConfirm } from "@/contexts/confirm-provider";
 import { trackFirstScan } from "@/lib/analytics";
+import { bulkAddInventoryToast, displayScannedItemName } from "@/lib/bulk-add-toast";
 import { useSubscription } from "@/services/subscription";
 import {
   ITEM_LIMIT_MESSAGE,
@@ -950,7 +951,10 @@ export function usePantryState() {
     [inventory, itemGroups, confirm, addItemToGroup, createGroup]
   );
 
-  const handleCreateItem = async (itemData: Omit<PantryItem, 'id' | 'lastUpdated'>) => {
+  const handleCreateItem = async (
+    itemData: Omit<PantryItem, 'id' | 'lastUpdated'>,
+    options?: { silent?: boolean },
+  ) => {
     const existing = inventory.find((item) =>
       itemData.barcode
         ? barcodesMatch(item.barcode, itemData.barcode)
@@ -963,7 +967,9 @@ export function usePantryState() {
         silent: true,
         source: "MANUAL",
       });
-      success(`Added ${itemData.quantity} to ${existing.name}`);
+      if (!options?.silent) {
+        success(`Added ${itemData.quantity} to ${existing.name}`);
+      }
       return Promise.resolve();
     }
 
@@ -992,8 +998,10 @@ export function usePantryState() {
         Number(newItem.quantity ?? itemData.quantity),
         'MANUAL'
       );
-      success(`Added ${newItem.name} to inventory`);
-      void tryPromptGroupSuggestion(newItem);
+      if (!options?.silent) {
+        success(`Added ${newItem.name} to inventory`);
+        void tryPromptGroupSuggestion(newItem);
+      }
       return Promise.resolve();
     } catch (err) {
       if (isTierLimitError(err)) {
@@ -1004,7 +1012,9 @@ export function usePantryState() {
         err instanceof ApiError
           ? err.message
           : "Failed to add item. Please try again.";
-      error(message);
+      if (!options?.silent) {
+        error(message);
+      }
       throw err instanceof ApiError ? err : new ApiError(message, 0);
     } finally {
       setIsAddingItem(false);
@@ -1397,6 +1407,7 @@ export function usePantryState() {
     const failedItems: string[] = [];
 
     for (const item of items) {
+      const displayName = displayScannedItemName(item.name);
       try {
         const existing = inventory.find(
           (i) =>
@@ -1405,40 +1416,38 @@ export function usePantryState() {
         );
 
         if (existing != null) {
-          await handleAdjustQuantity(existing.id, item.quantity);
-          addedItems.push(`${item.name} (+${item.quantity})`);
+          await handleAdjustQuantity(existing.id, item.quantity, { silent: true });
+          addedItems.push(displayName);
         } else {
           const barcode =
             item.barcode ||
             (item.productKey && item.productKey.startsWith("plu:") ? item.productKey : undefined) ||
             (item.plu ? `plu:${item.plu}` : undefined);
           await handleCreateItem({
-            name: item.name.charAt(0).toUpperCase() + item.name.slice(1),
+            name: displayName,
             quantity: item.quantity,
             unit: item.unit || 'units',
             category: item.category || 'pantry',
             barcode,
-          });
-          addedItems.push(`${item.name} (new +${item.quantity})`);
+          }, { silent: true });
+          addedItems.push(displayName);
         }
       } catch (err) {
         console.error(`Failed to add item ${item.name}:`, err);
-        failedItems.push(item.name);
+        failedItems.push(displayName);
       }
     }
 
     router.push('/dashboard/');
 
-    if (failedItems.length === 0) {
-      if (addedItems.length > 0) {
-        trackFirstScan("receipt");
-      }
-      success(`Successfully added ${addedItems.length} item(s) to inventory!`);
-    } else {
-      if (addedItems.length > 0) {
-        trackFirstScan("receipt");
-      }
-      error(`Added ${addedItems.length} item(s), but failed to add: ${failedItems.join(', ')}`);
+    if (addedItems.length > 0) {
+      trackFirstScan("receipt");
+    }
+    const result = bulkAddInventoryToast(addedItems, failedItems);
+    if (result?.type === "success") {
+      success(result.message);
+    } else if (result?.type === "error") {
+      error(result.message);
     }
   };
 
