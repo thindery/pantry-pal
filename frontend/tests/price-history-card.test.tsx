@@ -12,6 +12,7 @@ const { subscriptionState } = vi.hoisted(() => ({
 vi.mock("@/services/priceHistory", () => ({
   getPriceHistory: vi.fn(),
   savedFallbackZip: () => "65802",
+  preferredComparisonZip: async () => "65802",
 }));
 
 vi.mock("@/services/subscription", () => ({

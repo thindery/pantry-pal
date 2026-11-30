@@ -1,6 +1,7 @@
 import type { PriceHistory, ScanResult } from "@/types";
 import { fetchApi } from "@/services/apiService";
 import { WEEKLY_ADS_ZIP_KEY } from "@/services/weekly-ads";
+import { getProfile } from "@/services/profile";
 
 function unwrap<T>(payload: unknown): T {
   if (payload != null && typeof payload === "object" && "data" in payload) {
@@ -17,6 +18,16 @@ export function savedFallbackZip(): string | null {
   } catch {
     return null;
   }
+}
+
+export async function preferredComparisonZip(): Promise<string | null> {
+  try {
+    const profile = await getProfile();
+    if (profile.zip) return profile.zip;
+  } catch {
+    // Fall through to the weekly-ads ZIP.
+  }
+  return savedFallbackZip();
 }
 
 export async function recordPriceObservations(payload: {

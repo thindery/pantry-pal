@@ -1,6 +1,6 @@
 # PP-261: Receipt price history by ZIP and nationwide average
 
-**Status:** 🚧 In progress
+**Status:** ✅ Done
 **Priority:** P2
 **Phase:** Receipt scan
 **Created:** 2026-11-29
@@ -28,15 +28,15 @@ Receipt review already shows names (and, after PP-259, product photos) but not a
 
 ## Acceptance Criteria
 
-- [ ] `price_observations` migration (039) + rollback
-- [ ] Design doc at `.agents/docs/price-history.md`
-- [ ] Unit tests: `2 @ 0.48` unit price, random-weight skipped unless per-lb, UPC-A / PLU keys, receipt-hash dedupe, k-anon hides aggregates below 3 users, badge thresholds
-- [ ] Capture runs on confirm, not on scan
-- [ ] GET history returns only the caller's raw points; aggregates are k-anon gated
-- [ ] Item Details chart + badge; receipt list price + badge
-- [ ] Observations recorded for free and paid users; chart, averages, and badges gated to Pro/Family (API + UI); free users see a locked teaser
-- [ ] Suggested privacy-policy wording is drafted below for Tylor, not published
-- [ ] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+- [x] `price_observations` migration (039) + rollback
+- [x] Design doc at `.agents/docs/price-history.md`
+- [x] Unit tests: `2 @ 0.48` unit price, random-weight skipped unless per-lb, UPC-A / PLU keys, receipt-hash dedupe, k-anon hides aggregates below 3 users, badge thresholds
+- [x] Capture runs on confirm, not on scan
+- [x] GET history returns only the caller's raw points; aggregates are k-anon gated
+- [x] Item Details chart + badge; receipt list price + badge
+- [x] Observations recorded for free and paid users; chart, averages, and badges gated to Pro/Family (API + UI); free users see a locked teaser
+- [x] Suggested privacy-policy wording is drafted below for Tylor, not published (published later in PP-262 after Tylor approved the exact text)
+- [x] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
 
 ## Suggested privacy-policy wording (exact draft for Tylor's yes — do not publish yet)
 
@@ -51,8 +51,8 @@ Add a short section, after he approves, along these lines (contact already used 
 
 ## Still open
 
-- **ZIP source.** Phase 1 uses the ZIP printed on the receipt, then the weekly-ads ZIP saved in the browser if the receipt has none. There is no profile ZIP field. Do you want a profile ZIP (for price history and weekly ads), or is receipt + optional weekly-ads ZIP enough?
+- **ZIP source.** Resolved in PP-262: optional account ZIP; order is receipt header, then account ZIP, then weekly-ads ZIP, else null.
 
 ## Shipped
 
-- (fill in after deploy)
+- ✅ Live Nov 29, ~5:56 PM CT, build `5b81060` ([#195](https://github.com/thindery/pantry-pal/pull/195)). Capture for all users; chart, averages, and badges are Pro/Family. Privacy wording was drafted here and published later in PP-262.

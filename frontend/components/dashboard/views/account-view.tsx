@@ -25,6 +25,7 @@ import { trackEvent } from "@/lib/analytics";
 import { formatUsd, yearlySavingsCents } from "@/lib/pricing";
 import { LowStockDigestToggle } from "@/components/LowStockDigestToggle";
 import { WeeklyRecipesToggle } from "@/components/WeeklyRecipesToggle";
+import { AccountZipField } from "@/components/dashboard/AccountZipField";
 
 export function AccountView() {
   const { data: session } = useSession();
@@ -189,6 +190,8 @@ export function AccountView() {
           </div>
         )}
       </div>
+
+      <AccountZipField />
 
       <LowStockDigestToggle
         thresholdConfig={thresholdConfig}

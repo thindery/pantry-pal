@@ -107,6 +107,22 @@ def zip3_of(zip5: Optional[str]) -> Optional[str]:
     return zipped[:3] if zipped else None
 
 
+def resolve_observation_zip(
+    *,
+    receipt_zip: str | None = None,
+    receipt_address: str | None = None,
+    store_name: str | None = None,
+    account_zip: str | None = None,
+    fallback_zip: str | None = None,
+) -> Optional[str]:
+    """Receipt header ZIP, then account ZIP, then weekly-ads / client fallback, else None."""
+    return (
+        extract_zip5(receipt_zip, receipt_address, store_name)
+        or extract_zip5(account_zip)
+        or extract_zip5(fallback_zip)
+    )
+
+
 def _year(raw: str) -> Optional[int]:
     if len(raw) == 2:
         year = 2000 + int(raw)
@@ -498,7 +514,18 @@ def attach_price_signals(
     annotate_scan_result(result)
     if not include_badges:
         return result
-    zip5 = result.get("storeZip") or extract_zip5(fallback_zip)
+    from backend.services import user_profile as user_profile_service
+
+    account_zip = None
+    try:
+        account_zip = user_profile_service.get_user_zip(user_id)
+    except Exception:
+        account_zip = None
+    zip5 = resolve_observation_zip(
+        receipt_zip=result.get("storeZip"),
+        account_zip=account_zip,
+        fallback_zip=fallback_zip,
+    )
     items = [item for item in (result.get("items") or []) if isinstance(item, dict)]
     keys = [item["productKey"] for item in items if item.get("productKey")]
     pools = load_recent_pools(keys, days=BADGE_DAYS) if keys else {}
@@ -561,11 +588,20 @@ def record_observations(
     prepared = prepared_lines(items)
     store_name = str(payload.get("store") or payload.get("storeName") or "").strip()[:80] or None
     receipt_date = parse_receipt_date(payload.get("receiptDate") or payload.get("receipt_date"))
-    store_zip = extract_zip5(
-        payload.get("storeZip") or payload.get("store_zip"),
-        payload.get("storeAddress") or payload.get("store_address"),
-        payload.get("fallbackZip") or payload.get("fallback_zip"),
-        store_name,
+    from backend.services import user_profile as user_profile_service
+
+    account_zip = payload.get("accountZip") or payload.get("account_zip")
+    if not account_zip:
+        try:
+            account_zip = user_profile_service.get_user_zip(user_id)
+        except Exception:
+            account_zip = None
+    store_zip = resolve_observation_zip(
+        receipt_zip=payload.get("storeZip") or payload.get("store_zip"),
+        receipt_address=payload.get("storeAddress") or payload.get("store_address"),
+        store_name=store_name,
+        account_zip=account_zip,
+        fallback_zip=payload.get("fallbackZip") or payload.get("fallback_zip"),
     )
     z3 = zip3_of(store_zip)
     observed = _observed_at(receipt_date, current)

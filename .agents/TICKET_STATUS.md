@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 5:54 PM CT (PP-260 lookup + hunt/focus/glow loader, and PP-261 receipt price history, in progress; PP-259 still live at `46f5f6b` #192)
+Last updated: 2026-11-29, 6:15 PM CT (PP-261 live at `5b81060` #195; PP-262 privacy wording + account ZIP in progress; current live build `9e2662d` #196)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -16,7 +16,7 @@ Last updated: 2026-11-29, 5:54 PM CT (PP-260 lookup + hunt/focus/glow loader, an
 | | Count |
 |--|-------|
 | Done | 139 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly) |
-| In progress | 2 (PP-260 receipt lookup misses + hunt/focus/glow loader, PP-261 receipt price history) |
+| In progress | 2 (PP-260 receipt lookup misses + hunt/focus/glow loader, PP-262 privacy wording + account ZIP) |
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
@@ -60,7 +60,8 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-250 | 30-day money-back guarantee: adopt it in Terms or keep it off | P2 | needs Tylor yes | 📋 Open — needs Tylor yes |
 | PP-253 | Skip GA4 on localhost / 127.0.0.1 / ::1 and block it in Playwright | P2 | can ship now | ✅ Live Nov 28, 8:52 AM CT, build `630d006`, [#180](https://github.com/thindery/pantry-pal/pull/180) |
 | GROWTH-003 | GA4 reports use engaged sessions; exclude localhost/127.0.0.1 and the Denver Macintosh crawler | P2 | reporting rule (collector is on the Mini, not this repo) | 📋 Open |
-| PP-261 | Receipt price history by ZIP and nationwide average, with a good-price badge | P2 | can ship now (Pro-gated insights; privacy wording drafted, do not publish yet) | 🚧 In progress. Design: `.agents/docs/price-history.md`. Capture for all users; chart/averages/badges are Pro. Open: profile ZIP vs receipt + weekly-ads ZIP. |
+| PP-261 | Receipt price history by ZIP and nationwide average, with a good-price badge | P2 | can ship now | ✅ Live Nov 29, ~5:56 PM CT, build `5b81060`, [#195](https://github.com/thindery/pantry-pal/pull/195). Capture for all users; chart/averages/badges are Pro. |
+| PP-262 | Publish price-history privacy wording and add an optional account ZIP | P2 | can ship now (Tylor approved exact privacy text and account ZIP, 6:06 PM CT) | 🚧 In progress. ZIP order: receipt header, then account ZIP, then weekly-ads ZIP. |
 
 ### P3
 
@@ -214,7 +215,8 @@ Triage board for work that is not done. Area inventories later in this file stay
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
-| PP-261 | Receipt price history by ZIP + nationwide average, good-price badge | 🚧 In progress (design + Phase 1) | User-requested |
+| PP-262 | Publish price-history privacy wording and add an optional account ZIP | 🚧 In progress | User-requested |
+| PP-261 | Receipt price history by ZIP + nationwide average, good-price badge | ✅ Live (build `5b81060`, [#195](https://github.com/thindery/pantry-pal/pull/195)) | User-requested |
 | PP-193 | Capture-only public recipe newsletter signup (no emails sent) | ✅ Live behind flags (build `92a55d6`, #144) | Growth / recipes |
 | PP-192 | Compact recipes page: tabs for the AI generator, denser recipe cards | ✅ Live (build c053497) | Recipes UX |
 | PP-190 | Combine similar pantry items (display only, on by default, opt-out; PP-189 normalizer) | ✅ Live (79012f3, #143) | User-reported |

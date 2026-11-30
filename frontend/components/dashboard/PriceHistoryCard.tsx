@@ -14,7 +14,7 @@ import {
 import type { PriceHistory } from "@/types";
 import { PriceBadge } from "@/components/dashboard/PriceBadge";
 import { formatUsd, pantryPriceProductKey } from "@/lib/price-badge";
-import { getPriceHistory, savedFallbackZip } from "@/services/priceHistory";
+import { getPriceHistory, preferredComparisonZip } from "@/services/priceHistory";
 import { useSubscription } from "@/services/subscription";
 import { PRO_PLAN_NAME } from "@/lib/site-content";
 import { useRouter } from "next/navigation";
@@ -105,7 +105,7 @@ export function PriceHistoryCard({ barcode }: { barcode?: string | null }) {
     let cancelled = false;
     setLoading(true);
     setError(false);
-    void getPriceHistory(productKey, { zip: savedFallbackZip() })
+    void preferredComparisonZip().then((zip) => getPriceHistory(productKey, { zip }))
       .then((data) => {
         if (!cancelled) setHistory(data);
       })

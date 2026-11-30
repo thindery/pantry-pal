@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       title="Privacy"
       titleAccent="Policy"
       description={`We are committed to transparency about how ${BRAND_NAME} handles your account, pantry inventory, and subscription data.`}
-      lastUpdated="November 25, 2026"
+      lastUpdated="November 29, 2026"
       navItems={NAV}
     >
       <LegalHighlight title="Your pantry data stays yours">
@@ -78,7 +78,8 @@ export default function PrivacyPage() {
         <ul className="list-disc pl-5 space-y-2">
           <li>
             <strong className="text-slate-900">Account information:</strong> name, email, profile
-            image, and authentication details when you sign in with Google.
+            image, authentication details when you sign in with Google, and an optional ZIP code
+            you save in Account settings.
           </li>
           <li>
             <strong className="text-slate-900">Pantry data:</strong> inventory items, quantities,
@@ -130,6 +131,9 @@ export default function PrivacyPage() {
         <p>
           Receipt images sent for OCR processing are used to extract item details for your inventory.
           Do not upload images containing sensitive information unrelated to grocery or pantry items.
+        </p>
+        <p>
+          <strong className="text-slate-900">Grocery price history.</strong> When you confirm a scanned grocery receipt, we may store the product code (UPC or produce PLU), the unit price, quantity, store name, the store’s ZIP code, and the receipt date (or the time you confirmed the scan if no date was printed). We use this to show you your own price history and anonymous area and nationwide price comparisons (medians and ranges). We do not show other people’s individual prices, stores, or shopping trips. Area and national figures are shown only when at least three different people have contributed prices for that product in that area. We do not sell this price data. To ask us to delete your price observations, email hello@mypantryhub.com.
         </p>
       </LegalSection>
 
