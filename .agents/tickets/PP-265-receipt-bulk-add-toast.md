@@ -1,6 +1,6 @@
 # PP-265: One toast for receipt Confirm & Add All
 
-**Status:** Ready to merge
+**Status:** ✅ Done — live at `4b85bf7`
 **Priority:** P1
 **Phase:** Receipt scan
 **Created:** 2026-11-29
@@ -31,4 +31,4 @@ Root cause: `handleAddScannedItems` calls `handleCreateItem` for each new row, a
 - [x] Two items: `Added X and 1 more to inventory`
 - [x] Partial failures collapse into one error toast
 - [x] Manual / single add still toasts per item
-- [ ] Shipped and live build-id verified
+- [x] Shipped and live build-id verified (`4b85bf7`, [#202](https://github.com/thindery/pantry-pal/pull/202))
