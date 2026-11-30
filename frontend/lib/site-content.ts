@@ -13,6 +13,8 @@ export const LEGAL_LOCATION_FULL = `${LEGAL_CITY}, ${LEGAL_COUNTY}, ${LEGAL_STAT
 export const LEGAL_VENUE = `${LEGAL_COUNTY}, ${LEGAL_STATE}`;
 export const LEGAL_LINE = `${LEGAL_NAME} dba ${DBA_NAME}`;
 export const CONTACT_EMAIL = "info@mypantryhub.com";
+/** Static copyright year for footers. Do not use new Date() — it hydrates differently across server/client timezones around year boundaries. */
+export const COPYRIGHT_YEAR = 2026;
 export const SITE_URL = "https://www.mypantryhub.com";
 
 export const SITE_TAGLINE = "Smart Home Inventory & Shopping Lists";

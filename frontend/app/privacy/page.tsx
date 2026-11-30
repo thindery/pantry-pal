@@ -23,6 +23,10 @@ export const metadata = createPageMetadata({
 
 const PRIVACY_EMAIL = "hello@mypantryhub.com";
 const PRIVACY_MAILTO = `mailto:${PRIVACY_EMAIL}`;
+const PRIVACY_LAST_UPDATED = "November 29, 2026";
+
+const GROCERY_PRICE_HISTORY_BODY =
+  "When you confirm a scanned grocery receipt, we may store the product code (UPC or produce PLU), the unit price, quantity, store name, the store\u2019s ZIP code, and the receipt date (or the time you confirmed the scan if no date was printed). We use this to show you your own price history and anonymous area and nationwide price comparisons (medians and ranges). We do not show other people\u2019s individual prices, stores, or shopping trips. Area and national figures are shown only when at least three different people have contributed prices for that product in that area. We do not sell this price data. To ask us to delete your price observations, email ";
 
 const NAV = [
   { label: "1. Introduction", id: "introduction" },
@@ -44,7 +48,7 @@ export default function PrivacyPage() {
       title="Privacy"
       titleAccent="Policy"
       description={`We are committed to transparency about how ${BRAND_NAME} handles your account, pantry inventory, and subscription data.`}
-      lastUpdated="November 29, 2026"
+      lastUpdated={PRIVACY_LAST_UPDATED}
       navItems={NAV}
     >
       <LegalHighlight title="Your pantry data stays yours">
@@ -133,7 +137,12 @@ export default function PrivacyPage() {
           Do not upload images containing sensitive information unrelated to grocery or pantry items.
         </p>
         <p>
-          <strong className="text-slate-900">Grocery price history.</strong> When you confirm a scanned grocery receipt, we may store the product code (UPC or produce PLU), the unit price, quantity, store name, the store’s ZIP code, and the receipt date (or the time you confirmed the scan if no date was printed). We use this to show you your own price history and anonymous area and nationwide price comparisons (medians and ranges). We do not show other people’s individual prices, stores, or shopping trips. Area and national figures are shown only when at least three different people have contributed prices for that product in that area. We do not sell this price data. To ask us to delete your price observations, email hello@mypantryhub.com.
+          <strong className="text-slate-900">Grocery price history.</strong>{" "}
+          {GROCERY_PRICE_HISTORY_BODY}
+          <a href={PRIVACY_MAILTO} className="text-emerald-700 hover:underline">
+            {PRIVACY_EMAIL}
+          </a>
+          .
         </p>
       </LegalSection>
 

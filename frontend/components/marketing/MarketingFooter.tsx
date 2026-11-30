@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { PUBLIC_RECIPES_INDEXABLE } from "@/content/recipes/config";
-import { BRAND_NAME, CONTACT_EMAIL, LEGAL_LINE } from "@/lib/site-content";
+import { BRAND_NAME, CONTACT_EMAIL, COPYRIGHT_YEAR, LEGAL_LINE } from "@/lib/site-content";
 
 export function MarketingFooter() {
   return (
@@ -101,7 +101,7 @@ export function MarketingFooter() {
           </div>
         </div>
         <div className="border-t border-slate-700 pt-8 text-center text-sm text-slate-400">
-          © {new Date().getFullYear()} {LEGAL_LINE}. All rights reserved.
+          © {COPYRIGHT_YEAR} {LEGAL_LINE}. All rights reserved.
         </div>
       </div>
     </footer>
