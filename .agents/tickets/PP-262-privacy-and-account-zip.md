@@ -1,6 +1,6 @@
 # PP-262: Publish price-history privacy wording and add an account ZIP
 
-**Status:** 🚧 In progress
+**Status:** ✅ Done
 **Priority:** P2
 **Phase:** Receipt price history
 **Created:** 2026-11-29
@@ -25,14 +25,16 @@ Tylor approved two follow-ups to PP-261 (6:06 PM CT; t155u: “Do both. Use rece
 
 ## Acceptance Criteria
 
-- [ ] `/privacy` contains the approved paragraph verbatim; last-updated date is current; contact remains `hello@mypantryhub.com`
-- [ ] `user_profiles` migration (040) + rollback
-- [ ] GET/PUT `/api/profile` with 5-digit validation; empty clears the ZIP
-- [ ] Account settings ZIP field, prefilled from weekly-ads ZIP when unset
-- [ ] Tests for ZIP cascade, validation, and privacy wording
-- [ ] PP-261 marked live at `5b81060` (#195)
-- [ ] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+- [x] `/privacy` contains the approved paragraph verbatim; last-updated date is current; contact remains `hello@mypantryhub.com`
+- [x] `user_profiles` migration (040) + rollback
+- [x] GET/PUT `/api/profile` with 5-digit validation; empty clears the ZIP
+- [x] Account settings ZIP field, prefilled from weekly-ads ZIP when unset
+- [x] Tests for ZIP cascade, validation, and privacy wording
+- [x] PP-261 marked live at `5b81060` (#195)
+- [x] Shipped; `https://www.mypantryhub.com/build-id.txt` matches the merge commit
+- [x] `/privacy` is console-clean (no React #418 hydration mismatch)
 
 ## Shipped
 
-- (fill in after deploy)
+- Live 2026-11-29, ~6:21 PM CT, build `20611e1`, [#198](https://github.com/thindery/pantry-pal/pull/198).
+- Follow-up: deterministic `/privacy` copy (static last-updated string, `\u2019` apostrophes, mailto for the privacy email), legal copy no longer hydrates through `RevealOnScroll`, static footer `COPYRIGHT_YEAR`. Docs mark this ticket live.

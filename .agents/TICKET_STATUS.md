@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 6:15 PM CT (PP-261 live at `5b81060` #195; PP-262 privacy wording + account ZIP in progress; current live build `9e2662d` #196)
+Last updated: 2026-11-29, 6:35 PM CT (PP-262 live at `20611e1` #198, /privacy hydration fix in this PR; PP-261 still live at `5b81060` #195)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -15,12 +15,12 @@ Last updated: 2026-11-29, 6:15 PM CT (PP-261 live at `5b81060` #195; PP-262 priv
 
 | | Count |
 |--|-------|
-| Done | 139 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly) |
-| In progress | 2 (PP-260 receipt lookup misses + hunt/focus/glow loader, PP-262 privacy wording + account ZIP) |
+| Done | 140 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly; plus PP-262) |
+| In progress | 1 (PP-260 receipt lookup misses + hunt/focus/glow loader) |
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
-| Open by priority | P0: 5 · P1: 11 · P2: 13 · P3: 2 (31 on the board below) |
+| Open by priority | P0: 5 · P1: 11 · P2: 12 · P3: 2 (30 on the board below) |
 | User action pending | Tylor: Bing Webmaster import (PP-119); add GA4 Viewer for the read-only SA (PP-121); create a Resend read key in the mypantryhub Resend account (PP-129); OK the low-stock email copy (PP-137); AdSense in-app ad unit (PP-140); recipes and photos (PP-139) |
 
 ---
@@ -61,7 +61,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-253 | Skip GA4 on localhost / 127.0.0.1 / ::1 and block it in Playwright | P2 | can ship now | ✅ Live Nov 28, 8:52 AM CT, build `630d006`, [#180](https://github.com/thindery/pantry-pal/pull/180) |
 | GROWTH-003 | GA4 reports use engaged sessions; exclude localhost/127.0.0.1 and the Denver Macintosh crawler | P2 | reporting rule (collector is on the Mini, not this repo) | 📋 Open |
 | PP-261 | Receipt price history by ZIP and nationwide average, with a good-price badge | P2 | can ship now | ✅ Live Nov 29, ~5:56 PM CT, build `5b81060`, [#195](https://github.com/thindery/pantry-pal/pull/195). Capture for all users; chart/averages/badges are Pro. |
-| PP-262 | Publish price-history privacy wording and add an optional account ZIP | P2 | can ship now (Tylor approved exact privacy text and account ZIP, 6:06 PM CT) | 🚧 In progress. ZIP order: receipt header, then account ZIP, then weekly-ads ZIP. |
+| PP-262 | Publish price-history privacy wording and add an optional account ZIP | P2 | can ship now (Tylor approved exact privacy text and account ZIP, 6:06 PM CT) | ✅ Live Nov 29, ~6:21 PM CT, build `20611e1`, [#198](https://github.com/thindery/pantry-pal/pull/198). Hydration #418 on `/privacy` fixed in this follow-up. ZIP order: receipt header, then account ZIP, then weekly-ads ZIP. |
 
 ### P3
 
@@ -215,7 +215,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
-| PP-262 | Publish price-history privacy wording and add an optional account ZIP | 🚧 In progress | User-requested |
+| PP-262 | Publish price-history privacy wording and add an optional account ZIP | ✅ Live (build `20611e1`, [#198](https://github.com/thindery/pantry-pal/pull/198); hydration fix in this PR) | User-requested |
 | PP-261 | Receipt price history by ZIP + nationwide average, good-price badge | ✅ Live (build `5b81060`, [#195](https://github.com/thindery/pantry-pal/pull/195)) | User-requested |
 | PP-193 | Capture-only public recipe newsletter signup (no emails sent) | ✅ Live behind flags (build `92a55d6`, #144) | Growth / recipes |
 | PP-192 | Compact recipes page: tabs for the AI generator, denser recipe cards | ✅ Live (build c053497) | Recipes UX |

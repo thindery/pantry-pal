@@ -3,7 +3,12 @@ import { AdSense } from "@/components/marketing/AdSense";
 import { ArrowLeft } from "lucide-react";
 import { MarketingNav } from "@/components/marketing/MarketingNav";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
-import { RevealOnScroll } from "@/components/marketing/RevealOnScroll";
+
+/** Server-only wrapper: legal/guide copy must not hydrate through a client island.
+ *  Client reveals can 418 when typography, email obfuscation, or dates differ. */
+function StaticReveal({ children }: { children: React.ReactNode }) {
+  return <div className="reveal reveal-fade-up reveal-visible">{children}</div>;
+}
 
 export interface LegalNavItem {
   label: string;
@@ -41,7 +46,7 @@ export function LegalPageShell({
               <ArrowLeft className="h-4 w-4" />
               Back to home
             </Link>
-            <RevealOnScroll>
+            <StaticReveal>
               <h1 className="text-4xl md:text-5xl font-serif-heading font-bold text-slate-900 mb-4">
                 {title}
                 {titleAccent ? (
@@ -52,7 +57,7 @@ export function LegalPageShell({
               <div className="mt-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-xs text-emerald-800">
                 Last updated: {lastUpdated}
               </div>
-            </RevealOnScroll>
+            </StaticReveal>
           </div>
         </section>
 
@@ -97,14 +102,14 @@ interface LegalSectionProps {
 
 export function LegalSection({ id, number, title, children }: LegalSectionProps) {
   return (
-    <RevealOnScroll>
+    <StaticReveal>
       <div id={id} className="scroll-mt-28 space-y-4">
         <h2 className="text-2xl font-serif-heading font-bold text-slate-900 flex items-center gap-2">
           <span className="text-[var(--primary)]">{number}.</span> {title}
         </h2>
         <div className="space-y-3">{children}</div>
       </div>
-    </RevealOnScroll>
+    </StaticReveal>
   );
 }
 
