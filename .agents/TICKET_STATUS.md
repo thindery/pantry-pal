@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 7:55 PM CT (PP-264 restore static scan dots, proven locally, ready to merge; PP-263 live at `22c9749` #200)
+Last updated: 2026-11-29, 8:15 PM CT (PP-265 one toast for receipt Confirm & Add All, ready to merge; PP-264 live at `cbe86ee` #201)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -15,8 +15,8 @@ Last updated: 2026-11-29, 7:55 PM CT (PP-264 restore static scan dots, proven lo
 
 | | Count |
 |--|-------|
-| Done | 140 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly; plus PP-260–PP-263) |
-| In progress | 2 (PP-252 directories, PP-264 restore static scan dots) |
+| Done | 141 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly; plus PP-260–PP-264) |
+| In progress | 2 (PP-252 directories, PP-265 receipt bulk-add toast) |
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
@@ -49,7 +49,8 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-259 | Enrich receipt items via product lookup (cache → OFF → UPCitemdb); CashSaver 10-digit UPC reconstruction | P1 | can ship now | ✅ Live Nov 29, ~4:51 PM CT, build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192). 10-digit codes pad to UPC-A + check digit; PLU 4053 → Lemons; thumbnails on the review list |
 | PP-260 | Receipt lookup misses + hunt/focus/glow receipt loader | P1 | can ship now | ✅ Live Nov 29, ~6:03 PM CT, build `9e2662d`, [#196](https://github.com/thindery/pantry-pal/pull/196) (lookup fixes [#194](https://github.com/thindery/pantry-pal/pull/194)). Retry 429s; honest no-image misses; custom hunt→focus→glow loader with burst exit. Dot positioning follow-up is PP-263. |
 | PP-263 | Receipt loader dots must stay on the photo, not the page | P1 | can ship now | ✅ Live Nov 29, ~7:00 PM CT, build `22c9749`, [#200](https://github.com/thindery/pantry-pal/pull/200). Canvas clipped to the <img> object-contain content rect. Motion follow-up: PP-264. |
-| PP-264 | Restore static receipt-scan dots (no motion) | P1 | can ship now | Proven locally (Playwright Pixel 5, frames byte-identical). PP-257 static dots on text/edges, canvas clipped to the photo. Ready to merge. |
+| PP-264 | Restore static receipt-scan dots (no motion) | P1 | can ship now | ✅ Live Nov 29, ~8:00 PM CT, build `cbe86ee`, [#201](https://github.com/thindery/pantry-pal/pull/201). Restored PP-257 static dots on text/edges; canvas still clipped to the photo (PP-263). |
+| PP-265 | One toast for receipt Confirm & Add All | P1 | can ship now | Ready to merge. Bulk add shows `Added X and N more to inventory` (1 item: `Added X to inventory`). Per-item toasts stay for manual adds. |
 
 ### P2
 
@@ -190,7 +191,8 @@ Triage board for work that is not done. Area inventories later in this file stay
 |--------|-------|--------|------|
 | PP-260 | Receipt lookup misses + hunt/focus/glow receipt loader | ✅ Live (build `9e2662d`, [#196](https://github.com/thindery/pantry-pal/pull/196)) | User-reported |
 | PP-263 | Receipt loader dots must stay on the photo, not the page | ✅ Live (build `22c9749`, [#200](https://github.com/thindery/pantry-pal/pull/200)) | User-reported |
-| PP-264 | Restore static receipt-scan dots (no motion) | Proven locally, ready to merge | User-reported |
+| PP-264 | Restore static receipt-scan dots (no motion) | ✅ Live (build `cbe86ee`, [#201](https://github.com/thindery/pantry-pal/pull/201)) | User-reported |
+| PP-265 | One toast for receipt Confirm & Add All | Ready to merge | User-reported |
 | PP-259 | Enrich receipt items via product lookup; CashSaver 10-digit UPC reconstruction | ✅ Live (build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192)) | User-reported |
 | PP-258 | Stronger receipt swarm/orbit animation, and Scan Receipt found no items on a CashSaver receipt | ✅ Live (build `10893bc`, [#190](https://github.com/thindery/pantry-pal/pull/190)) | User-reported |
 | PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | ✅ Live (build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188)) | User-reported |
