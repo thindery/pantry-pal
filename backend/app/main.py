@@ -29,6 +29,7 @@ from backend.routers import (
     item_groups,
     offer,
     price_history,
+    profile,
     recipe_newsletter,
     scan,
     shopping_sessions,
@@ -120,6 +121,7 @@ def create_app() -> FastAPI:
     app.include_router(item_groups.router)
     app.include_router(offer.router)
     app.include_router(price_history.router)
+    app.include_router(profile.router)
     app.include_router(recipe_newsletter.router)
     app.include_router(email_preferences.router)
     app.include_router(weekly_ads.router)

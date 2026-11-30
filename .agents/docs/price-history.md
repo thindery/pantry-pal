@@ -22,7 +22,7 @@ Each row in `price_observations` stores:
 | `unit_price` | Unit price, not a line total. `2 @ 0.48` (line total `0.96`) stores `0.48`. Weighed items store price per pound only when `/lb` (or similar) is printed. Random-weight / price-embedded codes (leading 2) are skipped unless a per-lb price is present. |
 | `quantity` | Receipt quantity (or weight). |
 | `store_name` | Store name from the receipt header, if parsed. |
-| `store_zip` | 5-digit ZIP from the receipt header address (AI extraction, with a regex fallback on OCR text). If missing, the client may send the weekly-ads ZIP already saved on the device as a fallback. There is no server-side profile ZIP today. Otherwise null. |
+| `store_zip` | 5-digit ZIP, in this order: receipt header address (AI extraction, with a regex fallback on OCR text); then the account ZIP from Account settings (PP-262); then the weekly-ads ZIP already saved on the device, if the client sends it. Otherwise null. |
 | `zip3` | First three digits of `store_zip`, or null. |
 | `observed_at` | Receipt date if parsed, otherwise the confirm (scan-confirm) time. |
 | `user_id` | The confirming user, for dedupe and rate limits only. Never returned in API payloads except as "my" points for that same user. |
@@ -67,10 +67,12 @@ Compare the price to the **area** 90-day median if that pool meets k-anon, other
 
 Tylor (5:42 PM CT, 2026-11-29): price history insights are Pro. Confirm-and-add still writes observations for free users, because aggregates need the data. `GET /api/price-history` and `POST /api/price-history/signals` return `{ locked: true }` with no averages, badges, or other users' data for free accounts. The receipt review list still shows the extracted price from that receipt.
 
+## Follow-ups (PP-262)
+
+Tylor (6:06 PM CT, 2026-11-29): publish the approved grocery-price-history paragraph on `/privacy` (contact `hello@mypantryhub.com`, already used on that page). Optional account ZIP in Account settings. Observation ZIP order is receipt header, then account ZIP, then weekly-ads ZIP, else null.
+
 ## Out of scope for Phase 1
 
-- A first-class profile ZIP field (open decision).
-- Publishing the privacy-policy wording (drafted in the ticket; wait for Tylor's yes on the exact text).
 - Public marketing copy changes.
 - Selling or exporting price data, third-party price APIs, or new paid services.
 - Charting items with no UPC or PLU.

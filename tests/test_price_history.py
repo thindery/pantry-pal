@@ -70,6 +70,24 @@ def test_extract_zip_prefers_state_then_bare():
     assert ph.zip3_of("65802") == "658"
 
 
+def test_observation_zip_prefers_receipt_then_account_then_fallback():
+    assert ph.resolve_observation_zip(
+        receipt_address="Springfield MO 65802",
+        account_zip="65804",
+        fallback_zip="90210",
+    ) == "65802"
+    assert ph.resolve_observation_zip(
+        receipt_address="Cash Saver",
+        account_zip="65804",
+        fallback_zip="90210",
+    ) == "65804"
+    assert ph.resolve_observation_zip(
+        store_name="Cash Saver",
+        fallback_zip="90210",
+    ) == "90210"
+    assert ph.resolve_observation_zip(store_name="Cash Saver") is None
+
+
 def test_parse_receipt_dates():
     assert ph.parse_receipt_date("11/29/2026") == date(2026, 11, 29)
     assert ph.parse_receipt_date("11/29/26") == date(2026, 11, 29)
@@ -308,7 +326,9 @@ def test_record_observations_inserts_and_dedupes():
         "items": items,
     }
     cursor = _Cursor()
-    with patch.object(ph, "db_connection", _db_patch(cursor)):
+    with patch.object(ph, "db_connection", _db_patch(cursor)), patch(
+        "backend.services.user_profile.get_user_zip", return_value=None
+    ):
         first = ph.record_observations("user-1", payload, now=datetime(2026, 11, 29, 17, 0, tzinfo=timezone.utc))
     assert first["recorded"] == 2
     assert first["skipped"] == 1
@@ -317,7 +337,9 @@ def test_record_observations_inserts_and_dedupes():
     assert len(cursor.inserts) == 2
 
     cursor2 = _Cursor(fail_conflict=True)
-    with patch.object(ph, "db_connection", _db_patch(cursor2)):
+    with patch.object(ph, "db_connection", _db_patch(cursor2)), patch(
+        "backend.services.user_profile.get_user_zip", return_value=None
+    ):
         second = ph.record_observations("user-1", payload, now=datetime(2026, 11, 29, 18, 0, tzinfo=timezone.utc))
     assert second["recorded"] == 0
     assert second["deduped"] == 2
@@ -330,7 +352,9 @@ def test_record_observations_rate_limit():
         "store": "Cash Saver",
         "items": [{"name": "Cherry Coke 6pk", "quantity": 1, "price": 3.48, "barcode": CHERRY}],
     }
-    with patch.object(ph, "db_connection", _db_patch(cursor)):
+    with patch.object(ph, "db_connection", _db_patch(cursor)), patch(
+        "backend.services.user_profile.get_user_zip", return_value=None
+    ):
         result = ph.record_observations("user-1", payload)
     assert result["rateLimited"] is True
     assert result["recorded"] == 0

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Optional
 
+from backend.services.weekly_ads import normalize_zip
+
 from database.db import db_connection
 
 
@@ -47,3 +49,38 @@ def merge_contact(
     if name and not contact.get("name"):
         contact["name"] = name
     return contact
+
+
+def get_user_zip(user_id: str) -> Optional[str]:
+    """Return the saved account ZIP, or None."""
+    if not user_id:
+        return None
+    with db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT zip FROM user_profiles WHERE user_id = %s", (user_id,))
+            row = cur.fetchone()
+    return normalize_zip(row["zip"]) if row and row.get("zip") else None
+
+
+def set_user_zip(user_id: str, zip_code: Optional[str]) -> Optional[str]:
+    """Save or clear the account ZIP. `zip_code` may be a 5-digit ZIP or empty/None to clear."""
+    if not user_id:
+        raise ValueError("INVALID_USER")
+    if zip_code is None or str(zip_code).strip() == "":
+        value = None
+    else:
+        value = normalize_zip(zip_code)
+        if not value:
+            raise ValueError("INVALID_ZIP")
+    with db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO user_profiles (user_id, zip, updated_at)
+                VALUES (%s, %s, NOW())
+                ON CONFLICT (user_id) DO UPDATE
+                    SET zip = EXCLUDED.zip, updated_at = NOW()
+                """,
+                (user_id, value),
+            )
+    return value
