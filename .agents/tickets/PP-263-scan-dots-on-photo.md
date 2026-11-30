@@ -1,6 +1,6 @@
 # PP-263: Receipt loader dots must stay on the photo, not the page
 
-**Status:** Ready to merge (proven locally)
+**Status:** ✅ Done / Live
 **Priority:** P1
 **Phase:** Receipt scan
 **Created:** 2026-11-29
@@ -34,3 +34,5 @@ Tylor watched the PP-260 loader-proof video (~6:27 PM CT) and said the dots were
 
 Local proof (do not commit): `/Users/thindery/projects/pantry-pal/.agents/tmp-loader-proof-v2/`
 Video: `loader-proof.webm`. Inspected frames: `02-scan-0p5s.png`, `02-scan-2s.png`, `02-scan-4s.png`, `02-scan-6s.png`, `02-scan-8s.png` (plus 10s). See `INDEX.txt`.
+
+Shipped: merge `22c9749` [#200](https://github.com/thindery/pantry-pal/pull/200), live Nov 29, ~7:00 PM CT. `https://www.mypantryhub.com/build-id.txt` = `22c9749`.
