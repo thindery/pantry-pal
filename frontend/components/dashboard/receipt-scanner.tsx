@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import type { ScanResult } from "@/types";
 import { scanReceiptBackend, type ReceiptScanResult } from "@/services/apiService";
 import { compressReceiptImage, ReceiptImageError } from "@/lib/compress-receipt-image";
@@ -24,7 +24,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
   const showPriceUpsell = tierInfo != null && !isPaid;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [base64Image, setBase64Image] = useState<string | null>(null);
-  const [loader, setLoader] = useState<"off" | "running" | "finishing">("off");
+  const [isScanning, setIsScanning] = useState(false);
   const [scanResults, setScanResults] = useState<ScanResult[] | null>(null);
   const [scanMeta, setScanMeta] = useState<Pick<ReceiptScanResult, "store" | "storeZip" | "receiptDate"> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,30 +34,6 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewImageRef = useRef<HTMLImageElement>(null);
   const selectGenerationRef = useRef(0);
-  const pendingScanRef = useRef<{
-    results?: ScanResult[];
-    error?: string;
-    meta?: Pick<ReceiptScanResult, "store" | "storeZip" | "receiptDate"> | null;
-  } | null>(null);
-  const isScanning = loader !== "off";
-
-  const applyPendingScan = useCallback(() => {
-    const pending = pendingScanRef.current;
-    pendingScanRef.current = null;
-    setLoader("off");
-    if (pending == null) return;
-    if (pending.error != null) setError(pending.error);
-    if (pending.results != null) {
-      setScanResults(pending.results);
-      setScanMeta(pending.meta ?? null);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (loader !== "finishing") return;
-    const timer = window.setTimeout(() => applyPendingScan(), 800);
-    return () => window.clearTimeout(timer);
-  }, [loader, applyPendingScan]);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -99,7 +75,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
       return;
     }
 
-    setLoader("running");
+    setIsScanning(true);
     setError(null);
 
     try {
@@ -107,19 +83,17 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
       const response = await scanReceiptBackend(base64Image);
       const results = response.items ?? [];
       if (results.length === 0) {
-        pendingScanRef.current = { error: 'No items detected in receipt. Try a clearer image.' };
+        setError('No items detected in receipt. Try a clearer image.');
       } else {
-        pendingScanRef.current = {
-          results,
-          meta: { store: response.store, storeZip: response.storeZip, receiptDate: response.receiptDate },
-        };
+        setScanResults(results);
+        setScanMeta({ store: response.store, storeZip: response.storeZip, receiptDate: response.receiptDate });
       }
     } catch (err) {
       console.error('Scan failed:', err);
       const errorMsg = err instanceof Error ? err.message : 'Failed to scan receipt';
-      pendingScanRef.current = { error: `Scan failed: ${errorMsg}` };
+      setError(`Scan failed: ${errorMsg}`);
     } finally {
-      setLoader("finishing");
+      setIsScanning(false);
     }
   };
 
@@ -150,8 +124,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
   const handleReset = () => {
     selectGenerationRef.current += 1;
     setIsPreparing(false);
-    pendingScanRef.current = null;
-    setLoader("off");
+    setIsScanning(false);
     setSelectedImage(null);
     setBase64Image(null);
     setScanResults(null);
@@ -250,8 +223,6 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
               <ReceiptScanOverlay
                 imageSrc={selectedImage}
                 imageRef={previewImageRef}
-                finishing={loader === "finishing"}
-                onFinished={applyPendingScan}
               />
             )}
           </div>
