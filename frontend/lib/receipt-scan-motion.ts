@@ -1,4 +1,6 @@
-/** Motion helpers for the receipt "fairy dust" loader (PP-260). */
+/** Motion helpers for the receipt "fairy dust" loader (PP-260 / PP-263). */
+
+import { containedImageRect } from "@/lib/receipt-scan-anchors";
 
 export const SCAN_CYCLE_MS = 5600;
 export const TRAIL_LENGTH = 5;
@@ -102,4 +104,55 @@ export function enforceMinSpeed(vx: number, vy: number, min = MIN_SPEED): { vx: 
 
 export function burstFade(elapsedMs: number, durationMs = BURST_MS): number {
   return clamp01(1 - elapsedMs / durationMs);
+}
+
+/** Axis-aligned box in CSS pixels. */
+export type Box = { x: number; y: number; width: number; height: number };
+
+/**
+ * Displayed object-fit:contain content of an <img>, in the wrapper's local
+ * coordinates (wrapper top-left is 0,0). This is the only box the particle
+ * canvas may cover.
+ */
+export function imageContentFrame(
+  wrapper: Box,
+  img: Box,
+  naturalWidth: number,
+  naturalHeight: number,
+): Box {
+  const contained = containedImageRect(img.width, img.height, naturalWidth, naturalHeight);
+  return {
+    x: img.x - wrapper.x + contained.x,
+    y: img.y - wrapper.y + contained.y,
+    width: contained.width,
+    height: contained.height,
+  };
+}
+
+/** Keep a point inside a 0,0,width,height box (optional inset). */
+export function clampToFrame(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  inset = 0,
+): { x: number; y: number } {
+  const x0 = inset;
+  const y0 = inset;
+  const x1 = Math.max(inset, width - inset);
+  const y1 = Math.max(inset, height - inset);
+  return {
+    x: Math.max(x0, Math.min(x1, x)),
+    y: Math.max(y0, Math.min(y1, y)),
+  };
+}
+
+export function isInsideFrame(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  slop = 0,
+): boolean {
+  return x >= -slop && y >= -slop && x <= width + slop && y <= height + slop;
 }

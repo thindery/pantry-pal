@@ -4,7 +4,10 @@ import {
   MIN_SPEED,
   PHASE_ENDS,
   burstFade,
+  clampToFrame,
   enforceMinSpeed,
+  imageContentFrame,
+  isInsideFrame,
   motionPhase,
   spawnOnEdge,
 } from "@/lib/receipt-scan-motion";
@@ -85,5 +88,35 @@ describe("burstFade", () => {
     expect(burstFade(BURST_MS / 2)).toBeCloseTo(0.5, 5);
     expect(burstFade(BURST_MS)).toBe(0);
     expect(burstFade(BURST_MS + 50)).toBe(0);
+  });
+});
+
+describe("imageContentFrame", () => {
+  it("maps a letterboxed object-contain photo into the wrapper's local CSS pixels", () => {
+    // Wrapper and img both 400x200; tall 100x200 photo is centered with side gutters.
+    const wrapper = { x: 10, y: 50, width: 400, height: 200 };
+    const img = { x: 10, y: 50, width: 400, height: 200 };
+    const frame = imageContentFrame(wrapper, img, 100, 200);
+    expect(frame.height).toBe(200);
+    expect(frame.width).toBe(100);
+    expect(frame.x).toBe(150);
+    expect(frame.y).toBe(0);
+  });
+
+  it("subtracts the wrapper offset so page-space img rects don't leak into canvas space", () => {
+    const wrapper = { x: 0, y: 300, width: 200, height: 100 };
+    const img = { x: 0, y: 300, width: 200, height: 100 };
+    const frame = imageContentFrame(wrapper, img, 200, 100);
+    expect(frame).toEqual({ x: 0, y: 0, width: 200, height: 100 });
+  });
+});
+
+describe("clampToFrame", () => {
+  it("keeps points inside the photo, including a tiny inset", () => {
+    expect(clampToFrame(-8, 50, 100, 80, 2)).toEqual({ x: 2, y: 50 });
+    expect(clampToFrame(150, 200, 100, 80, 2)).toEqual({ x: 98, y: 78 });
+    expect(isInsideFrame(0, 0, 100, 80)).toBe(true);
+    expect(isInsideFrame(101, 0, 100, 80)).toBe(false);
+    expect(isInsideFrame(50, 40, 100, 80)).toBe(true);
   });
 });
