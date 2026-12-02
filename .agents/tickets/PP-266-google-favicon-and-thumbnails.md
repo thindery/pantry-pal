@@ -1,6 +1,6 @@
 # PP-266: Google mobile search favicon and image thumbnail
 
-**Status:** 📋 Open
+**Status:** ✅ Live Dec 1, 8:36 PM CT, build `9205227`, [#204](https://github.com/thindery/pantry-pal/pull/204). Manual follow-up: click Request indexing in Search Console for the homepage, /recipes/, Black Bean Tacos, and Canned Tuna Pasta.
 **Priority:** P1
 **Phase:** Growth / SEO
 **Created:** 2026-12-01
@@ -32,11 +32,22 @@ This overlaps PP-104 and PP-254 (both already live). Those tickets stay closed; 
 
 ## Acceptance Criteria
 
-- [ ] `/icon-48.png`, `/icon-96.png`, `/icon-192.png` are square multiples of 48px and linked with `<link rel="icon">` on the homepage; `/favicon.ico` exists and is also linked
-- [ ] `robots.txt` does not block icons, images, `/_next/static`, or the image routes
-- [ ] `og:image` and `twitter:image` are at least 1200px wide (`summary_large_image`) for the site default, home, and recipe pages
-- [ ] A real crawlable `<img>` is high on the home page and on recipe pages
-- [ ] JSON-LD: WebSite + Organization (logo ImageObject) on the home page; Recipe schema with image on recipe pages; JSON-LD parses
-- [ ] lint, typecheck, and frontend build pass
-- [ ] Shipped via PR to main, deployed, live `build-id.txt` verified
-- [ ] Search Console URL Inspection run for the homepage and top 2–3 recipe URLs; sitemap resubmitted; URLs listed for a manual "Request indexing"
+- [x] `/icon-48.png`, `/icon-96.png`, `/icon-192.png` are square multiples of 48px and linked with `<link rel="icon">` on the homepage; `/favicon.ico` exists and is also linked
+- [x] `robots.txt` does not block icons, images, `/_next/static`, or the image routes
+- [x] `og:image` and `twitter:image` are at least 1200px wide (`summary_large_image`) for the site default, home, and recipe pages
+- [x] A real crawlable `<img>` is high on the home page and on recipe pages
+- [x] JSON-LD: WebSite + Organization (logo ImageObject) on the home page; Recipe schema with image on recipe pages; JSON-LD parses
+- [x] lint, typecheck, and frontend build pass
+- [x] Shipped via PR to main, deployed, live `build-id.txt` verified
+- [x] Search Console URL Inspection run for the homepage and top 2–3 recipe URLs; sitemap resubmitted; URLs listed for a manual "Request indexing"
+
+
+## Shipped
+
+Live at `9205227` on 2026-12-01, ~8:36 PM CT.
+
+- Icons: `/icon-48.png` (48×48), `/icon-96.png` (96×96), `/icon-192.png` (192×192), `/icon-512.png` (512×512), `/favicon.ico` (16/32/48/96), `/apple-touch-icon.png` (180×180), `/logo.png` (512×512).
+- OG card: `https://www.mypantryhub.com/og-image.png` (1200×630).
+- JSON-LD: home has WebSite + Organization (logo ImageObject 512) + SoftwareApplication + FAQPage. Recipe pages have Recipe (with image) + BreadcrumbList (+ FAQ when present). Validated by parsing the live script blocks (Rich Results Test has no API).
+- Googlebot UA from the Mini: no Cloudflare challenge. Homepage, icons, and OG image all HTTP 200 with the expected content types.
+- URL Inspection (property `sc-domain:mypantryhub.com`): all four URLs are "Submitted and indexed" (PASS). Last crawls were before this deploy (homepage Nov 30, 10:54 AM CT; /recipes/ Nov 27, 5:06 AM CT — explains the stale title; Black Bean Tacos Nov 30, 6:24 PM CT; Canned Tuna Pasta Nov 26, 7:35 PM CT). Sitemap resubmitted Dec 1, 8:36 PM CT (106 URLs, 0 errors). The API cannot click Request indexing.
