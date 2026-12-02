@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BRAND_NAME, SITE_DESCRIPTION, SITE_URL } from "@/lib/site-content";
+import { SITE_OG_IMAGE, SITE_OG_IMAGE_HEIGHT, SITE_OG_IMAGE_WIDTH } from "@/lib/site-icons";
 
 type PageMetadataOptions = {
   /** Page title without the brand (the root template adds " | Pantry Hub"). A title that already contains the brand is used as-is. */
@@ -7,7 +8,7 @@ type PageMetadataOptions = {
   description?: string;
   /** Path of the page, e.g. "/pricing/". Used for the canonical and og:url. */
   path?: string;
-  /** OG/Twitter image path (defaults to the site-wide /og-image card). */
+  /** OG/Twitter image path (defaults to the static 1200x630 /og-image.png card). */
   image?: string;
   /** Pixel size of `image`. Defaults to the 1200x630 site card. */
   imageWidth?: number;
@@ -38,9 +39,9 @@ export function createPageMetadata({
   title,
   description = SITE_DESCRIPTION,
   path = "/",
-  image = "/og-image",
-  imageWidth = 1200,
-  imageHeight = 630,
+  image = SITE_OG_IMAGE,
+  imageWidth = SITE_OG_IMAGE_WIDTH,
+  imageHeight = SITE_OG_IMAGE_HEIGHT,
   imageAlt,
   ogType = "website",
   publishedTime,

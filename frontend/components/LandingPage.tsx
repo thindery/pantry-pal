@@ -8,6 +8,7 @@ import { RevealOnScroll } from '@/components/marketing/RevealOnScroll';
 import { OfferBanner } from '@/components/OfferBanner';
 import { PUBLIC_RECIPES_INDEXABLE } from '@/content/recipes/config';
 import { BRAND_NAME } from '@/lib/site-content';
+import { SITE_OG_IMAGE, SITE_OG_IMAGE_HEIGHT, SITE_OG_IMAGE_WIDTH } from '@/lib/site-icons';
 import { 
   ShoppingCart,
   ClipboardList, 
@@ -314,6 +315,16 @@ const LandingPage: React.FC<LandingPageProps> = ({
               </button>
             </div>
             <OfferBanner variant="hero" />
+
+            {/* PP-266: real crawlable <img> high on the homepage so Google can pick a thumbnail. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- static public OG card; images.unoptimized is on */}
+            <img
+              src={SITE_OG_IMAGE}
+              alt="Pantry Hub — smart home inventory and shopping lists. Track what you have, know what you need."
+              width={SITE_OG_IMAGE_WIDTH}
+              height={SITE_OG_IMAGE_HEIGHT}
+              className="hero-enter hero-enter-delay-3 mx-auto mb-12 w-full max-w-3xl rounded-2xl shadow-lg"
+            />
 
             {/* Honest proof points */}
             <div className="hero-enter hero-enter-delay-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 max-w-4xl mx-auto text-left">
