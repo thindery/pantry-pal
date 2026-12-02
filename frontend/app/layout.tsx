@@ -13,6 +13,12 @@ import {
   SITE_URL,
 } from "@/lib/site-content";
 import {
+  SITE_ICONS,
+  SITE_OG_IMAGE,
+  SITE_OG_IMAGE_HEIGHT,
+  SITE_OG_IMAGE_WIDTH,
+} from "@/lib/site-icons";
+import {
   OrganizationSchema,
   WebSiteSchema,
 } from "@/components/SchemaMarkup";
@@ -59,9 +65,9 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     images: [
       {
-        url: `/og-image`,
-        width: 1200,
-        height: 630,
+        url: SITE_OG_IMAGE,
+        width: SITE_OG_IMAGE_WIDTH,
+        height: SITE_OG_IMAGE_HEIGHT,
         alt: `${BRAND_NAME} - Smart Home Inventory`,
       },
     ],
@@ -70,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND_NAME} | Smart Home Inventory`,
     description: SITE_TWITTER_DESCRIPTION,
-    images: [`/og-image`],
+    images: [SITE_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -86,14 +92,7 @@ export const metadata: Metadata = {
     },
   },
   // No site-wide canonical: each page sets its own via createPageMetadata (PP-103).
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-  },
+  icons: SITE_ICONS,
   verification: {
     // Add Google Search Console verification when available
     // google: "your-verification-code",

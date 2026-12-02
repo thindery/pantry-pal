@@ -5,7 +5,7 @@ import type { RecipeWithImage } from "@/content/recipes/images";
 import { RecipeImage } from "./RecipeImage";
 
 /** Compact on phones (thumbnail beside the text), a small vertical card from sm up. */
-export function RecipeCard({ recipe }: { recipe: RecipeWithImage }) {
+export function RecipeCard({ recipe, eager = false }: { recipe: RecipeWithImage; eager?: boolean }) {
   return (
     <li className="list-none">
       <Link
@@ -19,6 +19,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeWithImage }) {
           imageAlt={recipe.imageAlt}
           meal={recipe.meal}
           hasImage={recipe.hasImage}
+          eager={eager}
           className="h-24 w-24 shrink-0 rounded-xl sm:h-40 sm:w-full sm:rounded-none"
         />
         <div className="min-w-0 sm:p-4">

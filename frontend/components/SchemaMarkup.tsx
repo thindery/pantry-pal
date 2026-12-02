@@ -1,16 +1,21 @@
 "use client";
 
 import { SITE_URL } from "@/lib/site-content";
+import { SITE_LOGO, SITE_LOGO_SIZE } from "@/lib/site-icons";
 
-// Organization Schema
-export function OrganizationSchema() {
-  const schema = {
+export function getOrganizationSchema() {
+  return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Pantry Hub",
     alternateName: "Peak Collective LLC",
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}${SITE_LOGO}`,
+      width: SITE_LOGO_SIZE,
+      height: SITE_LOGO_SIZE,
+    },
     email: "info@mypantryhub.com",
     description: "Smart inventory and shopping lists for your home. Never run out of essentials again.",
     sameAs: [
@@ -24,28 +29,33 @@ export function OrganizationSchema() {
       contactType: "customer support",
     },
   };
+}
 
+// Organization Schema
+export function OrganizationSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(getOrganizationSchema()) }}
     />
   );
 }
 
 // WebSite Schema. No SearchAction: there is no public search page (PP-106).
-export function WebSiteSchema() {
-  const schema = {
+export function getWebSiteSchema() {
+  return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Pantry Hub",
     url: `${SITE_URL}/`,
   };
+}
 
+export function WebSiteSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(getWebSiteSchema()) }}
     />
   );
 }

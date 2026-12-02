@@ -17,6 +17,8 @@ interface RecipeImageProps {
   hasImage: boolean;
   /** "hero" shows the illustration caption under the image. */
   variant?: "card" | "hero";
+  /** Force eager load so the first cards on the hub are crawlable without lazy (PP-266). */
+  eager?: boolean;
   className?: string;
 }
 
@@ -25,7 +27,7 @@ interface RecipeImageProps {
  * exists. Real images are AI illustrations, so alt text says so and the hero
  * variant carries a visible caption.
  */
-export function RecipeImage({ title, image, imageAlt, meal, hasImage, variant = "card", className = "" }: RecipeImageProps) {
+export function RecipeImage({ title, image, imageAlt, meal, hasImage, variant = "card", eager = false, className = "" }: RecipeImageProps) {
   if (!hasImage) {
     return (
       <div
@@ -45,7 +47,7 @@ export function RecipeImage({ title, image, imageAlt, meal, hasImage, variant = 
       alt={imageAlt}
       width={1200}
       height={900}
-      loading={variant === "hero" ? "eager" : "lazy"}
+      loading={variant === "hero" || eager ? "eager" : "lazy"}
       className={`object-cover ${className}`}
     />
   );

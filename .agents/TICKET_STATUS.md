@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-11-29, 8:22 PM CT (PP-265 one toast for receipt Confirm & Add All live at `4b85bf7` #202)
+Last updated: 2026-12-01, 8:22 PM CT (PP-266 Google favicon and search thumbnail opened)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -51,6 +51,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | PP-263 | Receipt loader dots must stay on the photo, not the page | P1 | can ship now | ✅ Live Nov 29, ~7:00 PM CT, build `22c9749`, [#200](https://github.com/thindery/pantry-pal/pull/200). Canvas clipped to the <img> object-contain content rect. Motion follow-up: PP-264. |
 | PP-264 | Restore static receipt-scan dots (no motion) | P1 | can ship now | ✅ Live Nov 29, ~8:00 PM CT, build `cbe86ee`, [#201](https://github.com/thindery/pantry-pal/pull/201). Restored PP-257 static dots on text/edges; canvas still clipped to the photo (PP-263). |
 | PP-265 | One toast for receipt Confirm & Add All | P1 | can ship now | ✅ Live Nov 29, 8:22 PM CT, build `4b85bf7`, [#202](https://github.com/thindery/pantry-pal/pull/202). One toast: `Added X and N more to inventory` (1 item: `Added X to inventory`). Manual adds still toast per item. |
+| PP-266 | Google mobile search: jar favicon (48/96/192) and a crawlable homepage image / static 1200px OG card | P1 | can ship now | 📋 Open. Follow-up to PP-104 and PP-254 (both already live). |
 
 ### P2
 
@@ -193,6 +194,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 | PP-263 | Receipt loader dots must stay on the photo, not the page | ✅ Live (build `22c9749`, [#200](https://github.com/thindery/pantry-pal/pull/200)) | User-reported |
 | PP-264 | Restore static receipt-scan dots (no motion) | ✅ Live (build `cbe86ee`, [#201](https://github.com/thindery/pantry-pal/pull/201)) | User-reported |
 | PP-265 | One toast for receipt Confirm & Add All | ✅ Live (build `4b85bf7`, [#202](https://github.com/thindery/pantry-pal/pull/202)) | User-reported |
+| PP-266 | Google mobile search favicon and image thumbnail | 📋 Open | User-reported (via Remy, Dec 1) |
 | PP-259 | Enrich receipt items via product lookup; CashSaver 10-digit UPC reconstruction | ✅ Live (build `46f5f6b`, [#192](https://github.com/thindery/pantry-pal/pull/192)) | User-reported |
 | PP-258 | Stronger receipt swarm/orbit animation, and Scan Receipt found no items on a CashSaver receipt | ✅ Live (build `10893bc`, [#190](https://github.com/thindery/pantry-pal/pull/190)) | User-reported |
 | PP-257 | Receipt Take Photo 413 on a full-res long receipt, plus Lens-style scanning animation | ✅ Live (build `64ee37d`, [#188](https://github.com/thindery/pantry-pal/pull/188)) | User-reported |

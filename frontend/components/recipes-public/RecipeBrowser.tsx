@@ -99,7 +99,7 @@ export function RecipeBrowser({ recipes }: { recipes: RecipeWithImage[] }) {
         <ul className="mt-4 grid grid-cols-1 gap-3 p-0 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {shown.map((recipe, index) => (
             <Fragment key={recipe.slug}>
-              <RecipeCard recipe={recipe} />
+              <RecipeCard recipe={recipe} eager={index < 4} />
               {index === 2 ? (
                 <li className="list-none sm:col-span-2 lg:col-span-1">
                   <RecipeSignupCta placement="index" />
