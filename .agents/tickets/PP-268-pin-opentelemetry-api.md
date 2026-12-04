@@ -1,7 +1,7 @@
 # PP-268: Pin opentelemetry-api (main CI + Deploy Pipeline red)
 
 Priority: P0
-Status: In progress
+Status: Done (Dec 4, live build 0ffa86b, PR #208; main CI run 47438669536 green; prod otel-api 1.45.3 before/after, backend healthy, no get_logger errors)
 
 ## Problem
 Main CI and Deploy Pipeline red since Dec 4, 2:46 PM CT (docs-only commits 1ecbe00, 618f951). Backend contract tests: 162 failures, `TypeError: get_logger() takes 1 positional argument`, from FastAPI's OpenTelemetry instrumentation.
