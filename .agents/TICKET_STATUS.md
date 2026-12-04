@@ -36,7 +36,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 
 | Ticket | Title | Priority | Ship mode | Status |
 |--------|-------|----------|-----------|--------|
-| PP-268 | Main CI + Deploy Pipeline red: opentelemetry-api 1.46.0 breaks FastAPI get_logger() (162 test failures) | P0 | pin opentelemetry-api==1.45.3 | 🔄 In progress Dec 4 |
+| PP-268 | Main CI + Deploy Pipeline red: opentelemetry-api 1.46.0 breaks FastAPI get_logger() (162 test failures) | P0 | pin opentelemetry-api==1.45.3 | ✅ Done Dec 4, live `0ffa86b`, [#208](https://github.com/thindery/pantry-pal/pull/208). Cause: opentelemetry-api 1.46.0 drift. |
 | PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | Dev Ops Cloudflare IP Allow rules (no path skips; Bot Fight Mode unchanged) | ✅ Done Dec 4, 2:56 PM CT, [docs #207](https://github.com/thindery/pantry-pal/pull/207). Cause: Nov 25 Managed Challenge on Mini ISP `147.153.242.213` plus Bot Fight Mode on OVH IPv6. Verify: 76/76 Mini+OVH requests had no `cf-mitigated` and no 403. |
 
 ### P1
