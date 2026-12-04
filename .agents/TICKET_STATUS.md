@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-12-01, 8:36 PM CT (PP-266 Google favicon and search thumbnail live at `9205227` #204)
+Last updated: 2026-12-04, 2:45 PM CT (PP-267 recheck: webhooks reach origin, but CF challenges are still intermittent)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -36,7 +36,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 
 | Ticket | Title | Priority | Ship mode | Status |
 |--------|-------|----------|-----------|--------|
-| PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | needs Tylor (Cloudflare dashboard: Bot Fight Mode / WAF rule) | ⛔ Blocked — needs Tylor. Filed Dec 4 |
+| PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | needs Tylor (Cloudflare dashboard: Bot Fight Mode / WAF rule) | ⛔ Blocked — rechecked 2:45 PM CT Dec 4. Webhooks reached origin; `/` and `/robots.txt` still sometimes 403 `cf-mitigated: challenge` |
 
 ### P1
 
