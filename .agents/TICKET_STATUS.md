@@ -1,6 +1,6 @@
 # Ticket Status — Pantry Hub
 
-Last updated: 2026-12-04, 2:45 PM CT (PP-267 recheck: webhooks reach origin, but CF challenges are still intermittent)
+Last updated: 2026-12-04, 2:56 PM CT (PP-267 done: CF IP Allow rules; independent Mini+OVH verify clean)
 
 **Product:** Pantry Hub (Peak Collective LLC dba Pantry Hub) — smart pantry inventory & ledger  
 **Domain:** **mypantryhub.com** (canonical: `www.mypantryhub.com`)  
@@ -15,12 +15,12 @@ Last updated: 2026-12-04, 2:45 PM CT (PP-267 recheck: webhooks reach origin, but
 
 | | Count |
 |--|-------|
-| Done | 143 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly; plus PP-260–PP-266) |
+| Done | 144 (previous 110 plus 29 shipped overnight 2026-11-25: PP-067, 072, 123–128, 135, 144–147, 149–151, 154, 155, 168–177; PP-148, 152, 153 partly; plus PP-260–PP-267) |
 | In progress | 1 (PP-252 directories) |
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
-| Open by priority | P0: 6 · P1: 11 · P2: 12 · P3: 2 (31 on the board below) |
+| Open by priority | P0: 5 · P1: 11 · P2: 12 · P3: 2 (30 on the board below) |
 | User action pending | Tylor: Bing Webmaster import (PP-119); add GA4 Viewer for the read-only SA (PP-121); create a Resend read key in the mypantryhub Resend account (PP-129); OK the low-stock email copy (PP-137); AdSense in-app ad unit (PP-140); recipes and photos (PP-139) |
 
 ---
@@ -36,7 +36,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 
 | Ticket | Title | Priority | Ship mode | Status |
 |--------|-------|----------|-----------|--------|
-| PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | needs Tylor (Cloudflare dashboard: Bot Fight Mode / WAF rule) | ⛔ Blocked — rechecked 2:45 PM CT Dec 4. Webhooks reached origin; `/` and `/robots.txt` still sometimes 403 `cf-mitigated: challenge` |
+| PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | Dev Ops Cloudflare IP Allow rules (no path skips; Bot Fight Mode unchanged) | ✅ Done Dec 4, 2:56 PM CT. Cause: Nov 25 Managed Challenge on Mini ISP `147.153.242.213` plus Bot Fight Mode on OVH IPv6. Verify: 76/76 Mini+OVH requests had no `cf-mitigated` and no 403. |
 
 ### P1
 
