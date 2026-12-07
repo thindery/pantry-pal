@@ -1,6 +1,6 @@
 # PP-269: Titles and meta for pages with impressions but 0 clicks (positions 5–20)
 
-**Status:** 📋 Open
+**Status:** ✅ Done Dec 7 2026, live build df75cf0 (commit df75cf0). Typecheck, lint, vitest 486/486, build, pre-commit pytest 739 passed, E2E smoke passed; live titles verified. Pricing body unchanged (title only; description already in range). GSC CTR recheck due ~Dec 21.
 **Priority:** P2
 **Phase:** SEO / CTR
 **Created:** 2026-12-07
