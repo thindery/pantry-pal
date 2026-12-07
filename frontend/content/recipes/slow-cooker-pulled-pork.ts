@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const slowCookerPulledPork: Recipe = {
   slug: "slow-cooker-pulled-pork",
   title: "Slow-Cooker Pulled Pork",
-  seoTitle: "Slow-Cooker Pulled Pork Ready in 4 Hours",
-  metaSummary: "Pulled pork in a slow cooker, 4 hours on high",
+  seoTitle: "Slow-Cooker Pulled Pork Recipe (4 Hours)",
+  metaSummary: "Slow-cooker pulled pork ready in 4 hours",
   intro:
     "This is slow-cooker pulled pork that takes about 4 hours on the high setting. A pork shoulder cooks with spices, onion, and a little broth until it shreds easily, then you toss it with barbecue sauce. Pile it on buns or serve it with cornbread.",
   meal: "dinner",

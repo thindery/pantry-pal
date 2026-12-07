@@ -10,9 +10,9 @@ import { createPageMetadata } from "@/lib/site-metadata";
 
 // PP-108: describes shipped behavior only (PP-076, PP-080, PP-081, PP-087, PP-088).
 export const metadata = createPageMetadata({
-  title: "How Barcode Scanning and Quick Scan Work",
+  title: "How to Scan Grocery Barcodes With a Phone",
   description:
-    "Scan grocery barcodes with your phone camera to add pantry items. How Quick Scan adds items without a tap, what happens with unknown barcodes, and where product names come from.",
+    "Scan grocery barcodes with your phone camera to track pantry inventory. Quick Scan adds items in your browser with no app to install.",
   path: "/guides/barcode-scanning/",
 });
 

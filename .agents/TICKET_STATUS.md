@@ -20,7 +20,7 @@ Last updated: 2026-12-04, 2:56 PM CT (PP-267 done: CF IP Allow rules; independen
 | Ready | 25 (PP-119 Bing and PP-121 API keys still open; PP-144–PP-146 design leftovers) |
 | Backlog | 12 (PP-114, PP-115, PP-129, plus PP-147–PP-155 e2e regression suite) |
 | Security open | 0 (PP-067, PP-072 and new PP-172 shipped overnight) |
-| Open by priority | P0: 5 · P1: 11 · P2: 12 · P3: 2 (30 on the board below) |
+| Open by priority | P0: 5 · P1: 11 · P2: 13 · P3: 2 (31 on the board below) |
 | User action pending | Tylor: Bing Webmaster import (PP-119); add GA4 Viewer for the read-only SA (PP-121); create a Resend read key in the mypantryhub Resend account (PP-129); OK the low-stock email copy (PP-137); AdSense in-app ad unit (PP-140); recipes and photos (PP-139) |
 
 ---
@@ -37,6 +37,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 | Ticket | Title | Priority | Ship mode | Status |
 |--------|-------|----------|-----------|--------|
 | PP-268 | Main CI + Deploy Pipeline red: opentelemetry-api 1.46.0 breaks FastAPI get_logger() (162 test failures) | P0 | pin opentelemetry-api==1.45.3 | ✅ Done Dec 4, live `0ffa86b`, [#208](https://github.com/thindery/pantry-pal/pull/208). Cause: opentelemetry-api 1.46.0 drift. |
+| PP-269 | Titles/meta for pages with impressions but 0 clicks (barcode guide, pricing, pulled pork) | P2 | can ship now | 📋 Open — GSC Nov 30–Dec 6 CTR fix |
 | PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | Dev Ops Cloudflare IP Allow rules (no path skips; Bot Fight Mode unchanged) | ✅ Done Dec 4, 2:56 PM CT, [docs #207](https://github.com/thindery/pantry-pal/pull/207). Cause: Nov 25 Managed Challenge on Mini ISP `147.153.242.213` plus Bot Fight Mode on OVH IPv6. Verify: 76/76 Mini+OVH requests had no `cf-mitigated` and no 403. |
 
 ### P1
@@ -226,10 +227,11 @@ Triage board for work that is not done. Area inventories later in this file stay
 | PP-189 | Robust recipe-to-pantry ingredient matching (butter / heavy cream false Missing badges) | ✅ Done (live 11:21 AM CT, `bd8cf4f`, [#131](https://github.com/thindery/pantry-pal/pull/131)) | User-reported |
 | PP-200 | Session-aware public recipe chrome: logged-in header, app nav, pantry match, save to My recipes | ✅ Live (c05f2c9, #146) | User-reported |
 
-### P2 — soon (13)
+### P2 — soon (14)
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
+| PP-269 | Titles/meta for pages with impressions but 0 clicks (positions 5–20) | 📋 Open | SEO / CTR |
 | PP-262 | Publish price-history privacy wording and add an optional account ZIP | ✅ Live (build `20611e1`, [#198](https://github.com/thindery/pantry-pal/pull/198); hydration fix in this PR) | User-requested |
 | PP-261 | Receipt price history by ZIP + nationwide average, good-price badge | ✅ Live (build `5b81060`, [#195](https://github.com/thindery/pantry-pal/pull/195)) | User-requested |
 | PP-193 | Capture-only public recipe newsletter signup (no emails sent) | ✅ Live behind flags (build `92a55d6`, #144) | Growth / recipes |

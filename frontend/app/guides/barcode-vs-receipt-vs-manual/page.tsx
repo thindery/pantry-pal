@@ -10,9 +10,9 @@ import { createPageMetadata } from "@/lib/site-metadata";
 
 // PP-110: answer-style guide; shipped behavior only.
 export const metadata = createPageMetadata({
-  title: "Barcode, Receipt, or Manual Entry: Best Way to Add Pantry Items",
+  title: "Ways to Add Pantry Items: Barcode vs Receipt",
   description:
-    "Three ways to get groceries into a pantry inventory app. When barcode scanning, a receipt photo, or typing an item is fastest, and what each one needs.",
+    "Compare three ways to add pantry items: barcode scanning for packaged goods, receipt photos for full trips, and manual entry for produce.",
   path: "/guides/barcode-vs-receipt-vs-manual/",
 });
 
