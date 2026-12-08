@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const chickenPotPie: Recipe = {
   slug: "chicken-pot-pie",
   title: "Chicken Pot Pie",
-  seoTitle: "Easy Chicken Pot Pie with a Flaky Crust",
-  metaSummary: "Homemade chicken pot pie, about 75 minutes",
+  seoTitle: "Easy Chicken Pot Pie with Pie Crust (425°F)",
+  metaSummary: "Chicken pot pie with pie crust, 425°F oven",
   intro:
     "This is a homemade chicken pot pie that takes about 75 minutes, most of it in the oven. Cooked chicken, mixed vegetables, and a simple gravy bake under a flaky crust until the filling bubbles. It is a classic dinner you can make with leftover chicken or a rotisserie bird.",
   meal: "dinner",

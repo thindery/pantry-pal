@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const easyLasagna: Recipe = {
   slug: "easy-lasagna",
   title: "Easy Lasagna",
-  seoTitle: "Easy Lasagna (Make-Ahead Pantry Dinner)",
-  metaSummary: "Easy meat and cheese lasagna, 75 minutes",
+  seoTitle: "Quick Lasagna Dinner, Easy and Make-Ahead",
+  metaSummary: "Quick meat and cheese lasagna, 75 minutes",
   intro:
     "This is a straightforward meat and cheese lasagna that takes about 75 minutes, most of it in the oven. It uses dried lasagna noodles, a jar of marinara or canned tomato sauce, and ricotta and mozzarella. You do not need a béchamel; the cheese layers keep it simple.",
   meal: "dinner",

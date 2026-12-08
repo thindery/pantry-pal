@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const chickenNoodleSoup: Recipe = {
   slug: "chicken-noodle-soup",
   title: "Chicken Noodle Soup",
-  seoTitle: "Easy Homemade Chicken Noodle Soup from Scratch",
-  metaSummary: "Homemade chicken noodle soup, about 45 minutes",
+  seoTitle: "Homemade Chicken Noodle Soup (45 Minutes)",
+  metaSummary: "Homemade chicken noodle soup in 45 minutes",
   intro:
     "This is homemade chicken noodle soup that takes about 45 minutes. Chicken, carrots, celery, and egg noodles simmer in broth until the vegetables are tender and the noodles are cooked. It is a straightforward lunch or light dinner from pantry broth and a few fresh vegetables.",
   meal: "lunch",
