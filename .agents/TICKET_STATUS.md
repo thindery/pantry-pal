@@ -38,6 +38,7 @@ Legend: P0 broken/blocking revenue now · P1 next up · P2 soon · P3 someday. S
 |--------|-------|----------|-----------|--------|
 | PP-268 | Main CI + Deploy Pipeline red: opentelemetry-api 1.46.0 breaks FastAPI get_logger() (162 test failures) | P0 | pin opentelemetry-api==1.45.3 | ✅ Done Dec 4, live `0ffa86b`, [#208](https://github.com/thindery/pantry-pal/pull/208). Cause: opentelemetry-api 1.46.0 drift. |
 | PP-269 | Titles/meta for pages with impressions but 0 clicks (barcode guide, pricing, pulled pork) | P2 | shipped | ✅ Done Dec 7, live `df75cf0`. GSC CTR recheck ~Dec 21 |
+| PP-270 | Recipe titles/meta for page-1 recipes with 0 clicks (pot pie, noodle soup, lasagna) | P2 | shipped | ✅ Done Dec 8, live 72e4f14. GSC CTR recheck ~Dec 22 |
 | PP-267 | Cloudflare challenge (403 `cf-mitigated`) blocks Stripe/Resend webhooks, robots.txt, sitemap and link previews | P0 | Dev Ops Cloudflare IP Allow rules (no path skips; Bot Fight Mode unchanged) | ✅ Done Dec 4, 2:56 PM CT, [docs #207](https://github.com/thindery/pantry-pal/pull/207). Cause: Nov 25 Managed Challenge on Mini ISP `147.153.242.213` plus Bot Fight Mode on OVH IPv6. Verify: 76/76 Mini+OVH requests had no `cf-mitigated` and no 403. |
 
 ### P1
@@ -232,6 +233,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
 | PP-269 | Titles/meta for pages with impressions but 0 clicks (positions 5–20) | ✅ Live (`df75cf0`) | SEO / CTR |
+| PP-270 | Recipe titles/meta for page-1 recipes with 0 clicks | ✅ Live (72e4f14) | SEO / CTR |
 | PP-262 | Publish price-history privacy wording and add an optional account ZIP | ✅ Live (build `20611e1`, [#198](https://github.com/thindery/pantry-pal/pull/198); hydration fix in this PR) | User-requested |
 | PP-261 | Receipt price history by ZIP + nationwide average, good-price badge | ✅ Live (build `5b81060`, [#195](https://github.com/thindery/pantry-pal/pull/195)) | User-requested |
 | PP-193 | Capture-only public recipe newsletter signup (no emails sent) | ✅ Live behind flags (build `92a55d6`, #144) | Growth / recipes |
