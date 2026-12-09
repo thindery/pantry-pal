@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const shakshuka: Recipe = {
   slug: "shakshuka",
   title: "Shakshuka",
-  seoTitle: "Skillet Shakshuka with Eggs and Tomatoes",
-  metaSummary: "Shakshuka with eggs in tomato sauce, about 30 minutes",
+  seoTitle: "Easy Shakshuka Recipe with Eggs (30 Minutes)",
+  metaSummary: "Easy shakshuka recipe: eggs in tomato sauce, 30 min",
   intro:
     "This is skillet shakshuka that takes about 30 minutes. Eggs poach in a spiced tomato and pepper sauce until the whites are set and the yolks are still a little soft. It is a breakfast or brunch you can also eat for dinner, with bread for scooping.",
   meal: "breakfast",

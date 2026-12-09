@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const riceAndBeansWithCannedBeans: Recipe = {
   slug: "rice-and-beans-with-canned-beans",
   title: "Rice and Beans with Canned Beans",
-  seoTitle: "Rice and Beans with Canned Beans (40 Minutes)",
-  metaSummary: "One-pot rice and beans with canned beans, 40 minutes",
+  seoTitle: "Easy One-Pot Rice and Beans with Canned Beans",
+  metaSummary: "Easy one-pot rice and beans with canned beans, 40 minutes",
   intro:
     "This is an easy one-pot rice and beans that takes about 40 minutes. It uses long-grain rice, two cans of beans, tomato paste, and a few spices. The rice cooks in seasoned broth and the beans warm through on top.",
   meal: "dinner",

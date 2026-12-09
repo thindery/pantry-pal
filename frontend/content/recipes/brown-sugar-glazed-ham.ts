@@ -3,8 +3,8 @@ import type { Recipe } from "./types";
 export const brownSugarGlazedHam: Recipe = {
   slug: "brown-sugar-glazed-ham",
   title: "Brown Sugar Glazed Ham",
-  seoTitle: "Brown Sugar Glazed Ham for Christmas Dinner",
-  metaSummary: "Brown sugar glazed ham, about 2 hours",
+  seoTitle: "Brown Sugar Ham Recipe for Christmas Dinner",
+  metaSummary: "Brown sugar ham recipe, about 2 hours",
   intro:
     "This is a brown sugar glazed ham that takes about 2 hours, most of it in the oven. A fully cooked ham is warmed through, then brushed with a pantry glaze of brown sugar, Dijon mustard, and apple cider vinegar. Slice it at the table for Christmas dinner, and use the leftovers in sandwiches or soup.",
   meal: "dinner",
