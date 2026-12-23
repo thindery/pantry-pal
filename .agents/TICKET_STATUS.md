@@ -252,7 +252,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 | PP-139 | Public first-party recipes and affiliate links | 📋 Open | Revenue options |
 | PP-140 | Free-tier and public-recipe ads (Bragle rules) | 📋 Open | Revenue options |
 | PP-191 | "I used this" / "I cooked this" pantry consumption flow (MVP built) | ✅ Live (eeb003f, #148) | Recipes / pantry UX |
-| PP-272 | Evaluate DeepSeek V4.1 Flash for the Ollama Cloud AI provider (optional; runtime uses gemma4:cloud / Gemini, no Kimi pin) | ⬜ Open | AI provider / cost |
+| PP-272 | Evaluate DeepSeek V4.1 Flash for the Ollama Cloud AI provider (optional; runtime uses gemma4:cloud / Gemini, no Kimi pin) | ✅ Done Dec 23 — Closed — keep gemma4:cloud (no prod change) | AI provider / cost |
 
 ### P3 — someday (2)
 
