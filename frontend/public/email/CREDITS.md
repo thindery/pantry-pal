@@ -10,9 +10,13 @@ Resized JPG copies of the AI-generated recipe illustrations in `frontend/public/
 
 | File | Source |
 |------|--------|
+| broccoli-cheddar-soup.jpg | recipes/broccoli-cheddar-soup.webp |
 | canned-tuna-pasta.jpg | recipes/canned-tuna-pasta.webp |
 | black-bean-tacos.jpg | recipes/black-bean-tacos.webp |
+| cheesy-cajun-chicken-po-boy.jpg | recipes/cheesy-cajun-chicken-po-boy.webp |
 | easy-red-lentil-soup.jpg | recipes/easy-red-lentil-soup.webp |
+| french-onion-soup.jpg | recipes/french-onion-soup.webp |
+| louisiana-cajun-cream-gravy.jpg | recipes/louisiana-cajun-cream-gravy.webp |
 | rice-and-beans-with-canned-beans.jpg | recipes/rice-and-beans-with-canned-beans.webp |
 | leftover-rice-fried-rice.jpg | recipes/leftover-rice-fried-rice.webp |
 | pasta-e-fagioli.jpg | recipes/pasta-e-fagioli.webp |
@@ -32,6 +36,7 @@ Resized JPG copies of the AI-generated recipe illustrations in `frontend/public/
 | leftover-vegetable-frittata.jpg | recipes/leftover-vegetable-frittata.webp |
 | peanut-butter-noodles.jpg | recipes/peanut-butter-noodles.webp |
 | sunday-chicken-and-rice.jpg | recipes/sunday-chicken-and-rice.webp |
+| taco-soup.jpg | recipes/taco-soup.webp |
 | weeknight-chili.jpg | recipes/weeknight-chili.webp |
 | white-chicken-chili.jpg | recipes/white-chicken-chili.webp |
 

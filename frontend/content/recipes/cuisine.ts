@@ -28,6 +28,9 @@ const CUISINES: Record<string, string> = {
   "beef-and-broccoli": "Chinese-American",
   "beef-stroganoff": "Russian",
   "shepherds-pie": "British",
+  "louisiana-cajun-cream-gravy": "Cajun",
+  "cheesy-cajun-chicken-po-boy": "Cajun",
+  "french-onion-soup": "French",
 };
 
 const NO_CUISINE = new Set(["easy-red-lentil-soup", "rice-and-beans-with-canned-beans", "honey-garlic-shrimp"]);

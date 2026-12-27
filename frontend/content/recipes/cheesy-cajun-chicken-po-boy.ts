@@ -1,0 +1,63 @@
+import type { Recipe } from "./types";
+
+export const cheesyCajunChickenPoBoy: Recipe = {
+  slug: "cheesy-cajun-chicken-po-boy",
+  title: "Cheesy Cajun Chicken Po' Boy",
+  seoTitle: "Cheesy Cajun Chicken Po' Boy (30 Minutes)",
+  metaSummary: "Cheesy Cajun chicken po' boy, ready in 30 minutes",
+  intro:
+    "This is a cheesy Cajun chicken po' boy with a creamy cheese sauce, ready in about 30 minutes. Seasoned diced chicken is seared, folded into a Monterey Jack sauce, then piled onto garlic-buttered French rolls and broiled until bubbly and golden. It makes 2 loaded sandwiches and no vegetables at all.",
+  meal: "lunch",
+  tags: ["one-pot"],
+  servings: 2,
+  prepMin: 15,
+  cookMin: 15,
+  datePublished: "2026-12-27",
+  updated: "2026-12-27",
+  image: "/recipes/cheesy-cajun-chicken-po-boy.webp",
+  imageAlt:
+    "AI-generated illustration of a cheesy Cajun chicken po' boy on a French roll with melted Monterey Jack, not a photo of this dish",
+  ingredients: [
+    { qty: 1, unit: "lb", item: "boneless skinless chicken breasts or thighs", note: "diced or sliced thin" },
+    { qty: 1.5, unit: "tbsp", item: "Cajun or Creole seasoning" },
+    { qty: 0.5, unit: "tsp", item: "garlic powder" },
+    { qty: 0.5, unit: "tsp", item: "smoked paprika" },
+    { qty: 0.25, unit: "tsp", item: "black pepper" },
+    { qty: 1, unit: "tbsp", item: "butter", note: "for searing" },
+    { qty: 1, unit: "tbsp", item: "vegetable oil" },
+    { qty: 1, unit: "tbsp", item: "butter", note: "for the cheese sauce" },
+    { qty: 2, unit: "oz", item: "cream cheese", note: "softened" },
+    { qty: 0.5, unit: "cup", item: "heavy cream", note: "or 2 to 3 tbsp Louisiana Cajun Cream Gravy" },
+    {
+      qty: 1.5,
+      unit: "cup",
+      item: "shredded Monterey Jack",
+      note: "or half Monterey Jack, half cheddar or pepper jack",
+    },
+    { qty: 0.5, unit: "tsp", item: "Cajun or Creole seasoning", note: "for the sauce" },
+    { qty: 0.25, unit: "tsp", item: "garlic powder", note: "for the sauce" },
+    { qty: 2, item: "soft-crusted French po' boy roll", plural: "soft-crusted French po' boy rolls", note: "8 to 9 inches, split" },
+    { qty: 2, unit: "tbsp", item: "butter", note: "melted, for the rolls" },
+    { qty: 1, unit: "pinch", item: "garlic powder", note: "for the garlic butter" },
+    { qty: 4, unit: "slice", item: "Monterey Jack or provolone", note: "for broiling" },
+  ],
+  steps: [
+    "Toss the chicken with the Cajun seasoning, ½ tsp garlic powder, smoked paprika, and black pepper.",
+    "Heat the 1 tbsp butter and the oil in a large skillet over medium-high heat. Sear the chicken for 5 to 6 minutes, turning once, until browned and cooked through.",
+    "Lower the heat. Melt the 1 tbsp butter in the same skillet, then stir in the cream cheese and heavy cream, scraping up the browned bits.",
+    "Stir in the shredded Monterey Jack, ½ tsp Cajun seasoning, and ¼ tsp garlic powder until the sauce is thick and glossy. Turn the chicken in the sauce until it is coated.",
+    "Heat the broiler with a rack a few inches below it. Brush the split French rolls with the melted butter and pinch of garlic powder, and broil for 1 to 2 minutes, until toasted.",
+    "Pile the cheesy chicken high on the rolls, top with the Monterey Jack slices, and broil for 1 to 2 minutes more, until bubbly and golden.",
+  ],
+  substitutions: [
+    "Heavy cream: 2 to 3 tbsp of Louisiana Cajun Cream Gravy, warmed, can stand in for the cream in the cheese sauce.",
+    "Monterey Jack: use half Monterey Jack and half cheddar or pepper jack.",
+    "Chicken: boneless skinless breasts or thighs both work, diced or sliced thin.",
+  ],
+  tips: [
+    "A skillet that can go under the broiler saves a pan; otherwise pile the rolls onto a sheet pan for the broiler steps.",
+    "Keep an eye on the rolls under the broiler. They toast in about a minute and can scorch quickly.",
+  ],
+  pantryStaples: ["chicken", "Cajun seasoning", "Monterey Jack cheese", "French rolls"],
+  related: ["louisiana-cajun-cream-gravy", "tuna-melts", "sheet-pan-chicken-and-vegetables"],
+};

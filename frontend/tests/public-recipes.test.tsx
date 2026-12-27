@@ -67,9 +67,9 @@ const EXPECTED_SLUGS = [
 ];
 
 describe("recipe content (PP-184)", () => {
-  it("ships 96 recipes with unique slugs and realistic times", () => {
-    expect(RECIPES).toHaveLength(96);
-    expect(new Set(RECIPES.map((r) => r.slug)).size).toBe(96);
+  it("ships 101 recipes with unique slugs and realistic times", () => {
+    expect(RECIPES).toHaveLength(101);
+    expect(new Set(RECIPES.map((r) => r.slug)).size).toBe(101);
     for (const r of RECIPES) {
       expect(r.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       expect(r.servings).toBeGreaterThanOrEqual(2);
@@ -160,6 +160,11 @@ describe("recipe content (PP-184)", () => {
       "roasted-broccoli",
       "beef-and-broccoli",
       "tuna-melts",
+      "louisiana-cajun-cream-gravy",
+      "cheesy-cajun-chicken-po-boy",
+      "taco-soup",
+      "broccoli-cheddar-soup",
+      "french-onion-soup",
     ]);
   });
 
@@ -238,7 +243,7 @@ describe("recipe content (PP-184)", () => {
 
 describe("filters (PP-184)", () => {
   it("filters by meal, diet, time, and text", () => {
-    expect(filterRecipes(RECIPES, DEFAULT_FILTERS)).toHaveLength(96);
+    expect(filterRecipes(RECIPES, DEFAULT_FILTERS)).toHaveLength(101);
     expect(filterRecipes(RECIPES, { ...DEFAULT_FILTERS, meal: "lunch" }).map((r) => r.slug)).toEqual([
       "easy-red-lentil-soup",
       "easy-vegetable-soup",
@@ -247,6 +252,7 @@ describe("filters (PP-184)", () => {
       "chicken-noodle-soup",
       "sloppy-joes",
       "tuna-melts",
+      "cheesy-cajun-chicken-po-boy",
     ]);
     const vegan = filterRecipes(RECIPES, { ...DEFAULT_FILTERS, diet: "vegan" });
     expect(vegan.length).toBeGreaterThan(0);
@@ -279,7 +285,8 @@ describe("browse page (PP-184)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show more recipes" }));
     fireEvent.click(screen.getByRole("button", { name: "Show more recipes" }));
     fireEvent.click(screen.getByRole("button", { name: "Show more recipes" }));
-    // One DOM query instead of 96 getByRole calls: the per-recipe role lookup took
+    fireEvent.click(screen.getByRole("button", { name: "Show more recipes" }));
+    // One DOM query instead of 101 getByRole calls: the per-recipe role lookup took
     // ~6s locally and timed out at 30s on CI once the library reached 96 recipes.
     const hrefs = new Set(
       Array.from(document.querySelectorAll("a[href]")).map((a) =>
@@ -291,16 +298,16 @@ describe("browse page (PP-184)", () => {
       expect(hrefs.has(`/recipes/${r.slug}`), r.slug).toBe(true);
       expect(screen.getAllByText(r.title).length).toBeGreaterThan(0);
     }
-    expect(screen.getByText("96 recipes")).toBeTruthy();
+    expect(screen.getByText("101 recipes")).toBeTruthy();
   }, 30_000);
 
   it("filter buttons and search narrow the grid", () => {
     render(<RecipeBrowser recipes={allRecipesWithImageState()} />);
     fireEvent.click(screen.getByRole("button", { name: "Lunch" }));
     expect(screen.getByRole("button", { name: "Snack" })).toBeTruthy();
-    expect(screen.getByText("7 recipes")).toBeTruthy();
+    expect(screen.getByText("8 recipes")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(screen.getByText("96 recipes")).toBeTruthy();
+    expect(screen.getByText("101 recipes")).toBeTruthy();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "stroganoff" } });
     expect(screen.getByText("1 recipe")).toBeTruthy();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "nothingmatches" } });
@@ -310,7 +317,7 @@ describe("browse page (PP-184)", () => {
   it("renders committed WebP illustrations for every recipe, with no placeholders", () => {
     const recipes = allRecipesWithImageState();
     expect(recipes.every((r) => r.hasImage)).toBe(true);
-    expect(recipes).toHaveLength(96);
+    expect(recipes).toHaveLength(101);
     render(RecipesPage());
     expect((screen.getByRole("link", { name: /Holiday recipes/ }).getAttribute("href") ?? "").replace(/\/$/, "")).toBe("/recipes/holiday");
     expect(screen.queryAllByTestId("recipe-image-placeholder")).toHaveLength(0);
@@ -568,7 +575,7 @@ describe("rich results (PP-254)", () => {
   };
 
   it("hub title and H1 are number-led from the real recipe count; description fits", () => {
-    expect(hubTitle(96)).toBe("96+ Easy Pantry Recipes From What You Have | Pantry Hub");
+    expect(hubTitle(101)).toBe("101+ Easy Pantry Recipes From What You Have | Pantry Hub");
     expect(browseMetadata.title).toEqual({ absolute: `${RECIPES.length}+ Easy Pantry Recipes From What You Have | Pantry Hub` });
     expect(recipeHubDescription().length).toBeLessThanOrEqual(160);
     expect(browseMetadata.description).toBe(recipeHubDescription());
@@ -591,7 +598,7 @@ describe("rich results (PP-254)", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`${RECIPES.length}+ easy pantry recipes from what you have`);
     const dates = screen.getByTestId("recipe-dates");
     expect(dates.textContent).toContain("Published Nov 26, 2026");
-    expect(dates.textContent).toContain("Updated Nov 26, 2026");
+    expect(dates.textContent).toContain("Updated Dec 27, 2026");
   });
 
   it("every recipe has 1200px+ 16:9, 4:3 and 1:1 derivatives, an article OG image, and complete Recipe JSON-LD", async () => {
@@ -666,7 +673,7 @@ describe("launch gate (PP-184)", () => {
   it("sitemap lists /recipes/ and each recipe with real dates, and leaves tags out", () => {
     expect(RECIPES.length).toBeGreaterThanOrEqual(MIN_RECIPES_FOR_SITEMAP);
     const recipeEntries = recipeSitemapPages();
-    expect(recipeEntries).toHaveLength(98);
+    expect(recipeEntries).toHaveLength(103);
     expect(recipeEntries[0]).toMatchObject({ path: "/recipes/", priority: 0.8, changeFrequency: "weekly" });
     expect(recipeEntries[1]).toMatchObject({ path: "/recipes/holiday/", priority: 0.75, changeFrequency: "weekly" });
     expect(recipeEntries.some((e) => e.path.includes("/tag/"))).toBe(false);

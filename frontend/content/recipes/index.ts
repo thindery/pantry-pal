@@ -102,6 +102,12 @@ import { slowCookerChickenTacos } from "./slow-cooker-chicken-tacos";
 import { stuffedBellPeppers } from "./stuffed-bell-peppers";
 import { tunaMelts } from "./tuna-melts";
 
+import { louisianaCajunCreamGravy } from "./louisiana-cajun-cream-gravy";
+import { cheesyCajunChickenPoBoy } from "./cheesy-cajun-chicken-po-boy";
+import { tacoSoup } from "./taco-soup";
+import { broccoliCheddarSoup } from "./broccoli-cheddar-soup";
+import { frenchOnionSoup } from "./french-onion-soup";
+
 
 
 
@@ -206,6 +212,11 @@ export const RECIPES: readonly Recipe[] = [
   roastedBroccoli,
   beefAndBroccoli,
   tunaMelts,
+  louisianaCajunCreamGravy,
+  cheesyCajunChickenPoBoy,
+  tacoSoup,
+  broccoliCheddarSoup,
+  frenchOnionSoup,
 ];
 
 export const MEAL_LABELS: Record<MealType, string> = {
