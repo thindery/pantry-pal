@@ -1,6 +1,6 @@
 # PP-273: Publish Louisiana Cajun Cream Gravy, Cheesy Cajun Chicken Po' Boy, and 3 new pantry recipes
 
-**Status:** ✅ Done Dec 27 2026, ready to deploy. Typecheck, lint (0 errors), vitest 486/486, build, weekly recipe pytest 123 passed. Images: AI illustrations committed as WebP plus social variants and email JPGs.
+**Status:** ✅ Done Dec 27 2026, live build df1a873. Typecheck, lint (0 errors), vitest 486/486, build, weekly recipe pytest 123 passed. Images: AI illustrations committed as WebP plus social variants and email JPGs.
 **Priority:** P2
 **Phase:** Recipes / content
 **Created:** 2026-12-27
