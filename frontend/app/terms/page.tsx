@@ -60,7 +60,7 @@ export default function TermsPage() {
         </p>
         <p>
           By visiting{" "}
-          <a href={SITE_URL} className="text-emerald-700 hover:underline">
+          <a href={SITE_URL} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {SITE_URL}
           </a>
           , creating an account, or subscribing to a paid plan, you agree to these Terms.
@@ -137,7 +137,7 @@ export default function TermsPage() {
         </ul>
         <p>
           We may suspend or terminate accounts that violate these rules. Contact{" "}
-          <a href={CONTACT_MAILTO} className="text-emerald-700 hover:underline">
+          <a href={CONTACT_MAILTO} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {CONTACT_EMAIL}
           </a>{" "}
           with concerns about account enforcement.
@@ -187,7 +187,7 @@ export default function TermsPage() {
       <LegalSection id="contact" number="10" title="Contact Us">
         <p>Questions about these Terms?</p>
         <div className="p-4 rounded-xl border border-slate-200 bg-white w-fit">
-          <span className="block text-xs text-slate-400 font-medium uppercase mb-1">Legal contact</span>
+          <span className="block text-xs text-slate-600 font-medium uppercase mb-1">Legal contact</span>
           <a
             href={CONTACT_MAILTO}
             className="text-slate-900 font-semibold hover:text-emerald-700 transition-colors"

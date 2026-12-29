@@ -129,7 +129,7 @@ export function RecipeDetail({ recipe, related }: { recipe: RecipeWithImage; rel
                       type="button"
                       aria-pressed={servings === target}
                       onClick={() => changeServings(target)}
-                      className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
+                      className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-sm font-medium ${
                         servings === target
                           ? "border-[var(--primary)] bg-[var(--primary)] text-white"
                           : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -147,7 +147,7 @@ export function RecipeDetail({ recipe, related }: { recipe: RecipeWithImage; rel
                     aria-label="Fewer servings"
                     disabled={servings <= MIN_SERVINGS}
                     onClick={() => changeServings(servings - 1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                    className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
                   >
                     <Minus className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -159,7 +159,7 @@ export function RecipeDetail({ recipe, related }: { recipe: RecipeWithImage; rel
                     aria-label="More servings"
                     disabled={servings >= MAX_SERVINGS}
                     onClick={() => changeServings(servings + 1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                    className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -167,7 +167,7 @@ export function RecipeDetail({ recipe, related }: { recipe: RecipeWithImage; rel
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 >
                   <Printer className="h-4 w-4" aria-hidden="true" />
                   Print

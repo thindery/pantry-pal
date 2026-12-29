@@ -223,7 +223,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <BrandMark />
           <button
             onClick={() => setShowFullPricing(false)}
-            className="p-2 hover:bg-slate-100 rounded-full transition-colors"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 hover:bg-slate-100 rounded-full transition-colors"
             aria-label="Close pricing"
           >
             <X className="w-6 h-6 text-slate-500" aria-hidden="true" />
@@ -249,17 +249,17 @@ const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex justify-between items-center h-16" aria-label="Main navigation">
             <BrandMark />
-            <div className="hidden md:flex items-center gap-8">
-              <button onClick={() => scrollToSection('features')} className="text-slate-600 hover:text-slate-800 transition-colors">Features</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-slate-600 hover:text-slate-800 transition-colors">How It Works</button>
-              <button onClick={() => scrollToSection('pricing')} className="text-slate-600 hover:text-slate-800 transition-colors">Pricing</button>
-              <button onClick={() => scrollToSection('faq')} className="text-slate-600 hover:text-slate-800 transition-colors">FAQ</button>
+            <div className="hidden md:flex items-center gap-4">
+              <button onClick={() => scrollToSection('features')} className="min-h-[44px] inline-flex items-center px-2 text-slate-600 hover:text-slate-800 transition-colors">Features</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="min-h-[44px] inline-flex items-center px-2 text-slate-600 hover:text-slate-800 transition-colors">How It Works</button>
+              <button onClick={() => scrollToSection('pricing')} className="min-h-[44px] inline-flex items-center px-2 text-slate-600 hover:text-slate-800 transition-colors">Pricing</button>
+              <button onClick={() => scrollToSection('faq')} className="min-h-[44px] inline-flex items-center px-2 text-slate-600 hover:text-slate-800 transition-colors">FAQ</button>
             </div>
             <div className="flex items-center gap-4">
               {isLoggedIn ? (
                 <button
                   onClick={onGoToDashboard}
-                  className="bg-[var(--primary)] text-white px-4 py-2 rounded-lg font-medium hover:bg-[var(--primary-hover)] transition-colors"
+                  className="min-h-[44px] inline-flex items-center bg-[var(--primary)] text-white px-4 py-2 rounded-lg font-medium hover:bg-[var(--primary-hover)] transition-colors"
                 >
                   Dashboard
                 </button>
@@ -267,13 +267,13 @@ const LandingPage: React.FC<LandingPageProps> = ({
                 <>
                   <button
                     onClick={onLogin}
-                    className="text-slate-600 hover:text-slate-800 font-medium transition-colors"
+                    className="min-h-[44px] inline-flex items-center px-2 text-slate-600 hover:text-slate-800 font-medium transition-colors"
                   >
                     Log In
                   </button>
                   <button
                     onClick={onGetStarted}
-                    className="bg-[var(--primary)] text-white px-4 py-2 rounded-lg font-medium hover:bg-[var(--primary-hover)] transition-colors"
+                    className="min-h-[44px] inline-flex items-center bg-[var(--primary)] text-white px-4 py-2 rounded-lg font-medium hover:bg-[var(--primary-hover)] transition-colors"
                   >
                     Get Started
                   </button>
@@ -384,7 +384,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
             {STEPS.map((step, index) => (
               <RevealOnScroll key={index} variant="fade-up" delay={index * 120}>
                 <div className="text-center">
-                  <div className="text-6xl font-serif-heading font-bold text-[var(--primary)]/35 mb-4" aria-hidden="true">{step.number}</div>
+                  <div className="text-6xl font-serif-heading font-bold text-[var(--primary)] mb-4" aria-hidden="true">{step.number}</div>
                   <h3 className="text-xl font-serif-heading font-bold text-slate-800 mb-2">{step.title}</h3>
                   <p className="text-slate-600">{step.description}</p>
                 </div>
@@ -414,7 +414,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <RevealOnScroll className="text-center mt-8" delay={200}>
             <button 
               onClick={() => setShowFullPricing(true)}
-              className="text-[var(--primary)] font-medium hover:underline inline-flex items-center gap-2"
+              className="min-h-[44px] text-[var(--primary)] font-medium hover:underline inline-flex items-center gap-2"
             >
               View full pricing details <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -513,7 +513,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <h2 id="cta-heading" className="text-3xl md:text-4xl font-serif-heading font-bold text-white mb-4">
             Ready to get your pantry in order?
           </h2>
-          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-white mb-8 max-w-2xl mx-auto">
             Start free today — no credit card required.
           </p>
           <button

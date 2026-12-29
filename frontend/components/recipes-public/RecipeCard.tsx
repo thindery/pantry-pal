@@ -37,7 +37,7 @@ export function RecipeCard({ recipe, eager = false }: { recipe: RecipeWithImage;
             </span>
           </p>
           <p className="mt-2 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800">{MEAL_LABELS[recipe.meal]}</span>
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-900">{MEAL_LABELS[recipe.meal]}</span>
             {recipe.tags.slice(0, 2).map((tag) => (
               <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
                 {tag}

@@ -2,7 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 import { e2eAuthSecret } from "./e2e/support/auth";
 
 const rawBaseUrl = process.env.E2E_BASE_URL;
-const baseURL = rawBaseUrl || "http://127.0.0.1:3100";
+const e2ePort = process.env.E2E_PORT || "3109";
+const baseURL = rawBaseUrl || `http://127.0.0.1:${e2ePort}`;
 
 // Guard: refuse to run if E2E_BASE_URL points at mypantryhub.com unless E2E_ALLOW_PROD_READONLY=1
 if (rawBaseUrl) {
@@ -27,14 +28,28 @@ if (rawBaseUrl) {
   }
 }
 
+const { defaultBrowserType: _ipadBrowser, ...ipadGen7 } =
+  devices["iPad (gen 7)"];
+const { defaultBrowserType: _iphoneBrowser, ...iphone14 } =
+  devices["iPhone 14"];
+
 export default defineConfig({
   // PP-253: all specs must import test from e2e/support/fixtures.ts
   // so googletagmanager.com / google-analytics.com are aborted.
   testDir: "e2e",
+  testIgnore: process.env.E2E_GATE === "1" ? ["**/analytics-consent.spec.ts"] : [],
+  snapshotPathTemplate:
+    "{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}-{projectName}{ext}",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 1 : undefined,
+  expect: {
+    toHaveScreenshot: {
+      maxDiffPixelRatio: 0.02,
+      animations: "disabled",
+    },
+  },
   reporter: [
     ["list"],
     ["html", { outputFolder: "playwright-report", open: "never" }],
@@ -45,15 +60,41 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "desktop",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: "tablet",
+      testMatch: /public-pages\.spec\.ts/,
+      use: {
+        ...ipadGen7,
+        browserName: "chromium",
+      },
+    },
+    {
+      name: "iphone-14",
+      testMatch: /(public-pages|all-recipes|prod-smoke)\.spec\.ts/,
+      use: {
+        ...iphone14,
+        browserName: "chromium",
+      },
+    },
+    {
+      name: "pixel-7",
+      testMatch: /public-pages\.spec\.ts/,
+      use: {
+        ...devices["Pixel 7"],
+      },
     },
   ],
   ...(!rawBaseUrl && {
     webServer: {
       command:
-        "npm run build:frontend && npm run start -w @pantry-pal/frontend -- -p 3100",
-      url: "http://127.0.0.1:3100",
+        `npm run build:frontend && npm run start -w @pantry-pal/frontend -- -p ${e2ePort}`,
+      url: `http://127.0.0.1:${e2ePort}`,
       timeout: 240000,
       // PP-150: throwaway Auth.js secret for minted test sessions (local only).
       env: {

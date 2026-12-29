@@ -105,5 +105,15 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run E2E smoke tests
-        run: npm run test:e2e:smoke
+      - name: Run E2E gate across all viewports
+        run: npm run test:e2e:gate
+
+      - name: Upload Playwright report and results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

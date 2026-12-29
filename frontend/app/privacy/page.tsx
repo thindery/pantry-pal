@@ -67,7 +67,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           This Privacy Policy describes information we collect when you visit{" "}
-          <a href={SITE_URL} className="text-emerald-700 hover:underline">
+          <a href={SITE_URL} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {SITE_URL}
           </a>
           , create an account, use the dashboard, or contact support.
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
         <p>
           <strong className="text-slate-900">Grocery price history.</strong>{" "}
           {GROCERY_PRICE_HISTORY_BODY}
-          <a href={PRIVACY_MAILTO} className="text-emerald-700 hover:underline">
+          <a href={PRIVACY_MAILTO} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {PRIVACY_EMAIL}
           </a>
           .
@@ -164,11 +164,11 @@ export default function PrivacyPage() {
         </ul>
         <p>
           To request account deletion, email{" "}
-          <a href={PRIVACY_MAILTO} className="text-emerald-700 hover:underline">
+          <a href={PRIVACY_MAILTO} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {PRIVACY_EMAIL}
           </a>{" "}
           or{" "}
-          <a href={CONTACT_MAILTO} className="text-emerald-700 hover:underline">
+          <a href={CONTACT_MAILTO} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {CONTACT_EMAIL}
           </a>
           .
@@ -219,7 +219,7 @@ export default function PrivacyPage() {
             href="https://policies.google.com/technologies/partner-sites"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-700 hover:underline"
+            className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
           >
             How Google uses information from sites that use our services
           </a>
@@ -228,7 +228,7 @@ export default function PrivacyPage() {
             href="https://adssettings.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-700 hover:underline"
+            className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
           >
             Google Ads Settings
           </a>{" "}
@@ -237,7 +237,7 @@ export default function PrivacyPage() {
             href="https://www.google.com/settings/ads"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-700 hover:underline"
+            className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
           >
             www.google.com/settings/ads
           </a>
@@ -246,7 +246,7 @@ export default function PrivacyPage() {
             href="https://www.aboutads.info"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-700 hover:underline"
+            className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
           >
             aboutads.info
           </a>
@@ -267,7 +267,7 @@ export default function PrivacyPage() {
             href="https://tools.google.com/dlpage/gaoptout"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-700 hover:underline"
+            className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
           >
             Google Analytics Opt-out Browser Add-on
           </a>
@@ -305,11 +305,11 @@ export default function PrivacyPage() {
         </p>
         <p>
           Submit requests to{" "}
-          <a href={PRIVACY_MAILTO} className="text-emerald-700 hover:underline">
+          <a href={PRIVACY_MAILTO} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {PRIVACY_EMAIL}
           </a>{" "}
           or{" "}
-          <a href={CONTACT_MAILTO} className="text-emerald-700 hover:underline">
+          <a href={CONTACT_MAILTO} className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
             {CONTACT_EMAIL}
           </a>
           . We will verify your identity using your account email and respond within applicable legal
@@ -338,7 +338,7 @@ export default function PrivacyPage() {
               href="https://adssettings.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-700 hover:underline"
+              className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
             >
               Google Ads Settings
             </a>, the Digital Advertising Alliance at{" "}
@@ -346,7 +346,7 @@ export default function PrivacyPage() {
               href="https://www.aboutads.info"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-emerald-700 hover:underline"
+              className="text-emerald-700 underline underline-offset-2 hover:text-emerald-900"
             >
               aboutads.info
             </a>, or other browser controls.
@@ -369,7 +369,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           You can exercise any of these privacy choices at any time by emailing{" "}
-          <a href={PRIVACY_MAILTO} className="text-emerald-700 font-semibold hover:underline">
+          <a href={PRIVACY_MAILTO} className="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-900">
             {PRIVACY_EMAIL}
           </a>
           . We verify requests against your registered account email and do not discriminate against
@@ -381,7 +381,7 @@ export default function PrivacyPage() {
         <p>Questions about this Privacy Policy or your data?</p>
         <div className="flex flex-col sm:flex-row gap-4 mt-2">
           <div className="p-4 rounded-xl border border-slate-200 bg-white">
-            <span className="block text-xs text-slate-400 font-medium uppercase mb-1">
+            <span className="block text-xs text-slate-600 font-medium uppercase mb-1">
               Privacy inquiries & choices
             </span>
             <a
@@ -393,7 +393,7 @@ export default function PrivacyPage() {
             <span className="block text-sm text-slate-500 mt-2">{LEGAL_LOCATION_FULL}</span>
           </div>
           <div className="p-4 rounded-xl border border-slate-200 bg-white">
-            <span className="block text-xs text-slate-400 font-medium uppercase mb-1">
+            <span className="block text-xs text-slate-600 font-medium uppercase mb-1">
               General support
             </span>
             <a

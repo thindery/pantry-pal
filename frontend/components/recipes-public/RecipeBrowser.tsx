@@ -17,7 +17,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+      className={`min-h-[44px] inline-flex items-center rounded-full border px-3 py-1.5 text-sm transition-colors ${
         active
           ? "border-[var(--primary)] bg-[var(--primary)] text-white"
           : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -55,7 +55,7 @@ export function RecipeBrowser({ recipes }: { recipes: RecipeWithImage[] }) {
             value={filters.query}
             onChange={(e) => update({ query: e.target.value })}
             placeholder="Search recipes or ingredients"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
+            className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20"
           />
         </label>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by meal">
@@ -79,7 +79,7 @@ export function RecipeBrowser({ recipes }: { recipes: RecipeWithImage[] }) {
             <button
               type="button"
               onClick={() => update({ ...DEFAULT_FILTERS })}
-              className="px-2 text-sm text-slate-500 underline hover:text-slate-800"
+              className="min-h-[44px] inline-flex items-center px-2 text-sm text-slate-500 underline hover:text-slate-800"
             >
               Clear filters
             </button>
@@ -115,7 +115,7 @@ export function RecipeBrowser({ recipes }: { recipes: RecipeWithImage[] }) {
           <button
             type="button"
             onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+            className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
             Show more recipes
           </button>

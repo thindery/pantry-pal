@@ -36,12 +36,12 @@ else
     if [ "$LOCAL_HEAD" != "$REMOTE_HEAD" ]; then
         echo "⚠️  WARNING: smoke runs against this checkout ($LOCAL_HEAD), but OVH deploys origin/$TAG ($REMOTE_HEAD). Run from an up-to-date checkout of $TAG."
     fi
-    echo "Running local E2E smoke suite before deploy..."
-    if ! (cd "$REPO_ROOT" && npm run test:e2e:smoke); then
-        echo "❌ E2E smoke suite failed! Aborting deploy without connecting to server." >&2
+    echo "Running local E2E gate across all viewports before deploy..."
+    if ! (cd "$REPO_ROOT" && npm run test:e2e:gate); then
+        echo "❌ E2E gate failed! Aborting deploy without connecting to server." >&2
         exit 1
     fi
-    echo "✅ E2E smoke suite passed."
+    echo "✅ E2E gate passed."
 fi
 
 echo "Deploying pantry-pal version $TAG to OVH server..."
@@ -201,6 +201,13 @@ ssh ovh "
 "
 
 echo "Deploy complete: $TAG"
+
+if [ "${SKIP_E2E_SMOKE:-0}" = "1" ]; then
+    echo "⚠️  WARNING: SKIP_E2E_SMOKE=1 is set! Skipping post-deploy production smoke check."
+else
+    echo "Running post-deploy production smoke check..."
+    "$REPO_ROOT/deploy/prod-smoke-check.sh"
+fi
 
 SITE_QA_HOOK="/Users/thindery/projects/site-qa/hooks/post-deploy.sh"
 if [ "${SITE_QA_SKIP:-0}" = "1" ]; then echo "site-qa: skipped (SITE_QA_SKIP=1)";

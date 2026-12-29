@@ -170,7 +170,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onClose }) => {
         <BrandMark />
         <button
           onClick={onClose}
-          className="p-2 hover:bg-slate-100 rounded-full transition-colors"
+          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 hover:bg-slate-100 rounded-full transition-colors"
           aria-label="Close"
         >
           <svg className="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -198,20 +198,20 @@ const PricingPage: React.FC<PricingPageProps> = ({ onClose }) => {
           <div className="bg-slate-100 p-1 rounded-xl inline-flex">
             <button
               onClick={() => setBillingInterval('monthly')}
-              className={`px-6 py-2 rounded-lg font-medium transition-all ${
+              className={`min-h-[44px] px-6 py-2 rounded-lg font-medium transition-all ${
                 billingInterval === 'monthly'
                   ? 'bg-white text-slate-800 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setBillingInterval('yearly')}
-              className={`px-6 py-2 rounded-lg font-medium transition-all flex items-center gap-2 ${
+              className={`min-h-[44px] px-6 py-2 rounded-lg font-medium transition-all flex items-center gap-2 ${
                 billingInterval === 'yearly'
                   ? 'bg-white text-slate-800 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Yearly
@@ -245,7 +245,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onClose }) => {
               {/* Popular Badge */}
               {tier.popular && !isCurrentPlan(tier) && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  <span className="bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full">
                     Most Popular
                   </span>
                 </div>
@@ -300,11 +300,11 @@ const PricingPage: React.FC<PricingPageProps> = ({ onClose }) => {
 
                 {/* Disabled Features */}
                 {tier.disabledFeatures.map((feature, index) => (
-                  <div key={`disabled-${index}`} className="flex items-start gap-3 opacity-50">
+                  <div key={`disabled-${index}`} className="flex items-start gap-3">
                     <svg className="w-5 h-5 text-slate-300 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
                     </svg>
-                    <span className="text-slate-400 text-sm line-through">{feature}</span>
+                    <span className="text-slate-500 text-sm line-through">{feature}</span>
                   </div>
                 ))}
               </div>
@@ -351,7 +351,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onClose }) => {
             </svg>
             Cancel anytime from your account • Keep Pro until the end of the period you paid for
           </p>
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-slate-600">
             Secure payment processing by Stripe. No credit card required for free plan.
           </p>
         </div>

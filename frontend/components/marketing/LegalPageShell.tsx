@@ -54,7 +54,7 @@ export function LegalPageShell({
                 ) : null}
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl">{description}</p>
-              <div className="mt-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-xs text-emerald-800">
+              <div className="mt-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-xs text-emerald-900">
                 Last updated: {lastUpdated}
               </div>
             </StaticReveal>
@@ -65,7 +65,7 @@ export function LegalPageShell({
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
             <aside className="md:col-span-1 hidden md:block">
               <div className="sticky top-24 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <h4 className="font-semibold text-xs tracking-wider uppercase text-slate-400 mb-4 px-2">
+                <h4 className="font-semibold text-xs tracking-wider uppercase text-slate-600 mb-4 px-2">
                   On this page
                 </h4>
                 <nav className="space-y-1">
