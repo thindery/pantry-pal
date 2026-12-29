@@ -60,6 +60,8 @@ def main():
         headers={
             "Authorization": "Bearer " + api_key,
             "Content-Type": "application/json",
+            # Cloudflare in front of api.resend.com rejects the default Python-urllib UA (403, error 1010).
+            "User-Agent": "pantry-hub-smoke-alert/1.0",
         },
         method="POST",
     )
