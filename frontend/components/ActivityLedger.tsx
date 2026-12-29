@@ -162,7 +162,7 @@ export const ActivityLedger: React.FC<ActivityLedgerProps> = ({
         <span>Error loading activities: {error}</span>
         <button
           onClick={onRetry}
-          className="px-3 py-1 bg-rose-100 rounded-lg hover:bg-rose-200 transition-colors"
+          className="min-h-11 px-3 py-1 bg-rose-100 rounded-lg hover:bg-rose-200 transition-colors"
         >
           Retry
         </button>
@@ -188,10 +188,10 @@ export const ActivityLedger: React.FC<ActivityLedgerProps> = ({
             <button
               key={key}
               onClick={() => setFilter(key)}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
+              className={`inline-flex min-h-11 items-center px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
                 filter === key
                   ? 'bg-white text-slate-800 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
+                  : 'text-slate-600 hover:text-slate-800'
               }`}
             >
               {label}

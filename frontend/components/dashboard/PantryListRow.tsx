@@ -63,7 +63,7 @@ export function PantryListRow({
       <button
         type="button"
         onClick={onEdit}
-        className="min-w-0 flex-1 flex items-center gap-2 text-left"
+        className="min-w-0 flex-1 min-h-11 flex items-center gap-2 text-left"
       >
         <ItemThumb item={item} />
         <span className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function PantryListRow({
           type="button"
           onClick={() => onAdjustQuantity(item.id, -step)}
           disabled={isUpdating || item.quantity <= 0}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--border)] disabled:opacity-30 transition-colors"
+          className="w-11 h-11 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--border)] disabled:opacity-30 transition-colors"
           aria-label="Decrease quantity"
         >
           <Minus size={14} />
@@ -96,7 +96,7 @@ export function PantryListRow({
           type="button"
           onClick={() => onAdjustQuantity(item.id, step)}
           disabled={isUpdating}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-[var(--primary-light)] text-[var(--primary)] hover:bg-[var(--primary-muted)] disabled:opacity-30 transition-colors"
+          className="w-11 h-11 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-[var(--primary-light)] text-[var(--primary)] hover:bg-[var(--primary-muted)] disabled:opacity-30 transition-colors"
           aria-label="Increase quantity"
         >
           <Plus size={14} />

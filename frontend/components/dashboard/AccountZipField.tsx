@@ -107,13 +107,13 @@ export function AccountZipField() {
             setError(null);
             setMessage(null);
           }}
-          className="w-full sm:w-40 text-sm px-3 py-2 border border-[var(--border)] rounded-xl bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
+          className="w-full sm:w-40 min-h-11 text-sm px-3 py-2 border border-[var(--border)] rounded-xl bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
         />
         <button
           type="button"
           onClick={() => void onSave()}
           disabled={busy || !valid || unchanged}
-          className="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
+          className="inline-flex min-h-11 items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
         >
           {busy ? "Saving…" : "Save"}
         </button>

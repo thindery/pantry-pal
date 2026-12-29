@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { e2eAuthSecret } from "./e2e/support/auth";
+import { e2eAuthSecret, e2eUserEmail } from "./e2e/support/auth";
 
 const rawBaseUrl = process.env.E2E_BASE_URL;
 const e2ePort = process.env.E2E_PORT || "3109";
@@ -70,7 +70,13 @@ export default defineConfig({
   },
   projects: [
     {
+      name: "setup",
+      testMatch: /auth\.setup\.ts/,
+    },
+    {
       name: "desktop",
+      testIgnore: /auth\.setup\.ts/,
+      dependencies: ["setup"],
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1440, height: 900 },
@@ -78,7 +84,8 @@ export default defineConfig({
     },
     {
       name: "tablet",
-      testMatch: /public-pages\.spec\.ts/,
+      testMatch: /(public-pages|signed-in-pages)\.spec\.ts/,
+      dependencies: ["setup"],
       use: {
         ...ipadGen7,
         browserName: "chromium",
@@ -86,7 +93,8 @@ export default defineConfig({
     },
     {
       name: "iphone-14",
-      testMatch: /(public-pages|all-recipes|prod-smoke)\.spec\.ts/,
+      testMatch: /(public-pages|all-recipes|prod-smoke|signed-in-pages)\.spec\.ts/,
+      dependencies: ["setup"],
       use: {
         ...iphone14,
         browserName: "chromium",
@@ -94,7 +102,8 @@ export default defineConfig({
     },
     {
       name: "pixel-7",
-      testMatch: /public-pages\.spec\.ts/,
+      testMatch: /(public-pages|signed-in-pages)\.spec\.ts/,
+      dependencies: ["setup"],
       use: {
         ...devices["Pixel 7"],
       },
@@ -114,7 +123,7 @@ export default defineConfig({
         AUTH_GOOGLE_ID: "e2e-fake-google-client-id",
         AUTH_GOOGLE_SECRET: "e2e-fake-google-client-secret",
         // PP-186: makes the minted test user an admin so /admin can be exercised (local harness only).
-        ADMIN_EMAILS: "e2e-user@example.test",
+        ADMIN_EMAILS: e2eUserEmail(),
       },
       // Never silently reuse a stale server (the deploy gate must test this checkout).
       reuseExistingServer: !process.env.CI && process.env.E2E_REUSE_SERVER === "1",

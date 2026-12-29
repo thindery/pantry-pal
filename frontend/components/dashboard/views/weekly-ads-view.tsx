@@ -34,7 +34,7 @@ function StoreCard({
           onClick={() => onToggleFavorite(store)}
           aria-pressed={isFav}
           aria-label={isFav ? `Remove ${store.name} from favorites` : `Add ${store.name} to favorites`}
-          className="shrink-0 mt-0.5 p-1 rounded-lg hover:bg-[var(--surface-hover,rgba(0,0,0,0.05))] text-[var(--muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+          className="shrink-0 min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg hover:bg-[var(--surface-hover,rgba(0,0,0,0.05))] text-[var(--muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
         >
           <Star
             size={18}
@@ -196,12 +196,12 @@ export function WeeklyAdsView() {
           placeholder="ZIP code"
           value={zipInput}
           onChange={(e) => setZipInput(e.target.value)}
-          className="w-36 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--foreground)]"
+          className="w-36 min-h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--foreground)]"
         />
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
+          className="inline-flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-50"
         >
           <MapPin size={16} aria-hidden="true" />
           {loading ? "Finding…" : "Find stores"}

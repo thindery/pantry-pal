@@ -48,7 +48,8 @@ export function UserButton() {
       <button
         type="button"
         onClick={() => void signOutCompletely("/")}
-        className="inline-flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors px-2 py-1.5 rounded-lg hover:bg-[var(--surface-muted)]"
+        aria-label="Sign out"
+        className="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors px-2 py-1.5 rounded-lg hover:bg-[var(--surface-muted)]"
       >
         <LogOut size={16} />
         <span className="hidden xl:inline">Sign out</span>

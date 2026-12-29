@@ -31,7 +31,7 @@ describe("PantryListRow", () => {
     expect(screen.queryByText("Low")).not.toBeInTheDocument();
     expect(screen.queryByText("Out")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Item details")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Decrease quantity/i })).toHaveClass("w-8", "h-8");
+    expect(screen.getByRole("button", { name: /Decrease quantity/i })).toHaveClass("w-11", "h-11");
   });
 
   it("uses a left border for low and out instead of a pill", () => {

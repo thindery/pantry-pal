@@ -429,8 +429,8 @@ export function ScanBarcodeView() {
                 setScanMode(mode);
                 setUnmatchedUsed(null);
               }}
-              className={`min-h-[40px] px-5 rounded-lg text-sm font-semibold transition-colors ${
-                scanMode === mode ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+              className={`min-h-11 px-5 rounded-lg text-sm font-semibold transition-colors ${
+                scanMode === mode ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-800"
               }`}
             >
               {mode === "add" ? "Add" : "Used"}

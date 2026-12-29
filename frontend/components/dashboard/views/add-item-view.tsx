@@ -61,7 +61,7 @@ export function AddItemView() {
             <div className="flex items-center gap-2 mb-6">
               <button
                 onClick={() => router.push("/dashboard/")}
-                className="text-[var(--muted)] hover:text-[var(--foreground)] text-sm transition-colors"
+                className="inline-flex min-h-11 items-center text-[var(--muted)] hover:text-[var(--foreground)] text-sm transition-colors"
               >
                 ← Back to Inventory
               </button>

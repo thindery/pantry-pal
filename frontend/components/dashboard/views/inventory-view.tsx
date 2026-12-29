@@ -334,7 +334,7 @@ export function InventoryView() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search items..."
-          className="w-full pl-9 pr-3 py-2 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          className="w-full min-h-11 pl-9 pr-3 py-2 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
         />
       </div>
 
@@ -345,7 +345,7 @@ export function InventoryView() {
               key={chip.id}
               type="button"
               onClick={() => setPantryFilter(chip.id)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+              className={`inline-flex items-center min-h-11 px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
                 pantryFilter === chip.id
                   ? "bg-[var(--primary-light)] text-[var(--primary)]"
                   : "bg-[var(--surface)] border border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -360,7 +360,7 @@ export function InventoryView() {
             aria-checked={combineSimilar}
             onClick={() => setCombineSimilar?.(!combineSimilar)}
             title="Show near-duplicates like two pie crusts as one row. Your items are never merged."
-            className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+            className={`inline-flex items-center min-h-11 px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
               combineSimilar
                 ? "bg-[var(--primary-light)] text-[var(--primary)]"
                 : "bg-[var(--surface)] border border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -372,7 +372,7 @@ export function InventoryView() {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as InventorySortBy)}
-          className="text-xs text-[var(--muted)] bg-[var(--surface)] border border-[var(--border)] rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          className="min-h-11 text-xs text-[var(--muted)] bg-[var(--surface)] border border-[var(--border)] rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           aria-label="Sort inventory"
         >
           {INVENTORY_SORT_OPTIONS.map((option) => (
@@ -389,7 +389,7 @@ export function InventoryView() {
           <button
             type="button"
             onClick={loadInventory}
-            className="px-3 py-1 bg-rose-100 rounded-lg hover:bg-rose-200 transition-colors shrink-0"
+            className="min-h-11 px-3 py-1 bg-rose-100 rounded-lg hover:bg-rose-200 transition-colors shrink-0"
           >
             Retry
           </button>
@@ -422,7 +422,7 @@ export function InventoryView() {
               setSearchQuery("");
               setPantryFilter("all");
             }}
-            className="mt-2 text-sm text-[var(--primary)] font-medium hover:underline"
+            className="mt-2 inline-flex min-h-11 items-center text-sm text-[var(--primary)] font-medium hover:underline"
           >
             Clear filters
           </button>

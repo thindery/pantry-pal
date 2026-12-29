@@ -70,6 +70,24 @@ export async function installMockApi(page: Page, seed: MockItem[]): Promise<Mock
     }
     if (path === "/api/activities") return json(route, []);
     if (path === "/api/item-groups") return json(route, []);
+    if (path === "/api/recipes") return json(route, []);
+    if (path === "/api/profile") {
+      if (method === "PUT") {
+        const patch = request.postDataJSON() as { zip?: string | null };
+        return json(route, { zip: patch.zip ?? null });
+      }
+      return json(route, { zip: null });
+    }
+    if (path === "/api/email-preferences") {
+      return json(route, {
+        available: false,
+        lowStockDigest: false,
+        weeklyRecipesAvailable: false,
+        weeklyRecipes: false,
+      });
+    }
+    if (path === "/api/shopping-sessions") return json(route, []);
+    if (path === "/api/instacart/status") return json(route, { enabled: false });
     if (path === "/api/subscription/tier") return json(route, { ...FREE_TIER, usage: { ...FREE_TIER.usage, currentItems: api.items.size } });
     if (path === "/api/emails/welcome" || path === "/api/client-errors") return json(route, { ok: true });
     return json(route, []);

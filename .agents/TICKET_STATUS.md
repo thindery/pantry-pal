@@ -200,6 +200,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 
 | Ticket | Title | Status | Area |
 |--------|-------|--------|------|
+| PP-275 | Move e2e off GitHub Actions to the Mac Mini, add signed-in coverage, send one test alert | 🔧 In progress | QA / CI cost |
 | PP-260 | Receipt lookup misses + hunt/focus/glow receipt loader | ✅ Live (build `9e2662d`, [#196](https://github.com/thindery/pantry-pal/pull/196)) | User-reported |
 | PP-263 | Receipt loader dots must stay on the photo, not the page | ✅ Live (build `22c9749`, [#200](https://github.com/thindery/pantry-pal/pull/200)) | User-reported |
 | PP-264 | Restore static receipt-scan dots (no motion) | ✅ Live (build `cbe86ee`, [#201](https://github.com/thindery/pantry-pal/pull/201)) | User-reported |

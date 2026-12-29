@@ -73,7 +73,7 @@ const SessionDetailView: React.FC<SessionDetailViewProps> = ({ session, onBack, 
               setReceiptPreview(null);
               setError(null);
             }}
-            className="text-slate-400 hover:text-slate-600 text-sm flex items-center gap-1"
+            className="min-h-11 inline-flex items-center text-slate-600 hover:text-slate-800 text-sm gap-1"
           >
             ← Back to Session
           </button>
@@ -157,7 +157,7 @@ const SessionDetailView: React.FC<SessionDetailViewProps> = ({ session, onBack, 
       <div className="flex items-center gap-2">
         <button
           onClick={onBack}
-          className="text-slate-400 hover:text-slate-600 text-sm flex items-center gap-1"
+          className="min-h-11 inline-flex items-center text-slate-600 hover:text-slate-800 text-sm gap-1"
         >
           ← Back to History
         </button>
@@ -357,7 +357,7 @@ const SessionHistory: React.FC<SessionHistoryProps> = ({ onBack }) => {
         <div className="flex items-center gap-2">
           <button
             onClick={onBack}
-            className="text-slate-400 hover:text-slate-600 text-sm flex items-center gap-1"
+            className="min-h-11 inline-flex items-center text-slate-600 hover:text-slate-800 text-sm gap-1"
           >
             ← Back
           </button>
@@ -375,7 +375,7 @@ const SessionHistory: React.FC<SessionHistoryProps> = ({ onBack }) => {
           <button
             key={f}
             onClick={() => handleFilterChange(f)}
-            className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
+            className={`flex-1 min-h-11 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
               filter === f
                 ? 'bg-emerald-600 text-white'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -408,7 +408,7 @@ const SessionHistory: React.FC<SessionHistoryProps> = ({ onBack }) => {
         <div className="text-center py-12 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200">
           <span className="text-4xl mb-3 block">📋</span>
           <p className="text-slate-500 font-medium">No sessions found</p>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-600 text-sm mt-1">
             {filter === 'all'
               ? 'Start a shopping session to see it here'
               : `No ${filter} sessions yet`}

@@ -441,7 +441,7 @@ const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
           type="button"
           onClick={onCancel}
           aria-label="Back to Inventory"
-          className="flex items-center justify-center w-11 h-11 -ml-1.5 text-xl text-slate-600 hover:text-slate-800"
+          className="flex items-center justify-center w-11 h-11 text-xl text-slate-600 hover:text-slate-800"
         >
           ←
         </button>
@@ -687,7 +687,7 @@ const BarcodeScanner: React.FC<BarcodeScannerProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400 mt-1">Barcode: {detectedProduct.barcode}</p>
+              <p className="text-xs text-slate-600 mt-1">Barcode: {detectedProduct.barcode}</p>
               <span className="inline-block mt-2 px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full uppercase">
                 {detectedProduct.category || 'other'}
               </span>

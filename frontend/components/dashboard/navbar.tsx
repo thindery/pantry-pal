@@ -31,7 +31,7 @@ export function DashboardNavbar() {
 
   return (
     <>
-      <nav className="hidden md:flex fixed top-0 left-0 right-0 w-full bg-[var(--surface)] border-b border-[var(--border)] px-6 py-3 items-center gap-8 z-[9999]">
+      <nav className="hidden md:flex fixed top-0 left-0 right-0 w-full bg-[var(--surface)] border-b border-[var(--border)] px-4 lg:px-6 py-3 items-center gap-2 lg:gap-4 xl:gap-8 z-[9999]">
         <Link href="/" className="hover:opacity-90 transition-opacity">
           <BrandMark
             nameClassName="font-serif-heading font-bold text-lg text-[var(--foreground)]"
@@ -42,7 +42,7 @@ export function DashboardNavbar() {
           className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors"
         >
           <Home size={18} />
-          Home
+          <span className="sr-only xl:not-sr-only">Home</span>
         </Link>
         {NAV_LINKS.map((link) => {
           const Icon = link.icon;
@@ -58,7 +58,7 @@ export function DashboardNavbar() {
               }`}
             >
               <Icon size={18} />
-              {link.label}
+              <span className="sr-only xl:not-sr-only">{link.label}</span>
             </DashboardLink>
           );
         })}
