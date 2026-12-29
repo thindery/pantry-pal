@@ -1,7 +1,7 @@
 # PP-274 — Automated Playwright E2E, Visual Regression, Accessibility, and Post-Deploy Smoke Suite
 
 Priority: P1
-Status: In progress
+Status: Done
 Owner: Pantry Hub Lead
 Created: 2026-12-28
 
@@ -55,3 +55,12 @@ Tylor hit a collapsed URL input on a mobile page and set a standing rule: "These
    - Runs automatically at the end of `./deploy/deploy-docker.sh` after OVH deploy completes.
    - Runs on a schedule via a Mac Mini `launchd` agent (`deploy/prod-smoke-check.sh`, since Cloudflare Bot Fight Mode challenges GitHub Actions runners while the Mini IP is allowlisted).
    - On failure, alerts Tylor only via Resend using server env (`/opt/pantry-pal/.env.prod` over `ssh ovh`, `RESEND_API_KEY` + `RESEND_FROM_EMAIL` + `ADMIN_EMAILS`). Zero new paid services, zero customer emails.
+
+## Ship notes
+
+- Shipped Dec 28, 2026. Commits: 708c354 (suite), 98a9d15 (Linux+Darwin baselines), f4bf0b4 (origin-tunnel prod smoke + separate alert script). Live build f4bf0b4.
+- CI green: https://github.com/thindery/pantry-pal/actions/runs/52446459080 — 357 passed (desktop 174, iphone-14 129, tablet 27, pixel-7 27).
+- UI fixes: raised public controls under 44px (home nav, pricing toggle/close, recipe search, filter chips, newsletter email + Subscribe, recipe serving buttons). Contrast and inline-link underlines on recipes, guides, privacy, terms, home, and pricing.
+- Prod smoke checks the deployed origin over an SSH tunnel to OVH because the Mac Mini public IP (75.243.59.213) is now Cloudflare-challenged. Scheduled every 6 hours by launchd com.mypantryhub.prod-smoke on the Mini.
+- Alert path dry-run confirmed Resend key, from address, and one admin recipient are present. No test email was sent.
+- Known leftover: site-qa /pricing visual baseline is still the old P2 stale screenshot and does not block deploy.

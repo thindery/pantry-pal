@@ -253,7 +253,7 @@ Triage board for work that is not done. Area inventories later in this file stay
 | PP-140 | Free-tier and public-recipe ads (Bragle rules) | 📋 Open | Revenue options |
 | PP-191 | "I used this" / "I cooked this" pantry consumption flow (MVP built) | ✅ Live (eeb003f, #148) | Recipes / pantry UX |
 | PP-272 | Evaluate DeepSeek V4.1 Flash for the Ollama Cloud AI provider (optional; runtime uses gemma4:cloud / Gemini, no Kimi pin) | ✅ Done Dec 23 — Closed — keep gemma4:cloud (no prod change) | AI provider / cost |
-| PP-274 | Automated Playwright E2E suite (4 viewports, form-control checks, visual regression, axe a11y, deploy gate, post-deploy prod smoke + alert) | 🔄 In progress (P1) | QA / reliability |
+| PP-274 | Automated Playwright E2E suite (4 viewports, form-control checks, visual regression, axe a11y, deploy gate, post-deploy prod smoke + alert) | ✅ Done Dec 28, live f4bf0b4 | QA / reliability |
 | PP-273 | Publish Louisiana Cajun Cream Gravy, Cheesy Cajun Chicken Po' Boy, and 3 new pantry recipes (taco soup, broccoli cheddar soup, French onion soup) | ✅ Done Dec 27, live df1a873 | Recipes / content |
 
 ### P3 — someday (2)
