@@ -55,7 +55,7 @@ export function AddItemForm({ onSubmit, onCancel, isLoading }: AddItemFormProps)
         <h2 className="text-xl font-bold text-slate-800">Add New Item</h2>
         <button
           onClick={onCancel}
-          className="text-slate-400 hover:text-slate-600 text-2xl leading-none"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center text-slate-400 hover:text-slate-600 text-2xl leading-none"
         >
           ×
         </button>
@@ -69,43 +69,46 @@ export function AddItemForm({ onSubmit, onCancel, isLoading }: AddItemFormProps)
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="add-item-name" className="block text-sm font-medium text-slate-700 mb-1">
             Item Name *
           </label>
           <input
+            id="add-item-name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Milk, Eggs, Bread"
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
+            className="w-full min-h-11 px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
             disabled={isLoading}
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="add-item-quantity" className="block text-sm font-medium text-slate-700 mb-1">
               Quantity *
             </label>
             <input
+              id="add-item-quantity"
               type="number"
               step="0.01"
               min="0"
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
+              className="w-full min-h-11 px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
               disabled={isLoading}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="add-item-unit" className="block text-sm font-medium text-slate-700 mb-1">
               Unit
             </label>
             <select
+              id="add-item-unit"
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-white"
+              className="w-full min-h-11 px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-white"
               disabled={isLoading}
             >
               {UNITS.map((u) => (
@@ -118,13 +121,14 @@ export function AddItemForm({ onSubmit, onCancel, isLoading }: AddItemFormProps)
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
+          <label htmlFor="add-item-category" className="block text-sm font-medium text-slate-700 mb-1">
             Category
           </label>
           <select
+            id="add-item-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-white"
+            className="w-full min-h-11 px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all bg-white"
             disabled={isLoading}
           >
             {CATEGORIES.map((c) => (
@@ -139,7 +143,7 @@ export function AddItemForm({ onSubmit, onCancel, isLoading }: AddItemFormProps)
           <button
             type="submit"
             disabled={isLoading}
-            className="flex-1 bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 active:bg-emerald-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="flex-1 h-11 min-h-11 py-0 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-700 active:bg-emerald-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <>

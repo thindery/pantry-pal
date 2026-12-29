@@ -2,6 +2,8 @@
 
 End-to-end regression and smoke harness using official `@playwright/test`.
 
+The gated suite (public + signed-in) runs **locally on the Mac Mini**, not in GitHub Actions: `deploy/deploy-docker.sh` runs `npm run test:e2e:gate` before SSH, and `deploy/daily-e2e.sh` runs it daily and writes logs under `~/Library/Logs/pantry-pal/`.
+
 ## Running Tests
 
 Run the full suite:
@@ -17,6 +19,16 @@ npm run test:e2e:smoke
 Run the analytics consent E2E spec (PP-155):
 ```bash
 npx playwright test e2e/analytics-consent.spec.ts
+```
+
+Run the full local gate (what the deploy gate and daily run use):
+```bash
+npm run test:e2e:gate
+```
+
+Daily run (writes `~/Library/Logs/pantry-pal/e2e-daily.json` and `e2e-daily-summary.txt`):
+```bash
+./deploy/daily-e2e.sh
 ```
 
 ## Environment Variables
@@ -41,3 +53,9 @@ npx playwright test e2e/analytics-consent.spec.ts
 ## Signed-in specs (PP-150)
 
 `e2e/support/auth.ts` mints an Auth.js JWT session cookie for a fake user (`e2e-user@example.test`) using a throwaway `AUTH_SECRET` that `playwright.config.ts` passes to the local harness server only. `e2e/support/mock-api.ts` is a stateful in-memory stand-in for the FastAPI routes the dashboard calls, so reloads see saved state and no real account or inventory is touched. Backend behavior stays covered by pytest. Run: `npx playwright test e2e/inventory-quantity.spec.ts`.
+
+## Signed-in page coverage (PP-275)
+
+- `e2e/auth.setup.ts` is the Playwright `setup` project: it mints the local test session once and saves `storageState` to `e2e/.auth/user.json` (gitignored). The desktop, tablet, iphone-14, and pixel-7 projects depend on it. When `E2E_BASE_URL` targets `mypantryhub.com` (prod-smoke) the setup test is skipped so production runs never touch a local session.
+- `E2E_USER_EMAIL` can override the default `e2e-user@example.test`; it is read from the environment or from `~/.config/pantry-pal/e2e.env` (mode 600, outside git).
+- `e2e/signed-in-pages.spec.ts` covers every dashboard page at all four viewports with the mocked API, runs `assertPageControlsAndLayout` and axe (fails on serious/critical), and stores `toHaveScreenshot` baselines under `e2e/signed-in-pages.spec.ts-snapshots/`.

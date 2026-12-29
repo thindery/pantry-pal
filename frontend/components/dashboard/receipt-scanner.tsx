@@ -143,7 +143,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
       <div className="flex items-center gap-2">
         <button
           onClick={onCancel}
-          className="text-slate-400 hover:text-slate-600 text-sm flex items-center gap-1"
+          className="min-h-11 inline-flex items-center text-slate-600 hover:text-slate-800 text-sm gap-1"
         >
           ← Back to Dashboard
         </button>
@@ -159,7 +159,7 @@ export function ReceiptScanner({ onAddItems, onCancel }: ReceiptScannerProps) {
           <span>{error}</span>
           <button
             onClick={() => setError(null)}
-            className="px-3 py-1 bg-rose-100 rounded-lg hover:bg-rose-200 transition-colors"
+            className="min-h-11 px-3 py-1 bg-rose-100 rounded-lg hover:bg-rose-200 transition-colors"
           >
             Dismiss
           </button>

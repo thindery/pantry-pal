@@ -8,6 +8,26 @@ import { test, expect, type Page, type Request } from "./support/fixtures";
  * Fresh context per test ensures zero leaked cookies or localStorage.
  */
 
+// PP-253 skips GA and the consent banner on localhost/127.0.0.1/::1.
+// The consent-path specs exercise a production-like hostname that Chromium
+// resolves to loopback, so the local harness still tests the real consent flow.
+const configuredBase =
+  process.env.E2E_BASE_URL || `http://127.0.0.1:${process.env.E2E_PORT || "3109"}`;
+const analyticsBaseURL = (() => {
+  try {
+    const parsed = new URL(configuredBase);
+    if (["localhost", "127.0.0.1", "::1", "[::1]"].includes(parsed.hostname)) {
+      parsed.hostname = "app.pantryhub.localhost";
+    }
+    return parsed.toString();
+  } catch {
+    return configuredBase;
+  }
+})();
+const analyticsHost = new URL(analyticsBaseURL).hostname;
+
+test.use({ baseURL: analyticsBaseURL });
+
 interface DataLayerGtagCall {
   0: string; // command, e.g. "consent", "config", "js"
   1: string; // action or target, e.g. "default", "update"
@@ -87,7 +107,7 @@ test.describe("Analytics consent path", () => {
       {
         name: "ph_region",
         value: "other",
-        domain: "127.0.0.1",
+        domain: analyticsHost,
         path: "/",
       },
     ]);
@@ -130,7 +150,7 @@ test.describe("Analytics consent path", () => {
       {
         name: "ph_region",
         value: "eea",
-        domain: "127.0.0.1",
+        domain: analyticsHost,
         path: "/",
       },
     ]);
@@ -172,7 +192,7 @@ test.describe("Analytics consent path", () => {
       {
         name: "ph_region",
         value: "eea",
-        domain: "127.0.0.1",
+        domain: analyticsHost,
         path: "/",
       },
     ]);
@@ -234,7 +254,7 @@ test.describe("Analytics consent path", () => {
       {
         name: "ph_region",
         value: "eea",
-        domain: "127.0.0.1",
+        domain: analyticsHost,
         path: "/",
       },
     ]);
@@ -346,7 +366,7 @@ test.describe("Analytics consent path", () => {
     await expect(page.getByText("Global Privacy Control (GPC)", { exact: false }).first()).toBeVisible();
     await expect(page.getByText("Cloudflare Web Analytics", { exact: false }).first()).toBeVisible();
     await expect(
-      page.getByText("IP anonymization is permanently on", { exact: false }).first()
+      page.getByText(/IP anonymization\s+permanently on/).first()
     ).toBeVisible();
     await expect(page.getByRole("link", { name: "How Google uses information from sites that use our services" })).toBeVisible();
     await expect(page.locator("#cookies")).not.toContainText("We do not use third-party advertising cookies");

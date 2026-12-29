@@ -58,6 +58,10 @@ export function ShoppingListRow({
   onRemove,
   onEditPantryItem,
 }: ShoppingListRowProps) {
+  const reason = getShoppingItemReason(
+    item,
+    pantryItem ? item.lowStockThreshold ?? pantryItem.targetQuantity ?? undefined : undefined,
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -90,25 +94,29 @@ export function ShoppingListRow({
       <button
         type="button"
         onClick={() => onToggleChecked(item.id)}
-        className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-colors ${
-          item.isChecked
-            ? "bg-[var(--primary)] border-[var(--primary)] text-white"
-            : "border-[var(--border)] hover:border-[var(--primary)]"
-        }`}
+        className="min-h-11 min-w-11 inline-flex items-center justify-center shrink-0 rounded-lg"
         aria-label={item.isChecked ? "Uncheck item" : "Check item"}
       >
-        {item.isChecked && <Check size={12} strokeWidth={3} />}
+        <span
+          className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${
+            item.isChecked
+              ? "bg-[var(--primary)] border-[var(--primary)] text-white"
+              : "border-[var(--border)] hover:border-[var(--primary)]"
+          }`}
+        >
+          {item.isChecked && <Check size={12} strokeWidth={3} />}
+        </span>
       </button>
 
-      <button
-        type="button"
-        onClick={() => setInfoOpen(true)}
-        className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-lg hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] py-0.5"
-        aria-label={`View details for ${item.name}`}
-      >
-        <ItemThumb item={item} pantryItem={pantryItem} />
+      <ItemThumb item={item} pantryItem={pantryItem} />
 
-        <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1">
+        <button
+          type="button"
+          onClick={() => setInfoOpen(true)}
+          className="flex min-h-11 w-full min-w-0 items-center text-left rounded-lg hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] py-0.5"
+          aria-label={`View details for ${item.name}`}
+        >
           <p
             className={`text-sm font-medium leading-snug line-clamp-2 ${
               item.isChecked
@@ -118,16 +126,11 @@ export function ShoppingListRow({
           >
             {item.name}
           </p>
-          <p className="text-xs text-[var(--muted)] leading-tight mt-0.5">
-            {getShoppingItemReason(
-              item,
-              pantryItem
-                ? item.lowStockThreshold ?? pantryItem.targetQuantity ?? undefined
-                : undefined
-            )}
-          </p>
-        </div>
-      </button>
+        </button>
+        <p className="text-xs text-[var(--muted)] leading-tight mt-0.5">
+          {reason}
+        </p>
+      </div>
 
       <div className="flex items-center gap-0.5 shrink-0">
         <button
@@ -136,7 +139,7 @@ export function ShoppingListRow({
             onUpdateQuantity(item.id, Math.max(1, item.suggestedQuantity - 1))
           }
           disabled={item.suggestedQuantity <= 1}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--border)] disabled:opacity-30 transition-colors"
+          className="w-8 h-8 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-[var(--surface-muted)] text-[var(--muted)] hover:bg-[var(--border)] disabled:opacity-30 transition-colors"
           aria-label="Decrease quantity"
         >
           <Minus size={14} />
@@ -152,7 +155,7 @@ export function ShoppingListRow({
           onClick={() =>
             onUpdateQuantity(item.id, item.suggestedQuantity + 1)
           }
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-[var(--primary-light)] text-[var(--primary)] hover:bg-[var(--primary-muted)] disabled:opacity-30 transition-colors"
+          className="w-8 h-8 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-[var(--primary-light)] text-[var(--primary)] hover:bg-[var(--primary-muted)] disabled:opacity-30 transition-colors"
           aria-label="Increase quantity"
         >
           <Plus size={14} />
@@ -163,7 +166,7 @@ export function ShoppingListRow({
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
-          className="w-8 h-8 flex items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors"
+          className="w-11 h-11 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors"
           aria-label={`Actions for ${item.name}`}
           aria-expanded={menuOpen}
         >
@@ -182,7 +185,7 @@ export function ShoppingListRow({
                 setMenuOpen(false);
                 onMarkBought(item);
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors text-left"
+              className="w-full min-h-11 flex items-center gap-2 px-3 py-2 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors text-left"
             >
               <Check size={14} className="text-[var(--primary)]" />
               <span>Mark bought</span>
@@ -194,7 +197,7 @@ export function ShoppingListRow({
                 setMenuOpen(false);
                 onRemove(item.id);
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[var(--danger)] hover:bg-[var(--danger-light)] transition-colors text-left"
+              className="w-full min-h-11 flex items-center gap-2 px-3 py-2 text-xs font-medium text-[var(--danger)] hover:bg-[var(--danger-light)] transition-colors text-left"
             >
               <Trash2 size={14} />
               <span>Remove</span>

@@ -206,31 +206,31 @@ const ShoppingSessionView: React.FC<ShoppingSessionViewProps> = ({
         <div className="flex gap-4">
           <button
             onClick={() => setActiveTab('active')}
-            className={`pb-1 text-sm font-bold transition-colors border-b-2 ${
+            className={`inline-flex min-h-11 items-center pb-1 text-sm font-bold transition-colors border-b-2 ${
               activeTab === 'active'
                 ? 'text-emerald-600 border-emerald-600'
-                : 'text-slate-400 border-transparent hover:text-slate-600'
+                : 'text-slate-600 border-transparent hover:text-slate-800'
             }`}
           >
             Active Session
           </button>
           <button
             onClick={() => setActiveTab('history')}
-            className={`pb-1 text-sm font-bold transition-colors border-b-2 ${
+            className={`inline-flex min-h-11 items-center pb-1 text-sm font-bold transition-colors border-b-2 ${
               activeTab === 'history'
                 ? 'text-emerald-600 border-emerald-600'
-                : 'text-slate-400 border-transparent hover:text-slate-600'
+                : 'text-slate-600 border-transparent hover:text-slate-800'
             }`}
           >
             History
           </button>
         </div>
 
-        ({activeTab === 'active' && (sessionData == null || sessionData.status !== 'active') && (
+        {activeTab === 'active' && (sessionData == null || sessionData.status !== 'active') && (
           <button
             onClick={handleStartSession}
             disabled={isLoading}
-            className="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-emerald-700 disabled:opacity-50 transition-all flex items-center gap-2"
+            className="min-h-11 bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-emerald-700 disabled:opacity-50 transition-all flex items-center gap-2"
           >
             {isLoading ? '...' : 'Start Session'}
           </button>

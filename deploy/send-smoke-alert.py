@@ -6,6 +6,7 @@ and never prints secret values. Stdin is the tail of the smoke log.
 argv[1] is the timestamp, argv[2] is the smoke exit code.
 """
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -37,10 +38,13 @@ def main():
         print("Missing RESEND_API_KEY, RESEND_FROM_EMAIL, or ADMIN_EMAILS", file=sys.stderr)
         return 1
     recipient = admin_emails[0]
+    subject = os.environ.get("SMOKE_ALERT_SUBJECT") or (
+        "[Pantry Hub] Prod smoke check failed (" + timestamp + ")"
+    )
     payload = json.dumps({
         "from": from_email,
         "to": [recipient],
-        "subject": "[Pantry Hub] Prod smoke check failed (" + timestamp + ")",
+        "subject": subject,
         "text": (
             "Production read-only smoke check failed at "
             + timestamp
@@ -61,7 +65,14 @@ def main():
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            print("Alert sent (HTTP %s)." % resp.status)
+            body = resp.read().decode("utf-8", errors="replace")
+            message_id = ""
+            if body:
+                try:
+                    message_id = str(json.loads(body).get("id") or "")
+                except ValueError:
+                    message_id = ""
+            print("Alert sent (HTTP %s). Resend message id: %s" % (resp.status, message_id or "(none)"))
     except urllib.error.HTTPError as err:
         print("Resend API error: HTTP %s" % err.code, file=sys.stderr)
         return 1

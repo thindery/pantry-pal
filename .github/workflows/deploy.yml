@@ -3,58 +3,31 @@ name: Deploy Pipeline
 on:
   push:
     branches: [main, develop]
+    paths-ignore:
+      - '**.md'
+      - '.agents/**'
+      - 'docs/**'
   pull_request:
     branches: [main, develop]
+    paths-ignore:
+      - '**.md'
+      - '.agents/**'
+      - 'docs/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   NODE_VERSION: '22'
   HUSKY: '0'
 
 jobs:
-  # ============================================
-  # Job 1: Test & Lint (repo root is the app)
-  # ============================================
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install Node dependencies
-        run: npm ci
-
-      - name: Install Python dependencies
-        run: |
-          python -m venv .venv
-          .venv/bin/pip install --upgrade pip
-          .venv/bin/pip install -r requirements.txt
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Frontend tests
-        run: npm run test:run
-
-      - name: Backend contract tests
-        run: npm run test:backend
-
-      - name: Build frontend
-        run: npm run build:frontend
+  # The duplicate test job was removed (PP-275): ci.yml `quality` already runs
+  # typecheck, lint, frontend tests, backend tests, and the frontend build.
 
   # ============================================
-  # Job 2: Database Migration Check
+  # Database Migration Check
   # ============================================
   migration-check:
     runs-on: ubuntu-latest

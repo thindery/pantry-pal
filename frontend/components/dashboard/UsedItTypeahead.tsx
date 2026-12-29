@@ -80,7 +80,7 @@ export function UsedItTypeahead({
         aria-activedescendant={showList ? `${listId}-${active}` : undefined}
         autoComplete="off"
         placeholder={placeholder}
-        className="w-full max-w-full min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+        className="w-full max-w-full min-w-0 min-h-11 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);

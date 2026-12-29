@@ -133,7 +133,7 @@ export function ShoppingListView() {
           type="button"
           onClick={generateShoppingList}
           disabled={isGeneratingList}
-          className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)] disabled:opacity-50 transition-colors"
+          className="inline-flex items-center justify-center gap-1 min-h-11 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)] disabled:opacity-50 transition-colors"
         >
           <RefreshCw size={13} className={isGeneratingList ? "animate-spin" : ""} />
           <span>Regenerate</span>
@@ -141,7 +141,7 @@ export function ShoppingListView() {
         <button
           type="button"
           onClick={shareShoppingList}
-          className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors"
+          className="inline-flex items-center justify-center gap-1 min-h-11 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-muted)] transition-colors"
         >
           <Share2 size={13} />
           <span>Share</span>
@@ -150,7 +150,7 @@ export function ShoppingListView() {
         <button
           type="button"
           onClick={() => setShowAddForm((v) => !v)}
-          className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--primary-light)] text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary-muted)] transition-colors ml-auto"
+          className="inline-flex items-center justify-center gap-1 min-h-11 px-2.5 py-1.5 rounded-lg bg-[var(--primary-light)] text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary-muted)] transition-colors ml-auto"
         >
           <Plus size={13} />
           <span>Add item</span>
@@ -167,7 +167,7 @@ export function ShoppingListView() {
         <select
           value={sortBy}
           onChange={(e) => handleSortChange(e.target.value as ShoppingListSortBy)}
-          className="text-xs text-[var(--muted)] bg-[var(--surface)] border border-[var(--border)] rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          className="min-h-11 text-xs text-[var(--muted)] bg-[var(--surface)] border border-[var(--border)] rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           aria-label="Sort shopping list"
         >
           {SHOPPING_LIST_SORT_OPTIONS.map((option) => (
@@ -199,13 +199,15 @@ export function ShoppingListView() {
             name="name"
             type="text"
             placeholder="Item name"
+            aria-label="Item name"
             required
-            className="w-full px-3 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:ring-2 focus:ring-[var(--primary)] outline-none"
+            className="w-full min-h-11 px-3 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted-light)] focus:ring-2 focus:ring-[var(--primary)] outline-none"
           />
           <div className="grid grid-cols-2 gap-2">
             <select
               name="category"
-              className="px-2.5 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)]"
+              aria-label="Category"
+              className="min-h-11 px-2.5 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)]"
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -215,7 +217,8 @@ export function ShoppingListView() {
             </select>
             <select
               name="unit"
-              className="px-2.5 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)]"
+              aria-label="Unit"
+              className="min-h-11 px-2.5 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)]"
             >
               {UNITS.map((u) => (
                 <option key={u} value={u}>
@@ -231,11 +234,12 @@ export function ShoppingListView() {
               min={1}
               step={0.5}
               defaultValue={1}
-              className="w-24 px-2.5 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)]"
+              aria-label="Quantity"
+              className="w-24 min-h-11 px-2.5 py-1.5 text-sm border border-[var(--border)] rounded-lg bg-[var(--surface)] text-[var(--foreground)]"
             />
             <button
               type="submit"
-              className="flex-1 bg-[var(--primary)] text-white py-1.5 text-sm rounded-lg font-semibold hover:bg-[var(--primary-hover)] transition-colors"
+              className="flex-1 min-h-11 bg-[var(--primary)] text-white py-1.5 text-sm rounded-lg font-semibold hover:bg-[var(--primary-hover)] transition-colors"
             >
               Add to list
             </button>
@@ -264,7 +268,7 @@ export function ShoppingListView() {
             categoryGroups.map((group) => (
               <div key={group.category}>
                 <h2
-                  className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)] bg-[var(--surface-muted)]"
+                  className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-600 bg-[var(--surface-muted)]"
                   data-testid={`category-header-${group.category}`}
                 >
                   {group.category}
@@ -287,7 +291,7 @@ export function ShoppingListView() {
           <button
             type="button"
             onClick={clearShoppingList}
-            className="text-xs text-[var(--danger)] hover:underline"
+            className="inline-flex items-center min-h-11 text-xs text-rose-700 hover:underline"
           >
             Clear entire list
           </button>

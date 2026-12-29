@@ -242,7 +242,7 @@ export function RecipesView() {
             setManualError(null);
             setShowAddModal(true);
           }}
-          className="inline-flex items-center justify-center gap-2 bg-[var(--accent)] text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors shadow-sm shrink-0"
+          className="inline-flex min-h-11 items-center justify-center gap-2 bg-[var(--accent)] text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors shadow-sm shrink-0"
         >
           <Plus size={18} />
           Add Recipe
@@ -264,7 +264,7 @@ export function RecipesView() {
           <button
             type="button"
             onClick={() => router.push("/pricing/")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] self-start sm:self-auto transition-colors shrink-0"
+            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] self-start sm:self-auto transition-colors shrink-0"
           >
             <Sparkles size={14} />
             Upgrade to Pro
@@ -284,7 +284,7 @@ export function RecipesView() {
           aria-controls="recipes-panel-mine"
           aria-selected={tab === "mine"}
           onClick={() => setTab("mine")}
-          className={`flex-1 min-w-0 pb-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
+          className={`flex-1 min-w-0 min-h-11 pb-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
             tab === "mine"
               ? "border-[var(--accent)] text-[var(--accent)]"
               : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -299,7 +299,7 @@ export function RecipesView() {
           aria-controls="recipes-panel-ai"
           aria-selected={tab === "ai"}
           onClick={() => setTab("ai")}
-          className={`flex-1 min-w-0 pb-2.5 text-sm font-medium border-b-2 -mb-px inline-flex items-center justify-center gap-1.5 transition-colors ${
+          className={`flex-1 min-w-0 min-h-11 pb-2.5 text-sm font-medium border-b-2 -mb-px inline-flex items-center justify-center gap-1.5 transition-colors ${
             tab === "ai"
               ? "border-[var(--accent)] text-[var(--accent)]"
               : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)]"
@@ -358,7 +358,7 @@ export function RecipesView() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors"
           >
             <Plus size={16} />
             Add Your First Recipe
@@ -556,7 +556,7 @@ export function RecipesView() {
                   <button
                     type="submit"
                     disabled={importing || !importUrl.trim()}
-                    className="inline-flex items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50"
                   >
                     {importing ? (
                       <>
@@ -663,7 +663,7 @@ export function RecipesView() {
                   <button
                     type="submit"
                     disabled={savingManual || !manualTitle.trim()}
-                    className="inline-flex items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50"
+                    className="inline-flex min-h-11 items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50"
                   >
                     {savingManual ? (
                       <>

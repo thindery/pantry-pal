@@ -119,7 +119,7 @@ export function AccountView() {
           <button
             type="button"
             onClick={() => router.push("/pricing/")}
-            className="mt-3 inline-flex items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 bg-[var(--accent)] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[var(--accent-hover)] transition-colors"
           >
             <Sparkles size={16} />
             Upgrade
@@ -215,13 +215,13 @@ export function AccountView() {
             aria-checked={combineSimilar !== false}
             aria-label="Combine similar pantry items"
             onClick={() => setCombineSimilar(combineSimilar === false)}
-            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+            className={`relative inline-flex h-11 w-12 shrink-0 items-center rounded-full transition-colors ${
               combineSimilar !== false ? "bg-[var(--primary)]" : "bg-slate-300"
             }`}
           >
             <span
               className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
-                combineSimilar !== false ? "translate-x-5" : "translate-x-0.5"
+                combineSimilar !== false ? "translate-x-6" : "translate-x-1"
               }`}
             />
           </button>
@@ -269,7 +269,7 @@ export function AccountView() {
       <button
         type="button"
         onClick={() => void signOutCompletely("/")}
-        className="md:hidden w-full flex items-center justify-center gap-2 px-4 py-3 border border-[var(--border)] rounded-xl text-[var(--muted)] font-medium hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] transition-colors"
+        className="md:hidden w-full min-h-11 flex items-center justify-center gap-2 px-4 py-3 border border-[var(--border)] rounded-xl text-[var(--muted)] font-medium hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] transition-colors"
       >
         <LogOut size={18} />
         Sign out of {BRAND_NAME}
