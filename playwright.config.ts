@@ -57,6 +57,16 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "on-first-retry",
+    ...(process.env.E2E_ORIGIN_TUNNEL_PORT
+      ? {
+          ignoreHTTPSErrors: true,
+          launchOptions: {
+            args: [
+              "--host-resolver-rules=MAP www.mypantryhub.com 127.0.0.1:" + process.env.E2E_ORIGIN_TUNNEL_PORT,
+            ],
+          },
+        }
+      : {}),
   },
   projects: [
     {
