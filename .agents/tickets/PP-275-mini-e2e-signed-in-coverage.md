@@ -1,7 +1,7 @@
 # PP-275 — Move e2e off GitHub Actions to the Mac Mini, add signed-in coverage, send one test alert
 
 Priority: P1
-Status: In progress
+Status: Done
 Owner: Pantry Hub Lead
 Created: 2026-12-29
 Source: Tylor via Remy Grok (Dec 29): GitHub Actions minutes at 90% of the free 2,000 for December; pantry-pal is the second-biggest user.
@@ -78,10 +78,10 @@ Found by the signed-in form-control / axe checks (all minimal className/ARIA cha
 - Part C: `deploy/send-smoke-alert.py` reads `SMOKE_ALERT_SUBJECT` and prints the Resend response `id` (no email sent).
 
 ## Acceptance Criteria
-- [ ] A1–A4 done; workflow files reviewed.
-- [ ] B1–B7 done; full local gated suite green; baseline screenshots reviewed.
-- [ ] C1 done; one test alert accepted by Resend.
-- [ ] PR opened and merged; deployed if app code changed; ticket closed.
+- [x] A1–A4 done; workflow files reviewed.
+- [x] B1–B7 done; full local gated suite green; baseline screenshots reviewed.
+- [x] C1 done; one test alert accepted by Resend.
+- [x] PR #210 merged (5417bc6); deployed, live 5417bc6; ticket closed.
 
 ## Lead review (Dec 29)
 
@@ -93,3 +93,10 @@ Found by the signed-in form-control / axe checks (all minimal className/ARIA cha
 - Test account: `e2e-user@example.test`, a minted local-harness session only (no prod account, no password, no Stripe). Optional override file `~/.config/pantry-pal/e2e.env` on the Mini (mode 600). Storage state: `e2e/.auth/user.json` (gitignored).
 - Note: on phone full-page baselines the fixed bottom nav is drawn at its viewport position mid-page; this is a screenshot artifact, not an overlap.
 - Part C: the first real send attempt got Resend HTTP 403 "error code: 1010" because Cloudflare in front of api.resend.com rejects the default Python-urllib User-Agent. No email was sent. Added `User-Agent: pantry-hub-smoke-alert/1.0` to `deploy/send-smoke-alert.py`. The retry was accepted: HTTP 200, Resend message id `01a2c3df-6787-7b24-a787-5a4752115f80`, subject "[Pantry Hub] TEST – prod smoke alert check (no action needed)", to the first ADMIN_EMAILS address only (Dec 29, 4:15 PM CT). Before this fix, real failure alerts would also have been rejected.
+
+## Ship notes
+
+- PR: https://github.com/thindery/pantry-pal/pull/210 (merged Dec 29). Commits eee4f3e, 92deeb8, merge 5417bc6.
+- Deployed Dec 29 via `./deploy/deploy-docker.sh main` from a fresh origin/main worktree on the internal disk. The deploy gate passed 416/416 and the post-deploy prod smoke passed. Origin build-id.txt: 5417bc6.
+- Note: a first deploy attempt from a worktree under `/Users/thindery/wt` (symlink to the external T7 volume) failed the gate because headless Chromium crashed there (GPU process exit, icudtl.dat not found). Nothing was deployed by that attempt. Use a worktree on the internal disk for deploys and the daily run.
+- `./deploy/daily-e2e.sh` after deploy: exit 0, 416 passed.
