@@ -25,7 +25,9 @@ TIMESTAMP="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 
 # Read RESEND_API_KEY, RESEND_FROM_EMAIL, ADMIN_EMAILS directly on OVH so
 # secrets are never copied locally or committed to git.
-if ! printf '%s\n' "$TAIL_SUMMARY" | ssh -o BatchMode=yes -o ConnectTimeout=15 ovh \
+ALERT_SENT=0
+for attempt in 1 2; do
+  if printf '%s\n' "$TAIL_SUMMARY" | ssh -o BatchMode=yes -o ConnectTimeout=15 ovh \
   "python3 -c '
 import json, sys, urllib.request, urllib.error
 
@@ -71,7 +73,12 @@ except urllib.error.HTTPError as e:
     print(f\"Resend API error: HTTP {e.code} {e.read().decode(errors=\\\"replace\\\")}\", file=sys.stderr)
     sys.exit(1)
 '"; then
+    ALERT_SENT=1
+    break
+  fi
+  sleep 3
+done
+if [ "$ALERT_SENT" != "1" ]; then
   echo "⚠️  Warning: failed to send alert email over ssh ovh." >&2
 fi
-
 exit "$SMOKE_EXIT"

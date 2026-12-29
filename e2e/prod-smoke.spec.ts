@@ -29,13 +29,14 @@ test.describe("Production read-only smoke @prod-smoke", () => {
   test("client-side recipe search filter works without submitting forms @prod-smoke", async ({
     page,
   }) => {
-    await page.goto("/recipes", { waitUntil: "domcontentloaded" });
+    await page.goto("/recipes", { waitUntil: "networkidle" });
     const countText = page.locator('p[aria-live="polite"]').first();
     await expect(countText).toBeVisible();
     const initialCountLabel = (await countText.innerText()).trim();
 
     const searchInput = page.getByPlaceholder("Search recipes or ingredients");
     await searchInput.fill("cajun cream gravy");
+    await expect(searchInput).toHaveValue("cajun cream gravy");
     await expect
       .poll(async () => (await countText.innerText()).trim())
       .not.toBe(initialCountLabel);

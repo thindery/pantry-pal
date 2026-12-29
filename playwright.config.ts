@@ -39,7 +39,7 @@ export default defineConfig({
   testDir: "e2e",
   testIgnore: process.env.E2E_GATE === "1" ? ["**/analytics-consent.spec.ts"] : [],
   snapshotPathTemplate:
-    "{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}-{projectName}{ext}",
+    "{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}-{projectName}-{platform}{ext}",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
